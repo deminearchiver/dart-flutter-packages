@@ -2273,7 +2273,7 @@ final class _TypescaleThemeDataDefaults extends TypescaleThemeData {
   @override
   TextGeometry get headlineMediumEmphasized => .from(
     font: _typefaceTheme.brand,
-    weight: _typefaceTheme.weightRegular,
+    weight: _typefaceTheme.weightMedium,
     size: 28.0,
     tracking: 0.0,
     lineHeight: 36.0,

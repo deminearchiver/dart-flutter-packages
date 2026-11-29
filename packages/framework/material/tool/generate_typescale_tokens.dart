@@ -286,7 +286,7 @@ final _emphasizedTokens = <_TypescaleTokenKey, _TypescaleToken>{
     wght: const .new(500.0),
   ),
   .headlineMedium: ?_baselineTokens[_TypescaleTokenKey.headlineMedium]
-      ?.copyWith(weight: .regular, wght: const .new(500.0)),
+      ?.copyWith(weight: .medium, wght: const .new(500.0)),
   .headlineSmall: ?_baselineTokens[_TypescaleTokenKey.headlineSmall]?.copyWith(
     weight: .medium,
     wght: const .new(500.0),
