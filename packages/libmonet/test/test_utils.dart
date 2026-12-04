@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:libmonet/libmonet.dart';
 import 'package:test/test.dart';
 
-// ignore: depend_on_referenced_packages
 import 'package:matcher/src/feature_matcher.dart';
 
 Matcher closeToWithPrecision(num? value, [num precision = 2]) =>
@@ -55,3 +55,102 @@ class _IsCloseToWithPrecision extends FeatureMatcher<num?> {
     return mismatchDescription.add(" differs by ").addDescriptionOf(diff);
   }
 }
+
+extension EnergyColorsResultExtension<T extends Object> on EnergyColors<T> {
+  T get energyMid => middle;
+
+  T get energyEnd => end;
+
+  T? get energyComplementMid => complement?.middle;
+
+  T? get energyComplementEnd => complement?.end;
+}
+
+EnergyColors<Hct> energyColorsWithAccents(
+  Hct baseColor,
+  Hct primaryColor,
+  Hct secondaryColor,
+  Hct tertiaryColor,
+  Hct surfaceColor, {
+  required bool isBaseline,
+  BaseColorRole? baseColorRole,
+  EnergyVersion version = .v0_9_0,
+}) => .withAccentsHct(
+  version: version,
+  baseColor,
+  primaryColor,
+  secondaryColor,
+  tertiaryColor,
+  surfaceColor,
+  isBaseline: isBaseline,
+  baseColorRole: baseColorRole,
+);
+
+EnergyColors<int> energyColorsIntWithAccents(
+  int baseColor,
+  int primaryColor,
+  int secondaryColor,
+  int tertiaryColor,
+  int surfaceColor, {
+  required bool isBaseline,
+  BaseColorRole? baseColorRole,
+  EnergyVersion version = .v0_9_0,
+}) => .withAccentsArgb(
+  version: version,
+  baseColor,
+  primaryColor,
+  secondaryColor,
+  tertiaryColor,
+  surfaceColor,
+  isBaseline: isBaseline,
+  baseColorRole: baseColorRole,
+);
+
+EnergyColors<Hct> energyColorsWithHueRotations(
+  Hct baseColor,
+  bool isDark,
+  double rotationDirection,
+  double endHueRotation,
+  double middleHueRotation, {
+  EnergyVersion version = .v0_9_0,
+}) => .withHueRotationsHct(
+  version: version,
+  baseColor,
+  isDark,
+  rotationDirection,
+  endHueRotation,
+  middleHueRotation,
+);
+
+EnergyColors<int> energyColorsIntWithHueRotations(
+  int baseColor,
+  bool isDark,
+  double rotationDirection,
+  double endHueRotation,
+  double middleHueRotation, {
+  EnergyVersion version = .v0_9_0,
+}) => .withHueRotationsArgb(
+  version: version,
+  baseColor,
+  isDark,
+  rotationDirection,
+  endHueRotation,
+  middleHueRotation,
+);
+
+EnergyColors<Hct> energyColorsWithHueValues(
+  Hct baseColor,
+  bool isDark,
+  double endHue,
+  double middleHue, {
+  EnergyVersion version = .v0_9_0,
+}) => .withHueValuesHct(version: version, baseColor, isDark, endHue, middleHue);
+
+EnergyColors<int> energyColorsIntWithHueValues(
+  int baseColor,
+  bool isDark,
+  double endHue,
+  double middleHue, {
+  EnergyVersion version = .v0_9_0,
+}) =>
+    .withHueValuesArgb(version: version, baseColor, isDark, endHue, middleHue);
