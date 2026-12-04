@@ -2461,6 +2461,9 @@ abstract final class GoogleSymbolsSharp {
   /// Google Symbols Sharp icon named "chess_queen".
   static const IconData chess_queen = IconData(0xf25c, fontFamily: fontFamily, fontPackage: fontPackage);
 
+  /// Google Symbols Sharp icon named "chess_queen_off".
+  static const IconData chess_queen_off = IconData(0xffe76, fontFamily: fontFamily, fontPackage: fontPackage);
+
   /// Google Symbols Sharp icon named "chess_rook".
   static const IconData chess_rook = IconData(0xf25b, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -7306,6 +7309,9 @@ abstract final class GoogleSymbolsSharp {
   /// Google Symbols Sharp icon named "layers_clear".
   static const IconData layers_clear = IconData(0xe53c, fontFamily: fontFamily, fontPackage: fontPackage);
 
+  /// Google Symbols Sharp icon named "layers_spark".
+  static const IconData layers_spark = IconData(0xffe74, fontFamily: fontFamily, fontPackage: fontPackage);
+
   /// Google Symbols Sharp icon named "lda".
   static const IconData lda = IconData(0xe106, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -7758,6 +7764,9 @@ abstract final class GoogleSymbolsSharp {
 
   /// Google Symbols Sharp icon named "mail_asterisk".
   static const IconData mail_asterisk = IconData(0xeef4, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "mail_gear".
+  static const IconData mail_gear = IconData(0xffe77, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Sharp icon named "mail_lock".
   static const IconData mail_lock = IconData(0xec0a, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -8580,6 +8589,9 @@ abstract final class GoogleSymbolsSharp {
 
   /// Google Symbols Sharp icon named "my_location".
   static const IconData my_location = IconData(0xe1b3, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "my_takeaways".
+  static const IconData my_takeaways = IconData(0xffe75, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Sharp icon named "mystery".
   static const IconData mystery = IconData(0xf5e1, fontFamily: fontFamily, fontPackage: fontPackage);

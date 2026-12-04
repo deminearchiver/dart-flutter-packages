@@ -1,3 +1,8 @@
+## 0.1.15
+
+- Rolled the Google Symbols font from `v472` to `v476`.
+  - This update introduces 4 new icons: `chess_queen_off`, `layers_spark`, `mail_gear`, `my_takeaways`.
+
 ## 0.1.14
 
 - Rolled the Google Symbols font from `v470` to `v472`.
