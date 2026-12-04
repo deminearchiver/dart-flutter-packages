@@ -21,7 +21,7 @@ dependencies:
   # Hosted dependencies
   androidx_graphics_shapes: ^2.0.0
   collection: ^1.19.1
-  libmonet: 2.0.0-dev.23
+  libmonet: 2.0.0-dev.24
   material_symbols_icons: ^4.2960.0
   material_ui: ">=1.11.0 <1.12.0"
   meta: ^1.19.0
