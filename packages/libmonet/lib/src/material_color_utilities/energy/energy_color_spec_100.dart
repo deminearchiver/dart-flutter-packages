@@ -261,16 +261,14 @@ final class const EnergyColorSpec100() implements EnergyColorSpec {
       }
       final temp = Hct.from(endHue, chroma, tone);
       if (temp.chroma < chroma - _chromaEpsilon || lowChromaAccents) {
-        var targetChromaValue = 60.0;
-        if (isBaseline) {
-          targetChromaValue = isDark ? 59.0 : 51.0;
-        }
+        final targetChromaValue = isBaseline ? (isDark ? 59.0 : 51.0) : 60.0;
         tone = _findClosestTone(endHue, targetChromaValue, tone);
-        if (isDark) {
-          tone = math.max(tone, baseColor.tone - (isBaseline ? 24.0 : 16.0));
-        } else {
-          tone = math.max(tone, baseColor.tone + 6.0);
-        }
+        tone = math.max(
+          tone,
+          isDark
+              ? baseColor.tone - (isBaseline ? 24.0 : 16.0)
+              : baseColor.tone + 6.0,
+        );
         if (baseColor.tone < 73.0) {
           tone = math.max(
             tone,
@@ -320,6 +318,7 @@ final class const EnergyColorSpec100() implements EnergyColorSpec {
         }
       }
     }
+
     var endColor = Hct.from(endHue, chroma, tone);
 
     // Cyan colors require special handling
@@ -369,10 +368,10 @@ final class const EnergyColorSpec100() implements EnergyColorSpec {
       }
     }
 
-    double chroma = (baseColor.chroma + endColor.chroma) / 2.0;
-    if (isBaseline) {
-      chroma = math.max(baseColor.chroma, endColor.chroma);
-    }
+    final chroma = isBaseline
+        ? math.max(baseColor.chroma, endColor.chroma)
+        : (baseColor.chroma + endColor.chroma) / 2.0;
+
     return Hct.from(middleHue, chroma, tone);
   }
 

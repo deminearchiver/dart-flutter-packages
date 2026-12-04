@@ -235,8 +235,7 @@ final class const EnergyColorSpec090() implements EnergyColorSpec {
       }
       chroma = baseColor.chroma * 3.0;
       if (colorRole != null) {
-        final chromaInterim = math.max(chroma, baseColor.chroma + 20.0);
-        chroma = math.min(chromaInterim, 80.0);
+        chroma = MathUtils.clamp(chroma, baseColor.chroma + 20.0, 80.0);
       }
       if (isBaseline) {
         chroma = 54.0;
@@ -295,15 +294,9 @@ final class const EnergyColorSpec090() implements EnergyColorSpec {
       if (temp.chroma < chroma - _chromaEpsilon || lowChromaAccents) {
         tone = _findClosestTone(endHue, chroma, tone);
         if (colorRole != .surface) {
-          tone = math.max(
-            tone,
-            isDark ? baseColor.tone - 14.0 : baseColor.tone - 5.0,
-          );
+          tone = math.max(tone, baseColor.tone - (isDark ? 14.0 : 5.0));
         } else {
-          tone = math.max(
-            tone,
-            isDark ? baseColor.tone - 14.0 : baseColor.tone - 24.0,
-          );
+          tone = math.max(tone, baseColor.tone - (isDark ? 14.0 : 24.0));
         }
         if (isBaseline) {
           if (colorRole == .tertiary) {
@@ -316,6 +309,7 @@ final class const EnergyColorSpec090() implements EnergyColorSpec {
         }
       }
     }
+
     var endColor = Hct.from(endHue, chroma, tone);
 
     // Cyan colors require special handling
@@ -324,6 +318,7 @@ final class const EnergyColorSpec090() implements EnergyColorSpec {
         endColor.chroma > 45.0) {
       endColor = Hct.from(endColor.hue, 45.0, endColor.tone);
     }
+
     return endColor;
   }
 
@@ -352,10 +347,10 @@ final class const EnergyColorSpec090() implements EnergyColorSpec {
       tone = (baseColor.tone * 1.0) / 2.0 + (endColor.tone * 1.0) / 2.0;
     }
 
-    double chroma = (baseColor.chroma + endColor.chroma) / 2.0;
-    if (isBaseline) {
-      chroma = math.max(baseColor.chroma, endColor.chroma);
-    }
+    final chroma = isBaseline
+        ? math.max(baseColor.chroma, endColor.chroma)
+        : (baseColor.chroma + endColor.chroma) / 2.0;
+
     return Hct.from(middleHue, chroma, tone);
   }
 
