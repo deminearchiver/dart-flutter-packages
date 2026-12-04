@@ -1,4 +1,4 @@
-## Unreleased
+## 0.6.6
 
 - Upgraded `libmonet` dependency constraint to `libmonet:2.0.0-dev.24`.
 
