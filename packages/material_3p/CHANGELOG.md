@@ -1,3 +1,7 @@
+## Unreleased
+
+- Upgraded `material_ui` dependency constraint to support `material_ui:1.13.x`.
+
 ## 0.6.6
 
 - Upgraded `libmonet` dependency constraint to `libmonet:2.0.0-dev.24`.
