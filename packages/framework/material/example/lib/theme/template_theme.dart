@@ -3,15 +3,9 @@ import 'package:material_example/flutter.dart';
 // ////////////////////////////////////////////////////////////////
 // Theme data models. //
 // ////////////////////////////////////////////////////////////////
-abstract class TemplateThemeDataPartial with Diagnosticable {
-  const TemplateThemeDataPartial();
-
-  const factory TemplateThemeDataPartial.from({
-    int? i,
-    double? d,
-    String? s,
-    Color? c,
-  }) = _TemplateThemeDataPartial;
+abstract class const TemplateThemeDataPartial() with Diagnosticable {
+  const factory from({int? i, double? d, String? s, Color? c}) =
+      _TemplateThemeDataPartial;
 
   int? get i;
   double? get d;
@@ -80,21 +74,12 @@ abstract class TemplateThemeDataPartial with Diagnosticable {
   }
 }
 
-final class _TemplateThemeDataPartial extends TemplateThemeDataPartial {
-  const _TemplateThemeDataPartial({this.i, this.d, this.s, this.c});
-
-  @override
-  final int? i;
-
-  @override
-  final double? d;
-
-  @override
-  final String? s;
-
-  @override
-  final Color? c;
-
+final class const _TemplateThemeDataPartial({
+  @override final int? i,
+  @override final double? d,
+  @override final String? s,
+  @override final Color? c,
+}) extends TemplateThemeDataPartial {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -108,12 +93,10 @@ final class _TemplateThemeDataPartial extends TemplateThemeDataPartial {
   int get hashCode => Object.hash(i, d, s, c);
 }
 
-final class _TemplateThemeDataPartialAsConcrete extends TemplateThemeData {
-  _TemplateThemeDataPartialAsConcrete(TemplateThemeDataPartial value)
-    : assert(value.isConcrete),
-      _value = value;
-
-  final TemplateThemeDataPartial _value;
+final class _TemplateThemeDataPartialAsConcrete(
+  final TemplateThemeDataPartial _value,
+) extends TemplateThemeData {
+  this : assert(_value.isConcrete);
 
   @override
   int get i => _value.i!;
@@ -162,22 +145,20 @@ final class _TemplateThemeDataPartialAsConcrete extends TemplateThemeData {
   int get hashCode => _value.hashCode;
 }
 
-abstract class TemplateThemeData extends TemplateThemeDataPartial {
-  const TemplateThemeData();
-
-  const factory TemplateThemeData.from({
+abstract class const TemplateThemeData() extends TemplateThemeDataPartial {
+  const factory from({
     required int i,
     required double d,
     required String s,
     required Color c,
   }) = _TemplateThemeData;
 
-  const factory TemplateThemeData.defaults({
+  const factory defaults({
     required ColorThemeData colorTheme,
     TemplateThemeDataPartial? overrides,
   }) = _TemplateThemeDataDefaults;
 
-  factory TemplateThemeData.defaultsOf(
+  factory defaultsOf(
     BuildContext context, {
     TemplateThemeDataPartial? overrides,
   }) => .defaults(colorTheme: ColorTheme.of(context), overrides: overrides);
@@ -250,26 +231,12 @@ abstract class TemplateThemeData extends TemplateThemeDataPartial {
   }
 }
 
-final class _TemplateThemeData extends TemplateThemeData {
-  const _TemplateThemeData({
-    required this.i,
-    required this.d,
-    required this.s,
-    required this.c,
-  });
-
-  @override
-  final int i;
-
-  @override
-  final double d;
-
-  @override
-  final String s;
-
-  @override
-  final Color c;
-
+final class const _TemplateThemeData({
+  @override required final int i,
+  @override required final double d,
+  @override required final String s,
+  @override required final Color c,
+}) extends TemplateThemeData {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -283,14 +250,11 @@ final class _TemplateThemeData extends TemplateThemeData {
   int get hashCode => Object.hash(i, d, s, c);
 }
 
-final class _TemplateThemeDataDefaults extends TemplateThemeData {
-  const _TemplateThemeDataDefaults({
-    required this._colorTheme,
-    TemplateThemeDataPartial? overrides,
-  }) : _overrides = overrides ?? const .from();
-
-  final ColorThemeData _colorTheme;
-  final TemplateThemeDataPartial _overrides;
+final class const _TemplateThemeDataDefaults({
+  required final ColorThemeData _colorTheme,
+  TemplateThemeDataPartial? overrides,
+}) extends TemplateThemeData {
+  final TemplateThemeDataPartial _overrides = overrides ?? const .from();
 
   @override
   int get i => _overrides.i ?? 0;
@@ -334,49 +298,47 @@ final class _TemplateThemeDataDefaults extends TemplateThemeData {
 // Theme inherited widgets. //
 // ////////////////////////////////////////////////////////////////
 
-abstract class TemplateTheme extends StatelessWidget implements ProxyWidget {
-  const TemplateTheme._({super.key, required this.child});
-
-  const factory TemplateTheme.mergeWithResolver({
+abstract class const TemplateTheme._({
+  super.key,
+  @override required final Widget child,
+}) extends StatelessWidget implements ProxyWidget {
+  const factory mergeWithResolver({
     Key? key,
     required ThemeResolver<TemplateThemeDataPartial> resolver,
     required Widget child,
   }) = _TemplateThemeWithResolver<TemplateThemeDataPartial>;
 
-  const factory TemplateTheme.mergeWithCallback({
+  const factory mergeWithCallback({
     Key? key,
     required ThemeResolverCallback<TemplateThemeDataPartial> callback,
     required Widget child,
   }) = _TemplateThemeWithCallback<TemplateThemeDataPartial>;
 
-  const factory TemplateTheme.mergeWithData({
+  const factory mergeWithData({
     Key? key,
     required TemplateThemeDataPartial data,
     required Widget child,
   }) = _TemplateThemeWithData<TemplateThemeDataPartial>;
 
-  const factory TemplateTheme.replaceWithResolver({
+  const factory replaceWithResolver({
     Key? key,
     required ThemeResolver<TemplateThemeData> resolver,
     required Widget child,
   }) = _TemplateThemeWithResolver<TemplateThemeData>;
 
-  const factory TemplateTheme.replaceWithCallback({
+  const factory replaceWithCallback({
     Key? key,
     required ThemeResolverCallback<TemplateThemeData> callback,
     required Widget child,
   }) = _TemplateThemeWithCallback<TemplateThemeData>;
 
-  const factory TemplateTheme.replaceWithData({
+  const factory replaceWithData({
     Key? key,
     required TemplateThemeData data,
     required Widget child,
   }) = _TemplateThemeWithData<TemplateThemeData>;
 
   ThemeResolver<TemplateThemeDataPartial> get resolver;
-
-  @override
-  final Widget child;
 
   @override
   Widget build(BuildContext context) =>
@@ -392,16 +354,12 @@ abstract class TemplateTheme extends StatelessWidget implements ProxyWidget {
       .defaultsOf(context, overrides: _TemplateTheme.maybeOverridesOf(context));
 }
 
-class _TemplateThemeWithResolver<T extends TemplateThemeDataPartial>
-    extends TemplateTheme {
-  const _TemplateThemeWithResolver({
-    super.key,
-    required this.resolver,
-    required super.child,
-  }) : super._();
-
-  @override
-  final ThemeResolver<T> resolver;
+class const _TemplateThemeWithResolver<T extends TemplateThemeDataPartial>({
+  super.key,
+  @override required final ThemeResolver<T> resolver,
+  required super.child,
+}) extends TemplateTheme {
+  this : super._();
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -410,15 +368,12 @@ class _TemplateThemeWithResolver<T extends TemplateThemeDataPartial>
   }
 }
 
-class _TemplateThemeWithCallback<T extends TemplateThemeDataPartial>
-    extends TemplateTheme {
-  const _TemplateThemeWithCallback({
-    super.key,
-    required this.callback,
-    required super.child,
-  }) : super._();
-
-  final ThemeResolverCallback<T> callback;
+class const _TemplateThemeWithCallback<T extends TemplateThemeDataPartial>({
+  super.key,
+  required final ThemeResolverCallback<T> callback,
+  required super.child,
+}) extends TemplateTheme {
+  this : super._();
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
@@ -432,15 +387,12 @@ class _TemplateThemeWithCallback<T extends TemplateThemeDataPartial>
   }
 }
 
-class _TemplateThemeWithData<T extends TemplateThemeDataPartial>
-    extends TemplateTheme {
-  const _TemplateThemeWithData({
-    super.key,
-    required this.data,
-    required super.child,
-  }) : super._();
-
-  final T data;
+class const _TemplateThemeWithData<T extends TemplateThemeDataPartial>({
+  super.key,
+  required final T data,
+  required super.child,
+}) extends TemplateTheme {
+  this : super._();
 
   @override
   ThemeResolver<T> get resolver => .value(data);
@@ -452,20 +404,16 @@ class _TemplateThemeWithData<T extends TemplateThemeDataPartial>
   }
 }
 
-final class _TemplateTheme
-    extends
+final class const _TemplateTheme({
+  required super.resolver,
+  required super.child,
+}) extends
         InheritedThemeResolverWidget<
           TemplateThemeDataPartial,
           _TemplateTheme,
           _TemplateThemeElement
         >
     implements InheritedTheme {
-  const _TemplateTheme({
-    super.key,
-    required super.resolver,
-    required super.child,
-  });
-
   @override
   TemplateThemeDataPartial merge(
     TemplateThemeDataPartial fallback,
@@ -496,12 +444,10 @@ final class _TemplateTheme
       >(context);
 }
 
-final class _TemplateThemeElement
+final class _TemplateThemeElement(super.widget)
     extends
         InheritedThemeResolverElement<
           TemplateThemeDataPartial,
           _TemplateTheme,
           _TemplateThemeElement
-        > {
-  _TemplateThemeElement(super.widget);
-}
+        >;

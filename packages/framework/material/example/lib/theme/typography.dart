@@ -6,10 +6,8 @@ const _googleSansFlex = "Google Sans Flex";
 const _roboto = "Roboto";
 const _robotoFlex = "Roboto Flex";
 
-abstract class TypographyThemeDataPartial with Diagnosticable {
-  const TypographyThemeDataPartial();
-
-  const factory TypographyThemeDataPartial.from({
+abstract class const TypographyThemeDataPartial() with Diagnosticable {
+  const factory from({
     TypefaceThemeDataPartial? typeface,
     TypescaleThemeDataPartial? typescale,
   }) = _TypographyThemeDataPartial;
@@ -121,15 +119,10 @@ abstract class TypographyThemeDataPartial with Diagnosticable {
   );
 }
 
-final class _TypographyThemeDataPartial extends TypographyThemeDataPartial {
-  const _TypographyThemeDataPartial({this.typeface, this.typescale});
-
-  @override
-  final TypefaceThemeDataPartial? typeface;
-
-  @override
-  final TypescaleThemeDataPartial? typescale;
-
+final class const _TypographyThemeDataPartial({
+  @override final TypefaceThemeDataPartial? typeface,
+  @override final TypescaleThemeDataPartial? typescale,
+}) extends TypographyThemeDataPartial {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -141,10 +134,8 @@ final class _TypographyThemeDataPartial extends TypographyThemeDataPartial {
   int get hashCode => Object.hash(typeface, typescale);
 }
 
-abstract class TypographyThemeData extends TypographyThemeDataPartial {
-  const TypographyThemeData();
-
-  const factory TypographyThemeData.from({
+abstract class const TypographyThemeData() extends TypographyThemeDataPartial {
+  const factory from({
     required TypefaceThemeData typeface,
     required TypescaleThemeData typescale,
   }) = _TypographyThemeData;
@@ -191,15 +182,10 @@ abstract class TypographyThemeData extends TypographyThemeDataPartial {
   }
 }
 
-final class _TypographyThemeData extends TypographyThemeData {
-  const _TypographyThemeData({required this.typeface, required this.typescale});
-
-  @override
-  final TypefaceThemeData typeface;
-
-  @override
-  final TypescaleThemeData typescale;
-
+final class const _TypographyThemeData({
+  @override required final TypefaceThemeData typeface,
+  @override required final TypescaleThemeData typescale,
+}) extends TypographyThemeData {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -211,14 +197,11 @@ final class _TypographyThemeData extends TypographyThemeData {
   int get hashCode => Object.hash(typeface, typescale);
 }
 
-class TypographyTheme extends StatelessWidget implements ProxyWidget {
-  const TypographyTheme({super.key, required this.data, required this.child});
-
-  final TypographyThemeData data;
-
-  @override
-  final Widget child;
-
+class const TypographyTheme({
+  super.key,
+  required final TypographyThemeData data,
+  @override required final Widget child,
+}) extends StatelessWidget implements ProxyWidget {
   @override
   Widget build(BuildContext context) => TypefaceTheme.mergeWithData(
     data: data.typeface,
@@ -254,21 +237,14 @@ class TypographyTheme extends StatelessWidget implements ProxyWidget {
   );
 }
 
-class TypographyDefaults with Diagnosticable {
-  const TypographyDefaults.from({
-    this.typeface = const .from(),
-    this.typescale = const .from(),
-  });
-
+class const TypographyDefaults.from({
+  final TypefaceThemeDataPartial typeface = const .from(),
+  final TypescaleThemeDataPartial typescale = const .from(),
+}) with Diagnosticable {
   // TODO: implement TypographyDefaults.fromPlatform
-  factory TypographyDefaults.fromPlatform(TargetPlatform platform) =>
-      switch (platform) {
-        _ => const .from(),
-      };
-
-  final TypefaceThemeDataPartial typeface;
-
-  final TypescaleThemeDataPartial typescale;
+  factory fromPlatform(TargetPlatform platform) => switch (platform) {
+    _ => const .from(),
+  };
 
   TypographyDefaults copyWith({
     covariant TypefaceThemeDataPartial? typeface,

@@ -84,9 +84,9 @@ abstract final class LegacyThemeFactory {
         radius: const .circular(2.0),
         minThumbLength: 48.0,
         crossAxisMargin: 4.0,
-        thumbColor: WidgetStateProperty.resolveWith((states) {
-          return colorTheme.outline;
-        }),
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => colorTheme.outline,
+        ),
       ),
       iconTheme: IconThemeData.defaults(colorTheme: colorTheme).toLegacy(),
       navigationBarTheme: NavigationBarThemeData(
@@ -293,12 +293,12 @@ abstract final class LegacyThemeFactory {
     Color? outlineColor,
     EdgeInsetsGeometry? padding,
   }) {
-    final isUnselectedNotDefault = isSelected == false;
+    // final isUnselectedNotDefault = isSelected == false;
     final isUnselectedDefault = isSelected != true;
     final isSelectedNotDefault = isSelected == true;
     final isSelectedDefault = isSelected != false;
 
-    final minWidth = 48.0;
+    const minWidth = 48.0;
     final minHeight = switch (size) {
       .extraSmall => 32.0,
       .small => 40.0,
@@ -511,7 +511,7 @@ abstract final class LegacyThemeFactory {
     Color? outlineColor,
     EdgeInsetsGeometry? padding,
   }) {
-    final isUnselectedNotDefault = isSelected == false;
+    // final isUnselectedNotDefault = isSelected == false;
     final isUnselectedDefault = isSelected != true;
     final isSelectedNotDefault = isSelected == true;
     final isSelectedDefault = isSelected != false;
@@ -546,10 +546,10 @@ abstract final class LegacyThemeFactory {
       (.extraLarge, .wide) => 184.0,
     };
 
-    final resolvedPadding = EdgeInsetsGeometry.symmetric(
-      horizontal: (resolvedWidth - resolvedIconSize) / 2.0,
-      vertical: (resolvedHeight - resolvedIconSize) / 2.0,
-    );
+    // final resolvedPadding = EdgeInsetsGeometry.symmetric(
+    //   horizontal: (resolvedWidth - resolvedIconSize) / 2.0,
+    //   vertical: (resolvedHeight - resolvedIconSize) / 2.0,
+    // );
 
     final cornerRound = shapeTheme.cornerFull;
     final cornerSquare = switch (size) {
@@ -717,22 +717,20 @@ abstract final class LegacyThemeFactory {
     required ElevationThemeData elevationTheme,
     required ShapeThemeData shapeTheme,
     LegacyMenuVariant variant = LegacyMenuVariant.standard,
-  }) {
-    return MenuStyle(
-      visualDensity: VisualDensity.standard,
-      padding: const WidgetStatePropertyAll(.fromLTRB(4.0, 2.0, 4.0, 2.0)),
-      shape: WidgetStatePropertyAll(
-        shapeTheme.applyCorner(corner: shapeTheme.cornerLarge),
-      ),
-      backgroundColor: WidgetStatePropertyAll(switch (variant) {
-        LegacyMenuVariant.standard => colorTheme.surfaceContainerLow,
-        LegacyMenuVariant.vibrant => colorTheme.tertiaryContainer,
-      }),
-      elevation: WidgetStatePropertyAll(elevationTheme.level2),
-      shadowColor: WidgetStatePropertyAll(colorTheme.shadow),
-      side: const WidgetStatePropertyAll(BorderSide.none),
-    );
-  }
+  }) => MenuStyle(
+    visualDensity: VisualDensity.standard,
+    padding: const WidgetStatePropertyAll(.fromLTRB(4.0, 2.0, 4.0, 2.0)),
+    shape: WidgetStatePropertyAll(
+      shapeTheme.applyCorner(corner: shapeTheme.cornerLarge),
+    ),
+    backgroundColor: WidgetStatePropertyAll(switch (variant) {
+      LegacyMenuVariant.standard => colorTheme.surfaceContainerLow,
+      LegacyMenuVariant.vibrant => colorTheme.tertiaryContainer,
+    }),
+    elevation: WidgetStatePropertyAll(elevationTheme.level2),
+    shadowColor: WidgetStatePropertyAll(colorTheme.shadow),
+    side: const WidgetStatePropertyAll(BorderSide.none),
+  );
 
   static ButtonStyle createMenuButtonStyle({
     required ColorThemeData colorTheme,
@@ -839,9 +837,7 @@ abstract final class LegacyThemeFactory {
   }
 }
 
-class _SliderValueIndicatorShapeYear2024 extends SliderComponentShape {
-  const _SliderValueIndicatorShapeYear2024();
-
+class const _SliderValueIndicatorShapeYear2024() extends SliderComponentShape {
   @override
   Size getPreferredSize(
     bool isEnabled,
@@ -884,9 +880,7 @@ class _SliderValueIndicatorShapeYear2024 extends SliderComponentShape {
       _SliderValueIndicatorPathPainterYear2024();
 }
 
-class _SliderValueIndicatorPathPainterYear2024 {
-  const _SliderValueIndicatorPathPainterYear2024();
-
+class const _SliderValueIndicatorPathPainterYear2024() {
   Size getPreferredSize(TextPainter labelPainter, double textScaleFactor) =>
       Size(
         math.max(_minLabelWidth, labelPainter.width) +

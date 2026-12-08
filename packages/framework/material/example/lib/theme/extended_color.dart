@@ -34,15 +34,10 @@ enum ExtendedColorRole {
   };
 }
 
-class ExtendedColorPairing {
-  const ExtendedColorPairing.from({
-    required this.containerColorRole,
-    required this.contentColorRole,
-  });
-
-  final ExtendedColorRole containerColorRole;
-  final ExtendedColorRole contentColorRole;
-
+class const ExtendedColorPairing.from({
+  required final ExtendedColorRole containerColorRole,
+  required final ExtendedColorRole contentColorRole,
+}) {
   Color resolveContainerColor(ExtendedColor extendedColor) =>
       containerColorRole.resolve(extendedColor);
   Color resolveContentColor(ExtendedColor extendedColor) =>
@@ -100,10 +95,8 @@ class ExtendedColorPairing {
   );
 }
 
-abstract class ExtendedColor with Diagnosticable {
-  const ExtendedColor();
-
-  const factory ExtendedColor.from({
+abstract class const ExtendedColor() with Diagnosticable {
+  const factory from({
     required Color color,
     required Color onColor,
     required Color colorContainer,
@@ -114,7 +107,7 @@ abstract class ExtendedColor with Diagnosticable {
     required Color onColorFixedVariant,
   }) = _ExtendedColor;
 
-  factory ExtendedColor.fromDynamicScheme(
+  factory fromDynamicScheme(
     DynamicScheme scheme, {
     ExtendedColorPalette palette = .primary,
   }) => switch (palette) {
@@ -150,7 +143,7 @@ abstract class ExtendedColor with Diagnosticable {
     ),
   };
 
-  factory ExtendedColor.fromSeed({
+  factory fromSeed({
     required Color sourceColor,
     DynamicSchemeVariant variant = .tonalSpot,
     required Brightness brightness,
@@ -182,7 +175,7 @@ abstract class ExtendedColor with Diagnosticable {
     palette: palette,
   );
 
-  factory ExtendedColor.fromColorTheme(
+  factory fromColorTheme(
     ColorThemeData colorTheme, {
     ExtendedColorPalette palette = .primary,
   }) => switch (palette) {
@@ -290,42 +283,16 @@ abstract class ExtendedColor with Diagnosticable {
   }
 }
 
-class _ExtendedColor extends ExtendedColor {
-  const _ExtendedColor({
-    required this.color,
-    required this.onColor,
-    required this.colorContainer,
-    required this.onColorContainer,
-    required this.colorFixed,
-    required this.colorFixedDim,
-    required this.onColorFixed,
-    required this.onColorFixedVariant,
-  });
-
-  @override
-  final Color color;
-
-  @override
-  final Color onColor;
-
-  @override
-  final Color colorContainer;
-
-  @override
-  final Color onColorContainer;
-
-  @override
-  final Color colorFixed;
-
-  @override
-  final Color colorFixedDim;
-
-  @override
-  final Color onColorFixed;
-
-  @override
-  final Color onColorFixedVariant;
-
+class const _ExtendedColor({
+  @override required final Color color,
+  @override required final Color onColor,
+  @override required final Color colorContainer,
+  @override required final Color onColorContainer,
+  @override required final Color colorFixed,
+  @override required final Color colorFixedDim,
+  @override required final Color onColorFixed,
+  @override required final Color onColorFixedVariant,
+}) extends ExtendedColor {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||

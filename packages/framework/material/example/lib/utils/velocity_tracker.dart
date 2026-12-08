@@ -9,22 +9,12 @@ extension type const _PointAtTime._((double point, Duration time) _)
   Duration get time => _.$2;
 }
 
-class AxisVelocityEstimate {
-  const AxisVelocityEstimate({
-    required this.velocity,
-    required this.confidence,
-    required this.duration,
-    required this.offset,
-  });
-
-  final double velocity;
-
-  final double confidence;
-
-  final Duration duration;
-
-  final double offset;
-
+class const AxisVelocityEstimate({
+  required final double velocity,
+  required final double confidence,
+  required final Duration duration,
+  required final double offset,
+}) {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -38,11 +28,8 @@ class AxisVelocityEstimate {
   int get hashCode => Object.hash(velocity, confidence, duration, offset);
 }
 
-class AxisVelocityTracker {
-  AxisVelocityTracker({SamplingClock? samplingClock})
-    : _samplingClock = samplingClock ?? GestureBinding.instance.samplingClock;
-
-  final SamplingClock _samplingClock;
+class AxisVelocityTracker({SamplingClock? samplingClock}) {
+  final _samplingClock = samplingClock ?? GestureBinding.instance.samplingClock;
 
   Stopwatch? _stopwatch;
 

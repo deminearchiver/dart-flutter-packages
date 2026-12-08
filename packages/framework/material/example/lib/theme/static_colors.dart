@@ -1,10 +1,8 @@
 import 'package:material/material_color_utilities.dart';
 import 'package:material_example/flutter.dart';
 
-abstract class StaticColorsData with Diagnosticable {
-  const StaticColorsData();
-
-  const factory StaticColorsData.from({
+abstract class const StaticColorsData() with Diagnosticable {
+  const factory from({
     required ExtendedColor blue,
     required ExtendedColor yellow,
     required ExtendedColor red,
@@ -13,9 +11,9 @@ abstract class StaticColorsData with Diagnosticable {
     required ExtendedColor green,
     required ExtendedColor orange,
     required ExtendedColor pink,
-  }) = _StaticColorsData.from;
+  }) = _StaticColorsData;
 
-  factory StaticColorsData.fallback({
+  factory fallback({
     DynamicSchemeVariant variant = .tonalSpot,
     required Brightness brightness,
     DynamicSchemePlatform platform = DynamicScheme.defaultPlatform,
@@ -169,42 +167,16 @@ abstract class StaticColorsData with Diagnosticable {
   }
 }
 
-class _StaticColorsData extends StaticColorsData {
-  const _StaticColorsData.from({
-    required this.blue,
-    required this.yellow,
-    required this.red,
-    required this.purple,
-    required this.cyan,
-    required this.green,
-    required this.orange,
-    required this.pink,
-  });
-
-  @override
-  final ExtendedColor blue;
-
-  @override
-  final ExtendedColor yellow;
-
-  @override
-  final ExtendedColor red;
-
-  @override
-  final ExtendedColor purple;
-
-  @override
-  final ExtendedColor cyan;
-
-  @override
-  final ExtendedColor green;
-
-  @override
-  final ExtendedColor orange;
-
-  @override
-  final ExtendedColor pink;
-
+class const _StaticColorsData({
+  @override required final ExtendedColor blue,
+  @override required final ExtendedColor yellow,
+  @override required final ExtendedColor red,
+  @override required final ExtendedColor purple,
+  @override required final ExtendedColor cyan,
+  @override required final ExtendedColor green,
+  @override required final ExtendedColor orange,
+  @override required final ExtendedColor pink,
+}) extends StaticColorsData {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -223,11 +195,11 @@ class _StaticColorsData extends StaticColorsData {
       Object.hash(blue, yellow, red, purple, cyan, green, orange, pink);
 }
 
-class StaticColors extends InheritedTheme {
-  const StaticColors({super.key, required this.data, required super.child});
-
-  final StaticColorsData data;
-
+class const StaticColors({
+  super.key,
+  required final StaticColorsData data,
+  required super.child,
+}) extends InheritedTheme {
   @override
   bool updateShouldNotify(StaticColors oldWidget) => data != oldWidget.data;
 

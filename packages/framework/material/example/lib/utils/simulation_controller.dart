@@ -30,7 +30,7 @@ class SimulationController extends Animation<double>
         AnimationEagerListenerMixin,
         AnimationLocalListenersMixin,
         AnimationLocalStatusListenersMixin {
-  SimulationController({
+  new({
     required TickerProvider vsync,
     this.animationBehavior = .normal,
     this.lowerBound = 0.0,
@@ -44,7 +44,7 @@ class SimulationController extends Animation<double>
     _internalSetValue(value ?? lowerBound);
   }
 
-  SimulationController.unbounded({
+  new unbounded({
     required TickerProvider vsync,
     this.animationBehavior = .preserve,
     double value = 0.0,
@@ -248,28 +248,17 @@ class SimulationController extends Animation<double>
   }
 }
 
-class _InterpolationSimulation extends Simulation {
-  _InterpolationSimulation({
-    required this.duration,
-    this.begin = 0.0,
-    this.end = 1.0,
-    this.curve = Curves.linear,
-    this.scale = 1.0,
-  }) : assert(duration.inMicroseconds > 0),
-       _durationInSeconds =
-           duration.inMicroseconds * scale / Duration.microsecondsPerSecond;
+class _InterpolationSimulation({
+  required final Duration duration,
+  final double begin = 0.0,
+  final double end = 1.0,
+  final Curve curve = Curves.linear,
+  final double scale = 1.0,
+}) extends Simulation {
+  this : assert(duration.inMicroseconds > 0);
 
-  final Duration duration;
-
-  final double begin;
-
-  final double end;
-
-  final Curve curve;
-
-  final double scale;
-
-  final double _durationInSeconds;
+  final double _durationInSeconds =
+      duration.inMicroseconds * scale / Duration.microsecondsPerSecond;
 
   @override
   double x(double timeInSeconds) {
@@ -292,36 +281,30 @@ class _InterpolationSimulation extends Simulation {
 
 typedef _DirectionSetter = void Function(AnimationDirection direction);
 
-class _RepeatingSimulation extends Simulation {
-  _RepeatingSimulation(
-    double initialValue,
-    this.min,
-    this.max,
-    this.reverse,
-    Duration period,
-    this.directionSetter,
-    this.count,
-  ) : assert(
+class _RepeatingSimulation(
+  double initialValue,
+  final double min,
+  final double max,
+  final bool reverse,
+  Duration period,
+  final _DirectionSetter directionSetter,
+  final int? count,
+) extends Simulation {
+  this
+    : assert(
         count == null || count > 0,
         "Count must be greater than zero if not null.",
-      ),
-      _periodInSeconds = period.inMicroseconds / Duration.microsecondsPerSecond,
-      _initialT = (max == min)
-          ? 0.0
-          : ((clampDouble(initialValue, min, max) - min) / (max - min)) *
-                (period.inMicroseconds / Duration.microsecondsPerSecond) {
+      ) {
     assert(_periodInSeconds > 0.0);
     assert(_initialT >= 0.0);
   }
 
-  final double min;
-  final double max;
-  final bool reverse;
-  final int? count;
-  final _DirectionSetter directionSetter;
-
-  final double _periodInSeconds;
-  final double _initialT;
+  final double _periodInSeconds =
+      period.inMicroseconds / Duration.microsecondsPerSecond;
+  final double _initialT = (max == min)
+      ? 0.0
+      : ((clampDouble(initialValue, min, max) - min) / (max - min)) *
+            (period.inMicroseconds / Duration.microsecondsPerSecond);
 
   late final _exitTimeInSeconds = (count! * _periodInSeconds) - _initialT;
 
@@ -346,9 +329,8 @@ class _RepeatingSimulation extends Simulation {
   double dx(double timeInSeconds) => (max - min) / _periodInSeconds;
 
   @override
-  bool isDone(double timeInSeconds) {
-    // if [timeInSeconds] elapsed the [_exitTimeInSeconds] && [count] is not null,
-    // consider marking the simulation as "DONE"
-    return count != null && (timeInSeconds >= _exitTimeInSeconds);
-  }
+  bool isDone(double timeInSeconds) =>
+      // if [timeInSeconds] elapsed the [_exitTimeInSeconds] && [count] is not null,
+      // consider marking the simulation as "DONE"
+      count != null && (timeInSeconds >= _exitTimeInSeconds);
 }

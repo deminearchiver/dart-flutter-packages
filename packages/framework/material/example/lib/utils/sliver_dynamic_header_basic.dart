@@ -3,30 +3,21 @@ import 'dart:math' as math;
 import 'package:material_example/flutter.dart';
 
 @immutable
-class SliverDynamicHeaderLayoutInfo with Diagnosticable {
-  const SliverDynamicHeaderLayoutInfo({
-    required this.minExtent,
-    required this.maxExtent,
-    required this.currentExtent,
-    required this.shrinkOffset,
-  }) : assert(minExtent >= 0.0 && maxExtent >= 0.0 && maxExtent >= minExtent),
-       assert(currentExtent >= minExtent && currentExtent <= maxExtent),
-       assert(shrinkOffset >= 0.0 && shrinkOffset <= maxExtent - minExtent);
-
+class const SliverDynamicHeaderLayoutInfo({
   /// The smallest size which the header is allowed to reach
   /// when it shrinks at the start of the viewport.
-  final double minExtent;
+  required final double minExtent,
 
   /// The size of the header when it is not shrinking at the top of the
   /// viewport.
   ///
   /// This value is equal to or greater than [minExtent].
-  final double maxExtent;
+  required final double maxExtent,
 
   /// The current size of the header.
   ///
   /// This value is between [minExtent] and [maxExtent].
-  final double currentExtent;
+  required final double currentExtent,
 
   /// The distance from [maxExtent] towards [minExtent]
   /// representing the current amount by which the sliver has been shrunk.
@@ -37,7 +28,12 @@ class SliverDynamicHeaderLayoutInfo with Diagnosticable {
   /// be rendered with a dimension of [minExtent] in the main axis.
   ///
   /// The value will always be a positive number in that range.
-  final double shrinkOffset;
+  required final double shrinkOffset,
+}) with Diagnosticable {
+  this
+    : assert(minExtent >= 0.0 && maxExtent >= 0.0 && maxExtent >= minExtent),
+      assert(currentExtent >= minExtent && currentExtent <= maxExtent),
+      assert(shrinkOffset >= 0.0 && shrinkOffset <= maxExtent - minExtent);
 
   SliverDynamicHeaderLayoutInfo copyWith({
     double? minExtent,
@@ -82,21 +78,13 @@ class SliverDynamicHeaderLayoutInfo with Diagnosticable {
       Object.hash(minExtent, maxExtent, currentExtent, shrinkOffset);
 }
 
-typedef SliverDynamicHeaderBuilder =
-    Widget Function(
-      BuildContext context,
-      SliverDynamicHeaderLayoutInfo layoutInfo,
-    );
+typedef SliverDynamicHeaderBuilder = Widget Function(
+  BuildContext context,
+  SliverDynamicHeaderLayoutInfo layoutInfo,
+);
 
-class SliverDynamicHeader extends StatelessWidget {
-  /// Create a pinned header sliver that reacts to scrolling by resizing between
-  /// the intrinsic sizes of the min and max extent prototypes.
-  const SliverDynamicHeader({
-    super.key,
-    required this.minExtentPrototype,
-    required this.maxExtentPrototype,
-    required this.builder,
-  });
+class const SliverDynamicHeader({
+  super.key,
 
   /// Laid out once to define the minimum size of this sliver along the
   /// [CustomScrollView.scrollDirection] axis.
@@ -104,7 +92,7 @@ class SliverDynamicHeader extends StatelessWidget {
   /// If null, the minimum size of the sliver is 0.
   ///
   /// This widget is never made visible.
-  final Widget minExtentPrototype;
+  required final Widget minExtentPrototype,
 
   /// Laid out once to define the maximum size of this sliver along the
   /// [CustomScrollView.scrollDirection] axis.
@@ -113,9 +101,12 @@ class SliverDynamicHeader extends StatelessWidget {
   /// intrinsic size.
   ///
   /// This widget is never made visible.
-  final Widget maxExtentPrototype;
-
-  final SliverDynamicHeaderBuilder builder;
+  required final Widget maxExtentPrototype,
+  required final SliverDynamicHeaderBuilder builder,
+}) extends StatelessWidget {
+  /// Create a pinned header sliver that reacts to scrolling by resizing between
+  /// the intrinsic sizes of the min and max extent prototypes.
+  this;
 
   Widget _buildLayout(
     BuildContext context,
@@ -134,23 +125,12 @@ class SliverDynamicHeader extends StatelessWidget {
 
 enum _SliverDynamicHeaderSlot { minExtent, maxExtent, child }
 
-class _SliverDynamicHeader
-    extends
-        SlottedMultiChildRenderObjectWidget<
-          _SliverDynamicHeaderSlot,
-          RenderBox
-        > {
-  const _SliverDynamicHeader({
-    super.key,
-    required this.minExtentPrototype,
-    required this.maxExtentPrototype,
-    required this.child,
-  });
-
-  final Widget minExtentPrototype;
-  final Widget maxExtentPrototype;
-  final Widget child;
-
+class const _SliverDynamicHeader({
+  required final Widget minExtentPrototype,
+  required final Widget maxExtentPrototype,
+  required final Widget child,
+}) extends
+    SlottedMultiChildRenderObjectWidget<_SliverDynamicHeaderSlot, RenderBox> {
   @override
   Iterable<_SliverDynamicHeaderSlot> get slots =>
       _SliverDynamicHeaderSlot.values;
