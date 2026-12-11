@@ -42,21 +42,65 @@ const _tens = <String>[
   "ninety",
 ];
 
-String _intToNaturalLanguage(int value) {
-  if (value < 20) return _ones[value];
-  if (value < 100) {
-    final t = value ~/ 10;
-    final r = value % 10;
-    return _tens[t] + (r > 0 ? "_${_ones[r]}" : "");
+// Scale names covering the full 64-bit range for Dart integers.
+const _scales = <String>[
+  "",
+  "thousand",
+  "million",
+  "billion",
+  "trillion",
+  "quadrillion",
+  "quintillion",
+];
+
+void _appendUnderThousand(List<String> words, int value) {
+  assert(value > 0 && value < 1000);
+  final hundreds = value ~/ 100;
+  final remainder = value % 100;
+  if (hundreds > 0) {
+    words
+      ..add(_ones[hundreds])
+      ..add("hundred");
   }
-  if (value < 1000) {
-    final h = value ~/ 100;
-    final r = value % 100;
-    if (r == 0) return "${_ones[h]}_hundred";
-    if (r < 10) return "${_ones[h]}_o_${_ones[r]}";
-    return "${_ones[h]}_${_intToNaturalLanguage(r)}";
+  if (remainder == 0) return;
+  if (remainder < 20) {
+    words.add(_ones[remainder]);
+  } else {
+    final tens = remainder ~/ 10;
+    final ones = remainder % 10;
+    words.add(_tens[tens]);
+    if (ones > 0) words.add(_ones[ones]);
   }
-  return value.toString();
+}
+
+@internal
+List<String> intToNaturalLanguage(int value) {
+  if (value == 0) return [_ones[0]];
+
+  if (value > 0 && value < 1000) {
+    final words = <String>[];
+    _appendUnderThousand(words, value);
+    return words;
+  }
+
+  // Extract base-1000 chunks in the negative domain so that the minimum 64-bit
+  // signed integer never overflows on negation. The "remainder()" method is
+  // truncating and pairs with the "~/" operator, unlike the "%" operator.
+  final chunks = <int>[];
+  var remaining = value > 0 ? -value : value;
+  while (remaining != 0) {
+    chunks.add(-remaining.remainder(1000));
+    remaining ~/= 1000;
+  }
+
+  final words = <String>[if (value < 0) "minus"];
+  for (var i = chunks.length - 1; i >= 0; i--) {
+    final chunk = chunks[i];
+    if (chunk == 0) continue;
+    _appendUnderThousand(words, chunk);
+    if (i > 0) words.add(_scales[i]);
+  }
+  return words;
 }
 
 @internal
@@ -71,13 +115,16 @@ String sanitizeIconIdentifier(
   if (match != null) {
     final numStr = match.group(1)!;
     final rest = match.group(2)!;
-    final words = _intToNaturalLanguage(int.parse(numStr));
-    if (rest.isEmpty) {
-      name = words;
-    } else if (rest.startsWith('_')) {
-      name = words + rest;
-    } else {
-      name = '${words}_$rest';
+    final number = int.tryParse(numStr);
+    if (number != null) {
+      final words = intToNaturalLanguage(number).join("_");
+      if (rest.isEmpty) {
+        name = words;
+      } else if (rest.startsWith("_")) {
+        name = words + rest;
+      } else {
+        name = "${words}_$rest";
+      }
     }
   }
   if (_reservedWords.contains(name) || reservedIdentifiers.contains(name)) {

@@ -1,5 +1,11 @@
 ## Unreleased
 
+- Overhauled numeric prefix conversion in icon identifier sanitization.
+  - Numeric prefixes across the entire signed 64-bit Dart `int` range are now converted to standard American English numerals, replacing the previous `0..999` limit.
+  - Generated identifiers for numbers `>= 100` now use standard English cardinals instead of colloquial forms or raw digit fallbacks.
+  - Numeric prefixes exceeding the 64-bit `int` range now safely fall back to `$`-prefixing instead of throwing a `FormatException`.
+  - Refactored the internal `intToNaturalLanguage()` utility to return `List<String>` and added unit tests covering the full `int` range.
+
 - Migrated icon identifier sanitization from a hardcoded Dart reserved words list to [`package:dart_keywords`](https://pub.dev/packages/dart_keywords).
   - Reserved words are now sourced from `DartKeywords.forLatest()`.
   - Existing generated icon identifiers remain unchanged.
