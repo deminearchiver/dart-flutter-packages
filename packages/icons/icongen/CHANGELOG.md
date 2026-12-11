@@ -1,4 +1,4 @@
-## Unreleased
+## 0.7.1+1
 
 - Fixed package changelog rendering on Pub.
   - The changelog no longer includes detailed descriptions of added/updated variable axis tags.
