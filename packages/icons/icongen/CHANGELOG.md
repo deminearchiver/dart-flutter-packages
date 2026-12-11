@@ -1,4 +1,4 @@
-## Unreleased
+## 0.7.0
 
 - Overhauled numeric prefix conversion in icon identifier sanitization.
   - Numeric prefixes across the entire signed 64-bit Dart `int` range are now converted to standard American English numerals, replacing the previous `0..999` limit.

@@ -9118,14 +9118,14 @@ abstract final class GoogleSymbolsOutlined {
   /// Google Symbols Outlined icon named "one".
   static const IconData one = IconData(0xe9c6, fontFamily: fontFamily, fontPackage: fontPackage);
 
+  /// Google Symbols Outlined icon named "_123".
+  static const IconData one_hundred_twenty_three = IconData(0xeb8d, fontFamily: fontFamily, fontPackage: fontPackage);
+
   /// Google Symbols Outlined icon named "_1k".
   static const IconData one_k = IconData(0xe95c, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Outlined icon named "_1k_plus".
   static const IconData one_k_plus = IconData(0xe95d, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Outlined icon named "_123".
-  static const IconData one_twenty_three = IconData(0xeb8d, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Outlined icon named "_1x_mobiledata".
   static const IconData one_x_mobiledata = IconData(0xefcd, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -13042,6 +13042,9 @@ abstract final class GoogleSymbolsOutlined {
   /// Google Symbols Outlined icon named "_3g_mobiledata_badge".
   static const IconData three_g_mobiledata_badge = IconData(0xf7f0, fontFamily: fontFamily, fontPackage: fontPackage);
 
+  /// Google Symbols Outlined icon named "_360".
+  static const IconData three_hundred_sixty = IconData(0xe577, fontFamily: fontFamily, fontPackage: fontPackage);
+
   /// Google Symbols Outlined icon named "_3k".
   static const IconData three_k = IconData(0xe966, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -13053,9 +13056,6 @@ abstract final class GoogleSymbolsOutlined {
 
   /// Google Symbols Outlined icon named "_3p".
   static const IconData three_p = IconData(0xefd1, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Outlined icon named "_360".
-  static const IconData three_sixty = IconData(0xe577, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Outlined icon named "thumb_down".
   static const IconData thumb_down = IconData(0xe816, fontFamily: fontFamily, fontPackage: fontPackage);

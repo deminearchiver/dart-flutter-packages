@@ -1826,7 +1826,7 @@ abstract final class LuminousSymbols {
   static const IconData thinking_model = IconData(0xfff50, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Luminous Symbols icon named "_360".
-  static const IconData three_sixty = IconData(0xe577, fontFamily: fontFamily, fontPackage: fontPackage);
+  static const IconData three_hundred_sixty = IconData(0xe577, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Luminous Symbols icon named "thumb_down".
   static const IconData thumb_down = IconData(0xe8db, fontFamily: fontFamily, fontPackage: fontPackage);

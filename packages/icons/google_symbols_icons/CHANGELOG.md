@@ -1,3 +1,9 @@
+## Unreleased
+
+- Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.7.0` and regenerated icon bindings.
+  - Renamed `one_twenty_three` to `one_hundred_twenty_three`.
+  - Renamed `three_sixty` to `three_hundred_sixty`.
+
 ## 0.1.15
 
 - Rolled the Google Symbols font from `v472` to `v476`.

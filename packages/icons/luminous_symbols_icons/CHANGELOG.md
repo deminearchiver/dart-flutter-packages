@@ -1,3 +1,8 @@
+## Unreleased
+
+- Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.7.0` and regenerated icon bindings.
+  - Renamed `three_sixty` to `three_hundred_sixty`.
+
 ## 0.1.13
 
 - Rolled the Luminous Symbols font from `v66` to `v67`.
