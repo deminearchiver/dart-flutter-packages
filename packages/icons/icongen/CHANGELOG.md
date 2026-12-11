@@ -1,3 +1,11 @@
+## Unreleased
+
+- Migrated icon identifier sanitization from a hardcoded Dart reserved words list to [`package:dart_keywords`](https://pub.dev/packages/dart_keywords).
+  - Reserved words are now sourced from `DartKeywords.forLatest()`.
+  - Existing generated icon identifiers remain unchanged.
+  - Added unit tests for identifier sanitization.
+  - Added `dart_keywords` (`^0.1.1`) and `dev:test` (`^1.31.1`) dependencies.
+
 ## 0.6.1
 
 - Updated `VariableAxisTag` generator script.

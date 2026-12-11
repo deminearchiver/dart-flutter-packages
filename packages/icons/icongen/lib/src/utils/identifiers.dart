@@ -1,44 +1,10 @@
-// This list is sourced from the latest Dart language specification draft,
-// section "Reserved Words".
-//
-// See: https://dart.dev/resources/language/spec.
+import 'package:dart_keywords/dart_keywords.dart';
 import 'package:meta/meta.dart';
 
-const _reservedWords = <String>[
-  "assert",
-  "break",
-  "case",
-  "catch",
-  "class",
-  "const",
-  "continue",
-  "default",
-  "do",
-  "else",
-  "enum",
-  "extends",
-  "false",
-  "final",
-  "finally",
-  "for",
-  "if",
-  "in",
-  "is",
-  "new",
-  "null",
-  "rethrow",
-  "return",
-  "super",
-  "switch",
-  "this",
-  "throw",
-  "true",
-  "try",
-  "var",
-  "void",
-  "while",
-  "with",
-];
+final _reservedWords = <String>{
+  for (final keyword in DartKeywords.forLatest().allKeywords)
+    if (keyword.reserveType == .reserved) keyword.name,
+};
 
 const _ones = <String>[
   "zero",
