@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.0
 
 - Bumped minimum SDK versions to Dart 3.13 and Flutter 3.47.
 
