@@ -49,9 +49,7 @@ final class const BindingsBuilder({
       },
     );
 
-    final renamedIcons = _renameDuplicateIcons(identifiedIcons);
-
-    return renamedIcons.toList(growable: false)
+    return identifiedIcons.toList(growable: false)
       ..sort((a, b) => a.identifier.compareTo(b.identifier));
   }
 
@@ -128,48 +126,23 @@ Iterable<IconGlyph> _uniqueIconGlyphsByName(
 Iterable<_Icon> _identifyIcons(
   Iterable<IconGlyph> iconGlyphs, {
   Set<String> reservedIdentifiers = const {},
-}) => iconGlyphs.map((iconGlyph) {
-  final IconGlyph(:codePoint, :name) = iconGlyph;
-  final hex = iconGlyph.codePoint.toRadixString(16);
-  final rawIdentifier = name ?? "\$${hex.toLowerCase()}";
-  return _Icon(
-    codePoint: codePoint,
-    name: name,
-    identifier: sanitizeIconIdentifier(
-      rawIdentifier,
-      reservedIdentifiers: reservedIdentifiers,
-    ),
+}) sync* {
+  final glyphs = iconGlyphs.toList(growable: false);
+  final identifiers = sanitizeIconIdentifiers(
+    glyphs.map((iconGlyph) {
+      final hex = iconGlyph.codePoint.toRadixString(16);
+      return iconGlyph.name ?? "\$${hex.toLowerCase()}";
+    }),
+    reservedIdentifiers: reservedIdentifiers,
   );
-});
-
-Iterable<_Icon> _renameDuplicateIcons(Iterable<_Icon> icons) sync* {
-  final identifierToCount = <String, int>{};
-  for (final _Icon(:identifier) in icons) {
-    identifierToCount.update(
-      identifier,
-      (value) => value + 1,
-      ifAbsent: () => 1,
+  final identifierIterator = identifiers.iterator;
+  for (final iconGlyph in glyphs) {
+    identifierIterator.moveNext();
+    yield _Icon(
+      codePoint: iconGlyph.codePoint,
+      name: iconGlyph.name,
+      identifier: identifierIterator.current,
     );
-  }
-
-  final identifierToIndex = <String, int>{};
-  for (final icon in icons) {
-    final identifier = icon.identifier;
-    final count = identifierToCount[identifier]!;
-    if (count > 1) {
-      final index = identifierToIndex.update(
-        identifier,
-        (value) => value + 1,
-        ifAbsent: () => 0,
-      );
-      yield _Icon(
-        codePoint: icon.codePoint,
-        name: icon.name,
-        identifier: "$identifier\$$index",
-      );
-    } else {
-      yield icon;
-    }
   }
 }
 

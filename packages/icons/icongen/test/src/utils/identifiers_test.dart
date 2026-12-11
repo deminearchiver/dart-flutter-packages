@@ -3,182 +3,10 @@ import 'package:icongen/src/utils/identifiers.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group("intToNaturalLanguage", () {
-    test("converts zero, ones, teens, and tens", () {
-      expect(intToNaturalLanguage(0), equals(["zero"]));
-      expect(intToNaturalLanguage(1), equals(["one"]));
-      expect(intToNaturalLanguage(9), equals(["nine"]));
-      expect(intToNaturalLanguage(10), equals(["ten"]));
-      expect(intToNaturalLanguage(11), equals(["eleven"]));
-      expect(intToNaturalLanguage(19), equals(["nineteen"]));
-      expect(intToNaturalLanguage(20), equals(["twenty"]));
-      expect(intToNaturalLanguage(21), equals(["twenty", "one"]));
-      expect(intToNaturalLanguage(40), equals(["forty"]));
-      expect(intToNaturalLanguage(42), equals(["forty", "two"]));
-      expect(intToNaturalLanguage(99), equals(["ninety", "nine"]));
-    });
-
-    test("converts hundreds in standard American English without 'and'", () {
-      expect(intToNaturalLanguage(100), equals(["one", "hundred"]));
-      expect(intToNaturalLanguage(101), equals(["one", "hundred", "one"]));
-      expect(intToNaturalLanguage(105), equals(["one", "hundred", "five"]));
-      expect(intToNaturalLanguage(115), equals(["one", "hundred", "fifteen"]));
-      expect(
-        intToNaturalLanguage(123),
-        equals(["one", "hundred", "twenty", "three"]),
-      );
-      expect(intToNaturalLanguage(360), equals(["three", "hundred", "sixty"]));
-      expect(
-        intToNaturalLanguage(999),
-        equals(["nine", "hundred", "ninety", "nine"]),
-      );
-    });
-
-    test("converts all short-scale boundaries up to quintillion", () {
-      expect(intToNaturalLanguage(1000), equals(["one", "thousand"]));
-      expect(intToNaturalLanguage(1001), equals(["one", "thousand", "one"]));
-      expect(intToNaturalLanguage(1010), equals(["one", "thousand", "ten"]));
-      expect(
-        intToNaturalLanguage(1234),
-        equals(["one", "thousand", "two", "hundred", "thirty", "four"]),
-      );
-      expect(intToNaturalLanguage(1000000), equals(["one", "million"]));
-      expect(intToNaturalLanguage(1000000000), equals(["one", "billion"]));
-      expect(intToNaturalLanguage(1000000000000), equals(["one", "trillion"]));
-      expect(
-        intToNaturalLanguage(1000000000000000),
-        equals(["one", "quadrillion"]),
-      );
-      expect(
-        intToNaturalLanguage(int.parse("1000000000000000000")),
-        equals(["one", "quintillion"]),
-      );
-    });
-
-    test("skips empty intermediate scale chunks", () {
-      expect(intToNaturalLanguage(1000001), equals(["one", "million", "one"]));
-      expect(
-        intToNaturalLanguage(1001000),
-        equals(["one", "million", "one", "thousand"]),
-      );
-      expect(
-        intToNaturalLanguage(1000005000),
-        equals(["one", "billion", "five", "thousand"]),
-      );
-      expect(
-        intToNaturalLanguage(1234567890),
-        equals([
-          "one",
-          "billion",
-          "two",
-          "hundred",
-          "thirty",
-          "four",
-          "million",
-          "five",
-          "hundred",
-          "sixty",
-          "seven",
-          "thousand",
-          "eight",
-          "hundred",
-          "ninety",
-        ]),
-      );
-    });
-
-    test("converts negative integers using 'minus' prefix", () {
-      expect(intToNaturalLanguage(-1), equals(["minus", "one"]));
-      expect(intToNaturalLanguage(-19), equals(["minus", "nineteen"]));
-      expect(intToNaturalLanguage(-42), equals(["minus", "forty", "two"]));
-      expect(intToNaturalLanguage(-100), equals(["minus", "one", "hundred"]));
-      expect(intToNaturalLanguage(-1000), equals(["minus", "one", "thousand"]));
-      expect(
-        intToNaturalLanguage(-1000001),
-        equals(["minus", "one", "million", "one"]),
-      );
-      expect(
-        intToNaturalLanguage(int.parse("-1000000000000000000")),
-        equals(["minus", "one", "quintillion"]),
-      );
-    });
-
-    test("converts exact 64-bit signed int min and max extremes", () {
-      final intMax = int.parse("9223372036854775807");
-      final intMinPlusOne = int.parse("-9223372036854775807");
-      final intMin = int.parse("-9223372036854775808");
-
-      const maxWords = <String>[
-        "nine",
-        "quintillion",
-        "two",
-        "hundred",
-        "twenty",
-        "three",
-        "quadrillion",
-        "three",
-        "hundred",
-        "seventy",
-        "two",
-        "trillion",
-        "thirty",
-        "six",
-        "billion",
-        "eight",
-        "hundred",
-        "fifty",
-        "four",
-        "million",
-        "seven",
-        "hundred",
-        "seventy",
-        "five",
-        "thousand",
-        "eight",
-        "hundred",
-        "seven",
-      ];
-
-      expect(intToNaturalLanguage(intMax), equals(maxWords));
-      expect(
-        intToNaturalLanguage(intMinPlusOne),
-        equals(["minus", ...maxWords]),
-      );
-      expect(
-        intToNaturalLanguage(intMin),
-        equals(["minus", ...maxWords.sublist(0, maxWords.length - 1), "eight"]),
-      );
-    });
-
-    test("returns fresh mutable lists of lowercase alphabetic tokens", () {
-      final zeroWords = intToNaturalLanguage(0)..add("extra");
-      expect(zeroWords, equals(["zero", "extra"]));
-      expect(intToNaturalLanguage(0), equals(["zero"]));
-
-      final wordPattern = RegExp(r"^[a-z]+$");
-      for (final sample in <int>[
-        0,
-        1,
-        21,
-        123,
-        1000,
-        -42,
-        int.parse("9223372036854775807"),
-        int.parse("-9223372036854775808"),
-      ]) {
-        final words = intToNaturalLanguage(sample);
-        expect(words, isNotEmpty);
-        for (final word in words) {
-          expect(wordPattern.hasMatch(word), isTrue, reason: "Token: '$word'");
-        }
-      }
-    });
-  });
-
   group("sanitizeIconIdentifier", () {
     final latestKeywords = DartKeywords.forLatest();
 
-    test("escapes all Dart reserved words with a trailing dollar sign", () {
+    test("prefixes all Dart reserved words with a leading dollar sign", () {
       final reservedWords = [
         for (final keyword in latestKeywords.allKeywords)
           if (keyword.reserveType == .reserved) keyword.name,
@@ -188,8 +16,8 @@ void main() {
       for (final word in reservedWords) {
         expect(
           sanitizeIconIdentifier(word),
-          equals("$word\$"),
-          reason: "Reserved word '$word' must be escaped.",
+          equals("\$$word"),
+          reason: "Reserved word '$word' must be prefixed with '\$'.",
         );
       }
     });
@@ -226,7 +54,7 @@ void main() {
       }
     });
 
-    test("escapes caller-provided reserved identifiers", () {
+    test("prefixes caller-provided reserved identifiers with dollar sign", () {
       const reserved = {
         "MyIcons",
         "fontFamily",
@@ -236,40 +64,199 @@ void main() {
       for (final name in reserved) {
         expect(
           sanitizeIconIdentifier(name, reservedIdentifiers: reserved),
-          equals("$name\$"),
+          equals("\$$name"),
         );
       }
     });
 
+    test("resolves cascading collisions with reserved identifiers", () {
+      expect(
+        sanitizeIconIdentifier(
+          "fontFamily",
+          reservedIdentifiers: const {"fontFamily", r"$fontFamily"},
+        ),
+        equals(r"$$fontFamily"),
+      );
+      expect(
+        sanitizeIconIdentifier(
+          "switch",
+          reservedIdentifiers: const {r"$switch"},
+        ),
+        equals(r"$$switch"),
+      );
+      expect(
+        sanitizeIconIdentifier("360", reservedIdentifiers: const {r"$360"}),
+        equals(r"$$360"),
+      );
+    });
+
+    test("prefixes numeric-leading identifiers with dollar sign", () {
+      expect(sanitizeIconIdentifier("0"), equals(r"$0"));
+      expect(sanitizeIconIdentifier("10k"), equals(r"$10k"));
+      expect(sanitizeIconIdentifier("100"), equals(r"$100"));
+      expect(sanitizeIconIdentifier("_123"), equals(r"$123"));
+      expect(sanitizeIconIdentifier("_360"), equals(r"$360"));
+      expect(sanitizeIconIdentifier("3d_rotation"), equals(r"$3d_rotation"));
+      expect(sanitizeIconIdentifier("_3d_rotation"), equals(r"$3d_rotation"));
+      expect(sanitizeIconIdentifier("1000_icon"), equals(r"$1000_icon"));
+      expect(
+        sanitizeIconIdentifier("99999999999999999999_icon"),
+        equals(r"$99999999999999999999_icon"),
+      );
+    });
+
+    test("preserves existing dollar-prefixed identifiers", () {
+      expect(sanitizeIconIdentifier(r"$a0"), equals(r"$a0"));
+      expect(sanitizeIconIdentifier(r"$20"), equals(r"$20"));
+      expect(sanitizeIconIdentifier(r"$_foo"), equals(r"$_foo"));
+      expect(sanitizeIconIdentifier(r"$"), equals(r"$"));
+    });
+
+    test("normalizes invalid characters, leading underscores, and empty", () {
+      expect(sanitizeIconIdentifier("_home"), equals("home"));
+      expect(sanitizeIconIdentifier("__switch"), equals(r"$switch"));
+      expect(
+        sanitizeIconIdentifier("arrow-back.filled"),
+        equals("arrow_back_filled"),
+      );
+      expect(sanitizeIconIdentifier(".notdef"), equals("notdef"));
+      expect(sanitizeIconIdentifier(".null"), equals(r"$null"));
+      expect(sanitizeIconIdentifier("-360"), equals(r"$360"));
+      expect(sanitizeIconIdentifier("--switch"), equals(r"$switch"));
+      expect(sanitizeIconIdentifier("a + b / c"), equals("a_b_c"));
+      expect(sanitizeIconIdentifier("café"), equals("caf_"));
+      expect(sanitizeIconIdentifier("___"), equals(r"$"));
+      expect(sanitizeIconIdentifier("---"), equals(r"$"));
+      expect(sanitizeIconIdentifier(""), equals(r"$"));
+    });
+
+    test("always produces valid public non-reserved Dart identifiers", () {
+      final validPublicIdentifier = RegExp(r"^[a-zA-Z$][a-zA-Z0-9_$]*$");
+      final reservedWords = {
+        for (final keyword in latestKeywords.allKeywords)
+          if (keyword.reserveType == .reserved) keyword.name,
+      };
+      const reservedIdentifiers = {
+        "MyIcons",
+        "fontFamily",
+        r"$fontFamily",
+        r"$switch",
+      };
+
+      for (final raw in const [
+        "",
+        "_",
+        "___",
+        "---",
+        "...",
+        "   ",
+        "0",
+        "_360",
+        "3d_rotation",
+        ".notdef",
+        ".null",
+        "-home",
+        "switch",
+        "__switch",
+        "fontFamily",
+        r"$a0",
+        "a + b / c",
+        "✓",
+        "café",
+      ]) {
+        final sanitized = sanitizeIconIdentifier(
+          raw,
+          reservedIdentifiers: reservedIdentifiers,
+        );
+        expect(
+          validPublicIdentifier.hasMatch(sanitized),
+          isTrue,
+          reason: "Input '$raw' produced invalid identifier '$sanitized'.",
+        );
+        expect(reservedWords, isNot(contains(sanitized)));
+        expect(reservedIdentifiers, isNot(contains(sanitized)));
+      }
+    });
+  });
+
+  group("sanitizeIconIdentifiers", () {
     test(
-      "normalizes leading underscores, separators, digits, and empty names",
+      "prefixes each subsequent duplicate with one additional dollar sign",
       () {
-        expect(sanitizeIconIdentifier("__switch"), equals(r"switch$"));
         expect(
-          sanitizeIconIdentifier("arrow-back.filled"),
-          equals("arrow_back_filled"),
+          sanitizeIconIdentifiers(const ["home", "_home", "__home"]).toList(),
+          equals([r"home", r"$home", r"$$home"]),
         );
         expect(
-          sanitizeIconIdentifier("3d_rotation"),
-          equals("three_d_rotation"),
-        );
-        expect(sanitizeIconIdentifier("10k"), equals("ten_k"));
-        expect(sanitizeIconIdentifier("100"), equals("one_hundred"));
-        expect(
-          sanitizeIconIdentifier("_123"),
-          equals("one_hundred_twenty_three"),
-        );
-        expect(sanitizeIconIdentifier("_360"), equals("three_hundred_sixty"));
-        expect(
-          sanitizeIconIdentifier("1000_icon"),
-          equals("one_thousand_icon"),
+          sanitizeIconIdentifiers(const [
+            "arrow-back",
+            "arrow_back",
+            "arrow.back",
+          ]).toList(),
+          equals([r"arrow_back", r"$arrow_back", r"$$arrow_back"]),
         );
         expect(
-          sanitizeIconIdentifier("99999999999999999999_icon"),
-          equals(r"$99999999999999999999_icon"),
+          sanitizeIconIdentifiers(const ["_360", "360", "-360"]).toList(),
+          equals([r"$360", r"$$360", r"$$$360"]),
         );
-        expect(sanitizeIconIdentifier(""), equals(r"$"));
+        expect(
+          sanitizeIconIdentifiers(const ["switch", "_switch", "__switch"])
+              .toList(),
+          equals([r"$switch", r"$$switch", r"$$$switch"]),
+        );
+        expect(
+          sanitizeIconIdentifiers(const ["", "_", "___"]).toList(),
+          equals([r"$", r"$$", r"$$$"]),
+        );
       },
     );
+
+    test("avoids cross-collisions with reserved and prior identifiers", () {
+      expect(
+        sanitizeIconIdentifiers(
+          const ["fontFamily", "_fontFamily", "MyIcons", "_MyIcons"],
+          reservedIdentifiers: const {"MyIcons", "fontFamily"},
+        ).toList(),
+        equals([r"$fontFamily", r"$$fontFamily", r"$MyIcons", r"$$MyIcons"]),
+      );
+      expect(
+        sanitizeIconIdentifiers(const [r"$foo", "foo", "_foo"]).toList(),
+        equals([r"$foo", r"foo", r"$$foo"]),
+      );
+      expect(
+        sanitizeIconIdentifiers(const ["foo", "_foo", r"$foo"]).toList(),
+        equals([r"foo", r"$foo", r"$$foo"]),
+      );
+    });
+
+    test("guarantees unique valid public identifiers across mixed inputs", () {
+      final results = sanitizeIconIdentifiers(
+        const [
+          "home",
+          "_home",
+          r"$home",
+          "switch",
+          "_switch",
+          "360",
+          "_360",
+          ".notdef",
+          "notdef",
+          ".null",
+          "null",
+          "fontFamily",
+          "_fontFamily",
+          "",
+          "___",
+          "---",
+        ],
+        reservedIdentifiers: const {"MyIcons", "fontFamily"},
+      ).toList();
+
+      expect(results.toSet().length, equals(results.length));
+      final validPublicIdentifier = RegExp(r"^[a-zA-Z$][a-zA-Z0-9_$]*$");
+      for (final id in results) {
+        expect(validPublicIdentifier.hasMatch(id), isTrue, reason: id);
+      }
+    });
   });
 }

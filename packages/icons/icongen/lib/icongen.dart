@@ -9,8 +9,8 @@ library;
 
 export 'src/icongen.dart'
     hide
-        intToNaturalLanguage,
         sanitizeIconIdentifier,
+        sanitizeIconIdentifiers,
         BindingsBuilderResultFactory,
         SubsetBuilderResultFactory,
         tryCreateBlob,

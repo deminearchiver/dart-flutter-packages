@@ -1,3 +1,11 @@
+## Unreleased
+
+- Overhauled icon identifier sanitization to use uniform `$`-prefixing instead of natural-language numerals and `$`-suffixing.
+  - Removed the natural-language number conversion system: identifiers starting with digits are now prefixed with `$`.
+  - Dart reserved words and caller-reserved identifiers are now prefixed with `$` instead of suffixed.
+  - Duplicate sanitized identifiers are now disambiguated by prefixing each subsequent duplicate with an additional `$`, while avoiding collisions with reserved and already-assigned identifiers.
+  - Any characters invalid in Dart identifiers are now replaced with `_` before stripping leading underscores, preventing glyph names from producing private identifiers or invalid Dart syntax.
+
 ## 0.7.1+1
 
 - Fixed package changelog rendering on Pub.
