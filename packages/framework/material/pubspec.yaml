@@ -28,7 +28,7 @@ dependencies:
   androidx_graphics_shapes: ^2.0.0
   collection: ^1.19.1
   cupertino_ui: ^1.0.0
-  google_symbols_icons: ^0.2.0
+  google_symbols_icons: ^0.3.0
   libmonet: 2.0.0-dev.24
   luminous_symbols_icons: ^0.2.0
   material_3p: ^0.6.0
