@@ -4,27 +4,18 @@ import 'package:meta/meta.dart';
 
 @optionalTypeArgs
 @immutable
-class PipelineSubsetResult<EntryType extends PipelineEntry>
-    extends SubsetResult {
-  const PipelineSubsetResult(
-    this.entry, {
-    required super.bytes,
-    required this.format,
-    required this.asset,
-  });
-
-  PipelineSubsetResult.fromSubsetResult(
+class const PipelineSubsetResult<EntryType extends PipelineEntry>(
+  final EntryType entry, {
+  required super.bytes,
+  required final SubsetFormat format,
+  required final Uri asset,
+}) extends SubsetResult {
+  new fromSubsetResult(
     SubsetResult subsetResult, {
-    required this.entry,
-    required this.format,
-    required this.asset,
-  }) : super(bytes: subsetResult.bytes);
-
-  final EntryType entry;
-
-  final SubsetFormat format;
-
-  final Uri asset;
+    required EntryType entry,
+    required SubsetFormat format,
+    required Uri asset,
+  }) : this(entry, bytes: subsetResult.bytes, format: format, asset: asset);
 
   @override
   String toString() =>
@@ -48,16 +39,14 @@ class PipelineSubsetResult<EntryType extends PipelineEntry>
 
 @optionalTypeArgs
 @immutable
-class PipelineBindingsResult<EntryType extends PipelineEntry>
-    extends BindingsResult {
-  const PipelineBindingsResult(this.entry, {required super.code});
-
-  PipelineBindingsResult.fromBindingsResult(
+class const PipelineBindingsResult<EntryType extends PipelineEntry>(
+  final EntryType entry, {
+  required super.code,
+}) extends BindingsResult {
+  new fromBindingsResult(
     BindingsResult bindingsResult, {
-    required this.entry,
-  }) : super(code: bindingsResult.code);
-
-  final EntryType entry;
+    required EntryType entry,
+  }) : this(entry, code: bindingsResult.code);
 
   @override
   String toString() =>

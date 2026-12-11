@@ -1,8 +1,6 @@
 import 'package:icongen/icongen.dart';
 
-abstract interface class PipelineEntry {
-  const PipelineEntry();
-
+abstract interface class const PipelineEntry() {
   Uri get input;
 
   VariableAxisConstraints get variableAxisConstraints;

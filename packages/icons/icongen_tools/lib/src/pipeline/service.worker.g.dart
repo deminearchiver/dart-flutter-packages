@@ -4,7 +4,7 @@
 part of 'service.dart';
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.1 (Squadron 7.4.3)
+// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.5)
 // **************************************************************************
 
 // dart format width=80
@@ -137,6 +137,7 @@ WorkerService $PipelineServiceInitializer(WorkerRequest $req) =>
 base class PipelineServiceWorker extends Worker
     with _$PipelineService$Invoker, _$PipelineService$Facade
     implements PipelineService {
+  // ignore: use_super_parameters
   PipelineServiceWorker({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -146,6 +147,7 @@ base class PipelineServiceWorker extends Worker
          exceptionManager: exceptionManager,
        );
 
+  // ignore: use_super_parameters
   PipelineServiceWorker.vm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -163,6 +165,7 @@ base class PipelineServiceWorker extends Worker
 base class PipelineServiceWorkerPool extends WorkerPool<PipelineServiceWorker>
     with _$PipelineService$Facade
     implements PipelineService {
+  // ignore: use_super_parameters
   PipelineServiceWorkerPool({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -176,6 +179,7 @@ base class PipelineServiceWorkerPool extends WorkerPool<PipelineServiceWorker>
          exceptionManager: exceptionManager,
        );
 
+  // ignore: use_super_parameters
   PipelineServiceWorkerPool.vm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,

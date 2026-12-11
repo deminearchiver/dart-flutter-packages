@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
+
 import 'package:icongen/icongen.dart';
 import 'package:squadron/squadron.dart';
 
@@ -22,7 +23,7 @@ base class PipelineService {
       subsetFormat: subsetFormat,
     );
     // ignore: invalid_use_of_internal_member
-    return subsetBuilder.buildInternal(({required bytes}) => bytes);
+    return await subsetBuilder.buildInternal(({required bytes}) => bytes);
   }
 
   @SquadronMethod()
@@ -41,6 +42,6 @@ base class PipelineService {
       forceTreeShakeIconGlyph: forceTreeShakeIconGlyph,
     );
     // ignore: invalid_use_of_internal_member
-    return subsetBuilder.buildInternal(({required code}) => code);
+    return await subsetBuilder.buildInternal(({required code}) => code);
   }
 }

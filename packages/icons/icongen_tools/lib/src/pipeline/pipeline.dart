@@ -75,12 +75,11 @@ String _formatCompression({
       "$before → $after ($sign$percentage)";
 }
 
-class _ThrottledStdout implements Stdout {
-  _ThrottledStdout(this._parent, {required Duration flushInterval}) {
+class _ThrottledStdout(final Stdout _parent, {required Duration flushInterval})
+    implements Stdout {
+  this {
     _timer = Timer.periodic(flushInterval, (_) => _flush());
   }
-
-  final Stdout _parent;
 
   late final Timer _timer;
 
@@ -146,13 +145,13 @@ class _ThrottledStdout implements Stdout {
   @override
   Future<void> flush() async {
     _flush();
-    return _parent.flush();
+    await _parent.flush();
   }
 
   @override
   Future<void> close() async {
     dispose();
-    return _parent.close();
+    await _parent.close();
   }
 
   @override
@@ -176,11 +175,8 @@ class _ThrottledStdout implements Stdout {
   IOSink get nonBlocking => _parent.nonBlocking;
 }
 
-class AssetManager {
-  AssetManager({Logger? logger})
-    : logger = logger ?? Logger("icongen_tools.pipeline.assets");
-
-  final Logger logger;
+class AssetManager({Logger? logger}) {
+  final logger = logger ?? Logger("icongen_tools.pipeline.assets");
 
   Future<Map<PipelineEntry, Uint8List>> loadFonts(
     Iterable<PipelineEntry> entries,
@@ -286,11 +282,8 @@ class AssetManager {
   }
 }
 
-class SubsetEngine {
-  SubsetEngine({Logger? logger})
-    : _logger = logger ?? Logger("icongen_tools.pipeline.subset");
-
-  final Logger _logger;
+class SubsetEngine({Logger? logger}) {
+  final _logger = logger ?? Logger("icongen_tools.pipeline.subset");
 
   Future<Iterable<PipelineSubsetResult>> buildSubsets(
     Iterable<PipelineEntry> entries,
@@ -352,15 +345,12 @@ class SubsetEngine {
       }
     }
 
-    return Future.wait(tasks);
+    return await Future.wait(tasks);
   }
 }
 
-class BindingsEngine {
-  BindingsEngine({Logger? logger})
-    : _logger = logger ?? Logger("icongen_tools.pipeline.bindings");
-
-  final Logger _logger;
+class BindingsEngine({Logger? logger}) {
+  final _logger = logger ?? Logger("icongen_tools.pipeline.bindings");
 
   Future<Iterable<PipelineBindingsResult>> buildBindings(
     Iterable<PipelineSubsetResult> subsetResults, {
@@ -420,36 +410,30 @@ class BindingsEngine {
   }
 }
 
-class Pipeline {
-  Pipeline({
-    Logger? logger,
-    PipelineServiceWorkerPool? pool,
-    AssetManager? assetManager,
-    SubsetEngine? subsetEngine,
-    BindingsEngine? bindingEngine,
-  }) : _logger = logger ?? .new("icongen_tools.pipeline"),
-       _pool =
-           pool ??
-           .new(
-             concurrencySettings: const .new(
-               minWorkers: 1,
-               maxWorkers: 4,
-               maxParallel: 1,
-             ),
-           ),
-       _assets = assetManager ?? .new(),
-       _subset = subsetEngine ?? .new(),
-       _bindings = bindingEngine ?? .new();
+class Pipeline({
+  Logger? logger,
+  PipelineServiceWorkerPool? pool,
+  AssetManager? assetManager,
+  SubsetEngine? subsetEngine,
+  BindingsEngine? bindingEngine,
+}) {
+  final _logger = logger ?? .new("icongen_tools.pipeline");
 
-  final Logger _logger;
+  final _pool =
+      pool ??
+      .new(
+        concurrencySettings: const .new(
+          minWorkers: 1,
+          maxWorkers: 4,
+          maxParallel: 1,
+        ),
+      );
 
-  final PipelineServiceWorkerPool _pool;
+  final _assets = assetManager ?? .new();
 
-  final AssetManager _assets;
+  final _subset = subsetEngine ?? .new();
 
-  final SubsetEngine _subset;
-
-  final BindingsEngine _bindings;
+  final _bindings = bindingEngine ?? .new();
 
   Future<void> run({required Iterable<PipelineEntry> entries}) async {
     final previousDefaultTheme = Theme.defaultTheme;
@@ -503,11 +487,15 @@ class Pipeline {
       _logger.info(
         "✅ \x1B[92m\x1B[1mPipeline executed successfully without errors!\x1B[0m\n",
       );
-    } catch (e, stackTrace) {
-      _logger.severe("\x1B[91mPipeline failed abruptly\x1B[0m", e, stackTrace);
+    } on Object catch (error, stackTrace) {
+      _logger.severe(
+        "\x1B[91mPipeline failed abruptly\x1B[0m",
+        error,
+        stackTrace,
+      );
       exitCode = 1;
-      if (e is! FileSystemException) {
-        _logger.fine("Detailed stack trace for failure:", e, stackTrace);
+      if (error is! FileSystemException) {
+        _logger.fine("Detailed stack trace for failure:", error, stackTrace);
       }
     } finally {
       _pool.stop();
