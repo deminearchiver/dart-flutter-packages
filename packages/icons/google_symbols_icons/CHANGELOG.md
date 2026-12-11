@@ -1,10 +1,88 @@
+## Unreleased
+
+- Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.0` and regenerated icon bindings.
+
+- Renamed 68 icons:
+  - `eight_k` to `$8k`.
+  - `eight_k_plus` to `$8k_plus`.
+  - `eight_mp` to `$8mp`.
+  - `eighteen_mp` to `$18mp`.
+  - `eighteen_up_rating` to `$18_up_rating`.
+  - `eleven_mp` to `$11mp`.
+  - `fifteen_mp` to `$15mp`.
+  - `fifty_mp` to `$50mp`.
+  - `five_g` to `$5g`.
+  - `five_g_mobiledata_badge` to `$5g_mobiledata_badge`.
+  - `five_k` to `$5k`.
+  - `five_k_plus` to `$5k_plus`.
+  - `five_mp` to `$5mp`.
+  - `four_g_mobiledata` to `$4g_mobiledata`.
+  - `four_g_mobiledata_badge` to `$4g_mobiledata_badge`.
+  - `four_g_plus_mobiledata` to `$4g_plus_mobiledata`.
+  - `four_k` to `$4k`.
+  - `four_k_plus` to `$4k_plus`.
+  - `four_mp` to `$4mp`.
+  - `fourteen_mp` to `$14mp`.
+  - `nine_k` to `$9k`.
+  - `nine_k_plus` to `$9k_plus`.
+  - `nine_mp` to `$9mp`.
+  - `nineteen_mp` to `$19mp`.
+  - `one_hundred_twenty_three` to `$123`.
+  - `one_k` to `$1k`.
+  - `one_k_plus` to `$1k_plus`.
+  - `one_x_mobiledata` to `$1x_mobiledata`.
+  - `one_x_mobiledata_badge` to `$1x_mobiledata_badge`.
+  - `seven_k` to `$7k`.
+  - `seven_k_plus` to `$7k_plus`.
+  - `seven_mp` to `$7mp`.
+  - `seventeen_mp` to `$17mp`.
+  - `six_ft_apart` to `$6_ft_apart`.
+  - `six_k` to `$6k`.
+  - `six_k_plus` to `$6k_plus`.
+  - `six_mp` to `$6mp`.
+  - `sixteen_mp` to `$16mp`.
+  - `sixty_fps` to `$60fps`.
+  - `sixty_fps_select` to `$60fps_select`.
+  - `switch$` to `$switch`.
+  - `ten_k` to `$10k`.
+  - `ten_mp` to `$10mp`.
+  - `thirteen_mp` to `$13mp`.
+  - `thirty_fps` to `$30fps`.
+  - `thirty_fps_select` to `$30fps_select`.
+  - `three_d` to `$3d`.
+  - `three_d_2` to `$3d_2`.
+  - `three_d_rotation` to `$3d_rotation`.
+  - `three_g_mobiledata` to `$3g_mobiledata`.
+  - `three_g_mobiledata_badge` to `$3g_mobiledata_badge`.
+  - `three_hundred_sixty` to `$360`.
+  - `three_k` to `$3k`.
+  - `three_k_plus` to `$3k_plus`.
+  - `three_mp` to `$3mp`.
+  - `three_p` to `$3p`.
+  - `twelve_mp` to `$12mp`.
+  - `twenty_four_fps_select` to `$24fps_select`.
+  - `twenty_four_mp` to `$24mp`.
+  - `twenty_mp` to `$20mp`.
+  - `twenty_one_mp` to `$21mp`.
+  - `twenty_three_mp` to `$23mp`.
+  - `twenty_two_mp` to `$22mp`.
+  - `two_d` to `$2d`.
+  - `two_d_2` to `$2d_2`.
+  - `two_k` to `$2k`.
+  - `two_k_plus` to `$2k_plus`.
+  - `two_mp` to `$2mp`.
+
+- Updated changelog formatting for icon renames.
+
 ## 0.2.0
 
 - Bumped minimum SDK versions to Dart 3.13 and Flutter 3.47.
 
 - Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.7.0` and regenerated icon bindings.
-  - Renamed `one_twenty_three` to `one_hundred_twenty_three`.
-  - Renamed `three_sixty` to `three_hundred_sixty`.
+
+- Renamed 2 icons:
+  - `one_twenty_three` to `one_hundred_twenty_three`.
+  - `three_sixty` to `three_hundred_sixty`.
 
 ## 0.1.15
 

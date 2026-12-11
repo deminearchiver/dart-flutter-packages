@@ -1,9 +1,20 @@
+## Unreleased
+
+- Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.0` and regenerated icon bindings.
+
+- Renamed 1 icon:
+  - `three_hundred_sixty` to `$360`.
+
+- Updated changelog formatting for icon renames.
+
 ## 0.2.0
 
 - Bumped minimum SDK versions to Dart 3.13 and Flutter 3.47.
 
 - Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.7.0` and regenerated icon bindings.
-  - Renamed `three_sixty` to `three_hundred_sixty`.
+
+- Renamed 1 icon:
+  - `three_sixty` to `three_hundred_sixty`.
 
 ## 0.1.13
 

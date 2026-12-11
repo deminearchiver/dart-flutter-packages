@@ -61,8 +61,212 @@ abstract final class GoogleSymbolsRounded {
 
   // BEGIN GENERATED ICONS
 
+  /// Google Symbols Rounded icon named "_10k".
+  static const IconData $10k = IconData(0xe951, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_10mp".
+  static const IconData $10mp = IconData(0xe952, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_11mp".
+  static const IconData $11mp = IconData(0xe953, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_123".
+  static const IconData $123 = IconData(0xeb8d, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_12mp".
+  static const IconData $12mp = IconData(0xe954, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_13mp".
+  static const IconData $13mp = IconData(0xe955, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_14mp".
+  static const IconData $14mp = IconData(0xe956, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_15mp".
+  static const IconData $15mp = IconData(0xe957, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_16mp".
+  static const IconData $16mp = IconData(0xe958, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_17mp".
+  static const IconData $17mp = IconData(0xe959, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_18_up_rating".
+  static const IconData $18_up_rating = IconData(0xf8fd, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_18mp".
+  static const IconData $18mp = IconData(0xe95a, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_19mp".
+  static const IconData $19mp = IconData(0xe95b, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_1k".
+  static const IconData $1k = IconData(0xe95c, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_1k_plus".
+  static const IconData $1k_plus = IconData(0xe95d, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_1x_mobiledata".
+  static const IconData $1x_mobiledata = IconData(0xefcd, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_1x_mobiledata_badge".
+  static const IconData $1x_mobiledata_badge = IconData(0xf7f1, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_20mp".
+  static const IconData $20mp = IconData(0xe95e, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_21mp".
+  static const IconData $21mp = IconData(0xe95f, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_22mp".
+  static const IconData $22mp = IconData(0xe960, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_23mp".
+  static const IconData $23mp = IconData(0xe961, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_24fps_select".
+  static const IconData $24fps_select = IconData(0xf3f2, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_24mp".
+  static const IconData $24mp = IconData(0xe962, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_2d".
+  static const IconData $2d = IconData(0xef37, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_2d_2".
+  static const IconData $2d_2 = IconData(0xfff0e, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_2k".
+  static const IconData $2k = IconData(0xe963, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_2k_plus".
+  static const IconData $2k_plus = IconData(0xe964, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_2mp".
+  static const IconData $2mp = IconData(0xe965, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_30fps".
+  static const IconData $30fps = IconData(0xefce, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_30fps_select".
+  static const IconData $30fps_select = IconData(0xefcf, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_360".
+  static const IconData $360 = IconData(0xe577, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3d".
+  static const IconData $3d = IconData(0xed38, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3d_2".
+  static const IconData $3d_2 = IconData(0xfff0f, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3d_rotation".
+  static const IconData $3d_rotation = IconData(0xe84d, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3g_mobiledata".
+  static const IconData $3g_mobiledata = IconData(0xefd0, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3g_mobiledata_badge".
+  static const IconData $3g_mobiledata_badge = IconData(0xf7f0, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3k".
+  static const IconData $3k = IconData(0xe966, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3k_plus".
+  static const IconData $3k_plus = IconData(0xe967, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3mp".
+  static const IconData $3mp = IconData(0xe968, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_3p".
+  static const IconData $3p = IconData(0xefd1, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_4g_mobiledata".
+  static const IconData $4g_mobiledata = IconData(0xefd2, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_4g_mobiledata_badge".
+  static const IconData $4g_mobiledata_badge = IconData(0xf7ef, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_4g_plus_mobiledata".
+  static const IconData $4g_plus_mobiledata = IconData(0xefd3, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_4k".
+  static const IconData $4k = IconData(0xe072, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_4k_plus".
+  static const IconData $4k_plus = IconData(0xe969, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_4mp".
+  static const IconData $4mp = IconData(0xe96a, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_50mp".
+  static const IconData $50mp = IconData(0xf6f3, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_5g".
+  static const IconData $5g = IconData(0xef38, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_5g_mobiledata_badge".
+  static const IconData $5g_mobiledata_badge = IconData(0xf7ee, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_5k".
+  static const IconData $5k = IconData(0xe96b, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_5k_plus".
+  static const IconData $5k_plus = IconData(0xe96c, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_5mp".
+  static const IconData $5mp = IconData(0xe96d, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_60fps".
+  static const IconData $60fps = IconData(0xefd4, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_60fps_select".
+  static const IconData $60fps_select = IconData(0xefd5, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_6_ft_apart".
+  static const IconData $6_ft_apart = IconData(0xf21e, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_6k".
+  static const IconData $6k = IconData(0xe96e, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_6k_plus".
+  static const IconData $6k_plus = IconData(0xe96f, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_6mp".
+  static const IconData $6mp = IconData(0xe970, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_7k".
+  static const IconData $7k = IconData(0xe971, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_7k_plus".
+  static const IconData $7k_plus = IconData(0xe972, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_7mp".
+  static const IconData $7mp = IconData(0xe973, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_8k".
+  static const IconData $8k = IconData(0xe974, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_8k_plus".
+  static const IconData $8k_plus = IconData(0xe975, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_8mp".
+  static const IconData $8mp = IconData(0xe976, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_9k".
+  static const IconData $9k = IconData(0xe977, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_9k_plus".
+  static const IconData $9k_plus = IconData(0xe978, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "_9mp".
+  static const IconData $9mp = IconData(0xe979, fontFamily: fontFamily, fontPackage: fontPackage);
+
   /// Google Symbols Rounded icon named "U+A0".
   static const IconData $a0 = IconData(0xa0, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Rounded icon named "switch".
+  static const IconData $switch = IconData(0xe1f4, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "CR".
   static const IconData CR = IconData(0xd, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -4090,21 +4294,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "egg_alt".
   static const IconData egg_alt = IconData(0xeac8, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "_8k".
-  static const IconData eight_k = IconData(0xe974, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_8k_plus".
-  static const IconData eight_k_plus = IconData(0xe975, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_8mp".
-  static const IconData eight_mp = IconData(0xe976, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_18mp".
-  static const IconData eighteen_mp = IconData(0xe95a, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_18_up_rating".
-  static const IconData eighteen_up_rating = IconData(0xf8fd, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "eject".
   static const IconData eject = IconData(0xe8fb, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -4143,9 +4332,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "elevator".
   static const IconData elevator = IconData(0xf1a0, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_11mp".
-  static const IconData eleven_mp = IconData(0xe953, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "emergency".
   static const IconData emergency = IconData(0xe1eb, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -4602,12 +4788,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "fiber_smart_record".
   static const IconData fiber_smart_record = IconData(0xe062, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_15mp".
-  static const IconData fifteen_mp = IconData(0xe957, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_50mp".
-  static const IconData fifty_mp = IconData(0xf6f3, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "file_copy".
   static const IconData file_copy = IconData(0xe173, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -5158,21 +5338,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "fitness_trackers".
   static const IconData fitness_trackers = IconData(0xeef1, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "_5g".
-  static const IconData five_g = IconData(0xef38, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_5g_mobiledata_badge".
-  static const IconData five_g_mobiledata_badge = IconData(0xf7ee, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_5k".
-  static const IconData five_k = IconData(0xe96b, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_5k_plus".
-  static const IconData five_k_plus = IconData(0xe96c, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_5mp".
-  static const IconData five_mp = IconData(0xe96d, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "flag".
   static const IconData flag = IconData(0xe153, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -5640,27 +5805,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "foundation".
   static const IconData foundation = IconData(0xf200, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_4g_mobiledata".
-  static const IconData four_g_mobiledata = IconData(0xefd2, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_4g_mobiledata_badge".
-  static const IconData four_g_mobiledata_badge = IconData(0xf7ef, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_4g_plus_mobiledata".
-  static const IconData four_g_plus_mobiledata = IconData(0xefd3, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_4k".
-  static const IconData four_k = IconData(0xe072, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_4k_plus".
-  static const IconData four_k_plus = IconData(0xe969, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_4mp".
-  static const IconData four_mp = IconData(0xe96a, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_14mp".
-  static const IconData fourteen_mp = IconData(0xe956, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "fragrance".
   static const IconData fragrance = IconData(0xf345, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -8902,18 +9046,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "nightlight_off".
   static const IconData nightlight_off = IconData(0xf7bf, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "_9k".
-  static const IconData nine_k = IconData(0xe977, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_9k_plus".
-  static const IconData nine_k_plus = IconData(0xe978, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_9mp".
-  static const IconData nine_mp = IconData(0xe979, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_19mp".
-  static const IconData nineteen_mp = IconData(0xe95b, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "no_accounts".
   static const IconData no_accounts = IconData(0xf03e, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -9117,21 +9249,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "one".
   static const IconData one = IconData(0xe9c6, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_123".
-  static const IconData one_hundred_twenty_three = IconData(0xeb8d, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_1k".
-  static const IconData one_k = IconData(0xe95c, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_1k_plus".
-  static const IconData one_k_plus = IconData(0xe95d, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_1x_mobiledata".
-  static const IconData one_x_mobiledata = IconData(0xefcd, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_1x_mobiledata_badge".
-  static const IconData one_x_mobiledata_badge = IconData(0xf7f1, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "online_prediction".
   static const IconData online_prediction = IconData(0xf0eb, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -11305,18 +11422,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "settop_component".
   static const IconData settop_component = IconData(0xe2ac, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "_7k".
-  static const IconData seven_k = IconData(0xe971, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_7k_plus".
-  static const IconData seven_k_plus = IconData(0xe972, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_7mp".
-  static const IconData seven_mp = IconData(0xe973, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_17mp".
-  static const IconData seventeen_mp = IconData(0xe959, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "severe_cold".
   static const IconData severe_cold = IconData(0xebd3, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -11646,27 +11751,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "sites".
   static const IconData sites = IconData(0xfff2a, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_6_ft_apart".
-  static const IconData six_ft_apart = IconData(0xf21e, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_6k".
-  static const IconData six_k = IconData(0xe96e, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_6k_plus".
-  static const IconData six_k_plus = IconData(0xe96f, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_6mp".
-  static const IconData six_mp = IconData(0xe970, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_16mp".
-  static const IconData sixteen_mp = IconData(0xe958, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_60fps".
-  static const IconData sixty_fps = IconData(0xefd4, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_60fps_select".
-  static const IconData sixty_fps_select = IconData(0xefd5, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "skateboarding".
   static const IconData skateboarding = IconData(0xe511, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -12592,9 +12676,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "swipe_vertical".
   static const IconData swipe_vertical = IconData(0xeb51, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "switch".
-  static const IconData switch$ = IconData(0xe1f4, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "switch_access".
   static const IconData switch_access = IconData(0xf6fd, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -12850,12 +12931,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "temple_hindu".
   static const IconData temple_hindu = IconData(0xeaaf, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "_10k".
-  static const IconData ten_k = IconData(0xe951, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_10mp".
-  static const IconData ten_mp = IconData(0xe952, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "tenancy".
   static const IconData tenancy = IconData(0xf0e3, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -13009,15 +13084,6 @@ abstract final class GoogleSymbolsRounded {
   /// Google Symbols Rounded icon named "things_to_do".
   static const IconData things_to_do = IconData(0xeb2a, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Rounded icon named "_13mp".
-  static const IconData thirteen_mp = IconData(0xe955, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_30fps".
-  static const IconData thirty_fps = IconData(0xefce, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_30fps_select".
-  static const IconData thirty_fps_select = IconData(0xefcf, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Rounded icon named "thread_logo".
   static const IconData thread_logo = IconData(0xf626, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -13026,36 +13092,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "threat_intelligence".
   static const IconData threat_intelligence = IconData(0xeaed, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3d".
-  static const IconData three_d = IconData(0xed38, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3d_2".
-  static const IconData three_d_2 = IconData(0xfff0f, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3d_rotation".
-  static const IconData three_d_rotation = IconData(0xe84d, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3g_mobiledata".
-  static const IconData three_g_mobiledata = IconData(0xefd0, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3g_mobiledata_badge".
-  static const IconData three_g_mobiledata_badge = IconData(0xf7f0, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_360".
-  static const IconData three_hundred_sixty = IconData(0xe577, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3k".
-  static const IconData three_k = IconData(0xe966, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3k_plus".
-  static const IconData three_k_plus = IconData(0xe967, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3mp".
-  static const IconData three_mp = IconData(0xe968, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_3p".
-  static const IconData three_p = IconData(0xefd1, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "thumb_down".
   static const IconData thumb_down = IconData(0xe816, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -13470,42 +13506,6 @@ abstract final class GoogleSymbolsRounded {
 
   /// Google Symbols Rounded icon named "tv_with_assistant".
   static const IconData tv_with_assistant = IconData(0xe785, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_12mp".
-  static const IconData twelve_mp = IconData(0xe954, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_24fps_select".
-  static const IconData twenty_four_fps_select = IconData(0xf3f2, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_24mp".
-  static const IconData twenty_four_mp = IconData(0xe962, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_20mp".
-  static const IconData twenty_mp = IconData(0xe95e, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_21mp".
-  static const IconData twenty_one_mp = IconData(0xe95f, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_23mp".
-  static const IconData twenty_three_mp = IconData(0xe961, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_22mp".
-  static const IconData twenty_two_mp = IconData(0xe960, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_2d".
-  static const IconData two_d = IconData(0xef37, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_2d_2".
-  static const IconData two_d_2 = IconData(0xfff0e, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_2k".
-  static const IconData two_k = IconData(0xe963, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_2k_plus".
-  static const IconData two_k_plus = IconData(0xe964, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Rounded icon named "_2mp".
-  static const IconData two_mp = IconData(0xe965, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Rounded icon named "two_pager".
   static const IconData two_pager = IconData(0xf51f, fontFamily: fontFamily, fontPackage: fontPackage);

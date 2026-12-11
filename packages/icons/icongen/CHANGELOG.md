@@ -1,4 +1,4 @@
-## Unreleased
+## 0.8.0
 
 - Overhauled icon identifier sanitization to use uniform `$`-prefixing instead of natural-language numerals and `$`-suffixing.
   - Removed the natural-language number conversion system: identifiers starting with digits are now prefixed with `$`.
