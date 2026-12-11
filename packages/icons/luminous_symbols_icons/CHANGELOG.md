@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Bumped minimum SDK versions to Dart 3.13 and Flutter 3.47.
+
 - Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.7.0` and regenerated icon bindings.
   - Renamed `three_sixty` to `three_hundred_sixty`.
 
