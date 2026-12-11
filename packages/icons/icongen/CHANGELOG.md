@@ -1,4 +1,4 @@
-## Unreleased
+## 0.7.1
 
 - Updated `VariableAxisTag` generator script.
   - Added [PEP 723](https://peps.python.org/pep-0723/) inline script metadata requiring Python `>=3.11` and pinning `axisregistry==0.6.0` for reproducible execution.
