@@ -1,4 +1,4 @@
-## Unreleased
+## 0.3.0
 
 - Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.0` and regenerated icon bindings.
 
