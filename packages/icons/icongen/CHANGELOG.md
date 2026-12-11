@@ -1,3 +1,35 @@
+## Unreleased
+
+- Updated `VariableAxisTag` generator script.
+  - Added [PEP 723](https://peps.python.org/pep-0723/) inline script metadata requiring Python `>=3.11` and pinning `axisregistry==0.6.0` for reproducible execution.
+  - The script now writes directly to `lib/src/types/variable_axis_tag.dart` (with optional `-o`/`--output` and `--stdout` flags) instead of only printing to standard output.
+  - Integrated `dart format` directly into the script.
+  - Prepended the `// GENERATED CODE - DO NOT MODIFY BY HAND` preamble to generated output.
+  - Sorted generated axis constants deterministically by tag.
+  - Normalized excessive whitespace in axis descriptions and blank doc comment lines, fixing a stray leading space in `VariableAxisTag.arrr` while preserving overall doc structure.
+
+- Executed the generator script against `axisregistry==0.6.0` (upgraded from `0.4.20`).
+  - No variable axes were added or removed (57 axes total).
+  - Updated `VariableAxisTag.wdth`: variable font axis tagged "wdth" - Width.
+
+    > Adjust the style from narrower to wider, by varying the proportions of counters, strokes, spacing and kerning, and other aspects of the type. This typically changes the typographic color in a subtle way, and so may be used in conjunction with Weight and Grade axes.
+
+    Increased maximum value from `200.0` to `300.0`. The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+
+    | Default: | Min: | Max:  | Step: |
+    | -------- | ---- | ----- | ----- |
+    | 100.0    | 25.0 | 300.0 | 0.1   |
+
+  - Updated `VariableAxisTag.xtra`: variable font axis tagged "XTRA" - Counter Width.
+
+    > A parametric axis for varying counter widths in the X dimension.
+
+    Increased maximum value from `2000.0` to `3330.0`. The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+
+    | Default: | Min:    | Max:   | Step: |
+    | -------- | ------- | ------ | ----- |
+    | 400.0    | -1000.0 | 3330.0 | 1.0   |
+
 ## 0.7.0
 
 - Overhauled numeric prefix conversion in icon identifier sanitization.

@@ -1,3 +1,5 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
 /// A 4-character tag that identifies a variable font axis.
 extension type const VariableAxisTag._(
   /// The underlying 4-character string value of this tag.
@@ -19,7 +21,7 @@ extension type const VariableAxisTag._(
 
   /// Variable font axis tagged "ARRR" - AR Retinal Resolution.
   ///
-  ///  Resolution-specific enhancements in AR/VR typefaces to optimize rendering across the different resolutions of the headsets making designs accessible and easy to read.
+  /// Resolution-specific enhancements in AR/VR typefaces to optimize rendering across the different resolutions of the headsets making designs accessible and easy to read.
   ///
   /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
   ///
@@ -61,17 +63,6 @@ extension type const VariableAxisTag._(
   /// | 0.0      | 0.0  | 1.0  | 0.01  |
   static const casl = VariableAxisTag._("CASL");
 
-  /// Variable font axis tagged "CTRS" - Contrast.
-  ///
-  /// Contrast describes the stroke width difference between the thick and thin parts of the font glyphs. A value of zero indicates no visible/apparent contrast. A positive number indicates an increase in contrast relative to the zero-contrast thickness, achieved by making the thin stroke thinner. A value of 100 indicates that the thin stroke has disappeared completely. A negative value indicates “reverse contrast”: the strokes which would conventionally be thick in the writing system are instead made thinner. In western-language fonts this might be perceived as a 19th-century, “circus” or “old West” effect. A value of -100 indicates that the strokes which would normally be thick have disappeared completely.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min:   | Max:  | Step: |
-  /// | -------- | ------ | ----- | ----- |
-  /// | 0.0      | -100.0 | 100.0 | 10.0  |
-  static const ctrs = VariableAxisTag._("CTRS");
-
   /// Variable font axis tagged "CRSV" - Cursive.
   ///
   /// Control the substitution of cursive forms along the Slant axis. 'Off' (0) maintains Roman letterforms such as a double-storey a and g, 'Auto' (0.5) allows for Cursive substitution, and 'On' (1) asserts cursive forms even in upright text with a Slant of 0.
@@ -83,6 +74,28 @@ extension type const VariableAxisTag._(
   /// | 0.5      | 0.0  | 1.0  | 0.1   |
   static const crsv = VariableAxisTag._("CRSV");
 
+  /// Variable font axis tagged "CTRS" - Contrast.
+  ///
+  /// Contrast describes the stroke width difference between the thick and thin parts of the font glyphs. A value of zero indicates no visible/apparent contrast. A positive number indicates an increase in contrast relative to the zero-contrast thickness, achieved by making the thin stroke thinner. A value of 100 indicates that the thin stroke has disappeared completely. A negative value indicates “reverse contrast”: the strokes which would conventionally be thick in the writing system are instead made thinner. In western-language fonts this might be perceived as a 19th-century, “circus” or “old West” effect. A value of -100 indicates that the strokes which would normally be thick have disappeared completely.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min:   | Max:  | Step: |
+  /// | -------- | ------ | ----- | ----- |
+  /// | 0.0      | -100.0 | 100.0 | 10.0  |
+  static const ctrs = VariableAxisTag._("CTRS");
+
+  /// Variable font axis tagged "EDPT" - Extrusion Depth.
+  ///
+  /// Controls the 3D depth on contours.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min: | Max:   | Step: |
+  /// | -------- | ---- | ------ | ----- |
+  /// | 100.0    | 0.0  | 1000.0 | 1.0   |
+  static const edpt = VariableAxisTag._("EDPT");
+
   /// Variable font axis tagged "EHLT" - Edge Highlight.
   ///
   /// Controls thickness of edge highlight details.
@@ -93,17 +106,6 @@ extension type const VariableAxisTag._(
   /// | -------- | ---- | ------ | ----- |
   /// | 12.0     | 0.0  | 1000.0 | 1.0   |
   static const ehlt = VariableAxisTag._("EHLT");
-
-  /// Variable font axis tagged "ELXP" - Element Expansion.
-  ///
-  /// As the Element Expansion axis progresses, the elements move apart.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min: | Max:  | Step: |
-  /// | -------- | ---- | ----- | ----- |
-  /// | 0.0      | 0.0  | 100.0 | 1.0   |
-  static const elxp = VariableAxisTag._("ELXP");
 
   /// Variable font axis tagged "ELGR" - Element Grid.
   ///
@@ -127,6 +129,17 @@ extension type const VariableAxisTag._(
   /// | 0.0      | 0.0  | 100.0 | 0.1   |
   static const elsh = VariableAxisTag._("ELSH");
 
+  /// Variable font axis tagged "ELXP" - Element Expansion.
+  ///
+  /// As the Element Expansion axis progresses, the elements move apart.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min: | Max:  | Step: |
+  /// | -------- | ---- | ----- | ----- |
+  /// | 0.0      | 0.0  | 100.0 | 1.0   |
+  static const elxp = VariableAxisTag._("ELXP");
+
   /// Variable font axis tagged "ENLA" - Enlarge.
   ///
   /// Scales lowercase letters to an intermediate size between minuscule and majuscule, as used in medieval manuscripts for enlarged minuscules at sentence openings. Adjusts x-height and character width continuously from 0 (default lowercase) to 100 (fully enlarged).
@@ -137,17 +150,6 @@ extension type const VariableAxisTag._(
   /// | -------- | ---- | ----- | ----- |
   /// | 0.0      | 0.0  | 100.0 | 0.01  |
   static const enla = VariableAxisTag._("ENLA");
-
-  /// Variable font axis tagged "EDPT" - Extrusion Depth.
-  ///
-  /// Controls the 3D depth on contours.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min: | Max:   | Step: |
-  /// | -------- | ---- | ------ | ----- |
-  /// | 100.0    | 0.0  | 1000.0 | 1.0   |
-  static const edpt = VariableAxisTag._("EDPT");
 
   /// Variable font axis tagged "FILL" - Fill.
   ///
@@ -171,6 +173,17 @@ extension type const VariableAxisTag._(
   /// | 0.0      | 0.0  | 100.0 | 1.0   |
   static const flar = VariableAxisTag._("FLAR");
 
+  /// Variable font axis tagged "GDOP" - Guides Opacity.
+  ///
+  /// Adjust opacity of guides from 100 (fully visible) down to 0 (fully invisible).
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min: | Max:  | Step: |
+  /// | -------- | ---- | ----- | ----- |
+  /// | 100.0    | 0.0  | 100.0 | 1.0   |
+  static const gdop = VariableAxisTag._("GDOP");
+
   /// Variable font axis tagged "GEOM" - Geometric Form.
   ///
   /// It transforms complex letterforms into simplified geometric shapes like circles, triangles, and squares. This transition can occurs through gradual structural shifting and/or character swaps at specific intervals.
@@ -192,17 +205,6 @@ extension type const VariableAxisTag._(
   /// | -------- | ------- | ------ | ----- |
   /// | 0.0      | -1000.0 | 1000.0 | 1.0   |
   static const grad = VariableAxisTag._("GRAD");
-
-  /// Variable font axis tagged "GDOP" - Guides Opacity.
-  ///
-  /// Adjust opacity of guides from 100 (fully visible) down to 0 (fully invisible).
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min: | Max:  | Step: |
-  /// | -------- | ---- | ----- | ----- |
-  /// | 100.0    | 0.0  | 100.0 | 1.0   |
-  static const gdop = VariableAxisTag._("GDOP");
 
   /// Variable font axis tagged "HEXP" - Hyper Expansion.
   ///
@@ -325,28 +327,6 @@ extension type const VariableAxisTag._(
   /// | 0.0      | 0.0  | 100.0 | 1.0   |
   static const shrp = VariableAxisTag._("SHRP");
 
-  /// Variable font axis tagged "SZP1" - Size of Paint 1.
-  ///
-  /// Modifies the size of a paint element going from an initial size (0) to positive values that increase the size (100%) or negative values that shrink it down (-100%). Reducing the size can create transparency.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min:   | Max:  | Step: |
-  /// | -------- | ------ | ----- | ----- |
-  /// | 0.0      | -100.0 | 100.0 | 1.0   |
-  static const szp1 = VariableAxisTag._("SZP1");
-
-  /// Variable font axis tagged "SZP2" - Size of Paint 2.
-  ///
-  /// Modifies the size of a paint element going from an initial size (0) to positive values that increase the size (100%) or negative values that shrink it down (-100%). Reducing the size can create transparency. Paint 2 is in front of Paint 1.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min:   | Max:  | Step: |
-  /// | -------- | ------ | ----- | ----- |
-  /// | 0.0      | -100.0 | 100.0 | 1.0   |
-  static const szp2 = VariableAxisTag._("SZP2");
-
   /// Variable font axis tagged "slnt" - Slant.
   ///
   /// Adjust the style from upright to slanted. Negative values produce right-leaning forms, also known to typographers as an 'oblique' style. Positive values produce left-leaning forms, also called a 'backslanted' or 'reverse oblique' style.
@@ -380,6 +360,28 @@ extension type const VariableAxisTag._(
   /// | 0.0      | -100.0 | 100.0 | 0.1   |
   static const spac = VariableAxisTag._("SPAC");
 
+  /// Variable font axis tagged "SZP1" - Size of Paint 1.
+  ///
+  /// Modifies the size of a paint element going from an initial size (0) to positive values that increase the size (100%) or negative values that shrink it down (-100%). Reducing the size can create transparency.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min:   | Max:  | Step: |
+  /// | -------- | ------ | ----- | ----- |
+  /// | 0.0      | -100.0 | 100.0 | 1.0   |
+  static const szp1 = VariableAxisTag._("SZP1");
+
+  /// Variable font axis tagged "SZP2" - Size of Paint 2.
+  ///
+  /// Modifies the size of a paint element going from an initial size (0) to positive values that increase the size (100%) or negative values that shrink it down (-100%). Reducing the size can create transparency. Paint 2 is in front of Paint 1.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min:   | Max:  | Step: |
+  /// | -------- | ------ | ----- | ----- |
+  /// | 0.0      | -100.0 | 100.0 | 1.0   |
+  static const szp2 = VariableAxisTag._("SZP2");
+
   /// Variable font axis tagged "VOLM" - Volume.
   ///
   /// Expands and exaggerates details of a typeface to emphasize the personality. Understood in a percentage amount, it goes from a neutral state (0%) to a maximum level (100%).
@@ -391,6 +393,17 @@ extension type const VariableAxisTag._(
   /// | 0.0      | 0.0  | 100.0 | 1.0   |
   static const volm = VariableAxisTag._("VOLM");
 
+  /// Variable font axis tagged "wdth" - Width.
+  ///
+  /// Adjust the style from narrower to wider, by varying the proportions of counters, strokes, spacing and kerning, and other aspects of the type. This typically changes the typographic color in a subtle way, and so may be used in conjunction with Weight and Grade axes.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min: | Max:  | Step: |
+  /// | -------- | ---- | ----- | ----- |
+  /// | 100.0    | 25.0 | 300.0 | 0.1   |
+  static const wdth = VariableAxisTag._("wdth");
+
   /// Variable font axis tagged "wght" - Weight.
   ///
   /// Adjust the style from lighter to bolder in typographic color, by varying stroke weights, spacing and kerning, and other aspects of the type. This typically changes overall width, and so may be used in conjunction with Width and Grade axes.
@@ -401,17 +414,6 @@ extension type const VariableAxisTag._(
   /// | -------- | ---- | ------ | ----- |
   /// | 400.0    | 1.0  | 1000.0 | 1.0   |
   static const wght = VariableAxisTag._("wght");
-
-  /// Variable font axis tagged "wdth" - Width.
-  ///
-  /// Adjust the style from narrower to wider, by varying the proportions of counters, strokes, spacing and kerning, and other aspects of the type. This typically changes the typographic color in a subtle way, and so may be used in conjunction with Weight and Grade axes.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min: | Max:  | Step: |
-  /// | -------- | ---- | ----- | ----- |
-  /// | 100.0    | 25.0 | 200.0 | 0.1   |
-  static const wdth = VariableAxisTag._("wdth");
 
   /// Variable font axis tagged "WONK" - Wonky.
   ///
@@ -479,17 +481,6 @@ extension type const VariableAxisTag._(
   /// | 0.0      | -180.0 | 180.0 | 1.0   |
   static const xrot = VariableAxisTag._("XROT");
 
-  /// Variable font axis tagged "XTRA" - Counter Width.
-  ///
-  /// A parametric axis for varying counter widths in the X dimension.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min:    | Max:   | Step: |
-  /// | -------- | ------- | ------ | ----- |
-  /// | 400.0    | -1000.0 | 2000.0 | 1.0   |
-  static const xtra = VariableAxisTag._("XTRA");
-
   /// Variable font axis tagged "XTFI" - X transparent figures.
   ///
   /// Assigns a 'white' per mille value to each instance of the design space.
@@ -501,6 +492,28 @@ extension type const VariableAxisTag._(
   /// | 400.0    | -1000.0 | 2000.0 | 1.0   |
   static const xtfi = VariableAxisTag._("XTFI");
 
+  /// Variable font axis tagged "XTRA" - Counter Width.
+  ///
+  /// A parametric axis for varying counter widths in the X dimension.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min:    | Max:   | Step: |
+  /// | -------- | ------- | ------ | ----- |
+  /// | 400.0    | -1000.0 | 3330.0 | 1.0   |
+  static const xtra = VariableAxisTag._("XTRA");
+
+  /// Variable font axis tagged "YEAR" - Year.
+  ///
+  /// Axis that shows in a metaphoric way the effect of time on a chosen topic.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min:    | Max:   | Step: |
+  /// | -------- | ------- | ------ | ----- |
+  /// | 2000.0   | -4000.0 | 4000.0 | 1.0   |
+  static const year = VariableAxisTag._("YEAR");
+
   /// Variable font axis tagged "YELA" - Vertical Element Alignment.
   ///
   /// Align glyphs elements from their default position (0%), usually the baseline, to an upper (100%) or lower (-100%) position.
@@ -511,6 +524,17 @@ extension type const VariableAxisTag._(
   /// | -------- | ------ | ----- | ----- |
   /// | 0.0      | -100.0 | 100.0 | 1.0   |
   static const yela = VariableAxisTag._("YELA");
+
+  /// Variable font axis tagged "YEXT" - Vertical Extension.
+  ///
+  /// The axis extends glyphs in the Y dimension, such as the Cap Height, Ascender and Descender lengths. This is a relative axis, starting at 0% and going to the typeface's individual maximum extent at 100%.
+  ///
+  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
+  ///
+  /// | Default: | Min: | Max:  | Step: |
+  /// | -------- | ---- | ----- | ----- |
+  /// | 0.0      | 0.0  | 100.0 | 1.0   |
+  static const yext = VariableAxisTag._("YEXT");
 
   /// Variable font axis tagged "YOPQ" - Thin Stroke.
   ///
@@ -610,28 +634,6 @@ extension type const VariableAxisTag._(
   /// | -------- | ---- | ------ | ----- |
   /// | 725.0    | 0.0  | 1000.0 | 1.0   |
   static const ytuc = VariableAxisTag._("YTUC");
-
-  /// Variable font axis tagged "YEXT" - Vertical Extension.
-  ///
-  /// The axis extends glyphs in the Y dimension, such as the Cap Height, Ascender and Descender lengths. This is a relative axis, starting at 0% and going to the typeface's individual maximum extent at 100%.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min: | Max:  | Step: |
-  /// | -------- | ---- | ----- | ----- |
-  /// | 0.0      | 0.0  | 100.0 | 1.0   |
-  static const yext = VariableAxisTag._("YEXT");
-
-  /// Variable font axis tagged "YEAR" - Year.
-  ///
-  /// Axis that shows in a metaphoric way the effect of time on a chosen topic.
-  ///
-  /// The [Google Fonts CSS v2 API](https://developers.google.com/fonts/docs/css2) defines the axis as:
-  ///
-  /// | Default: | Min:    | Max:   | Step: |
-  /// | -------- | ------- | ------ | ----- |
-  /// | 2000.0   | -4000.0 | 4000.0 | 1.0   |
-  static const year = VariableAxisTag._("YEAR");
 
   /// Variable font axis tagged "ZROT" - Rotation in Z.
   ///
