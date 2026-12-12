@@ -8,7 +8,6 @@ environment:
 workspace:
   - system_colors
   - system_colors_android
-  - system_colors_android/example
   - system_colors_platform_interface
 
 # This is needed for the VSCode extension to identify Flutter properly
