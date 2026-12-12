@@ -153,29 +153,11 @@ String _generateCode({
   required IconGlyph? forceTreeShakeIconGlyph,
   required List<_Icon> icons,
 }) {
-  final buffer = StringBuffer();
-
-  void writeCommentLines(
-    String marker,
-    Iterable<String> lines, {
-    int indent = 0,
-  }) {
-    final prefix = "${" " * indent}$marker";
-    for (var line in lines) {
-      line = line.trimRight();
-      buffer.writeln(line.isEmpty ? prefix : "$prefix $line");
-    }
-  }
-
-  void writeComments(Iterable<String> lines, {int indent = 0}) =>
-      writeCommentLines("//", lines, indent: indent);
-
-  void writeDocComments(Iterable<String> lines, {int indent = 0}) =>
-      writeCommentLines("///", lines, indent: indent);
+  final buffer = _BindingsBuffer();
 
   // Top-level comments.
   {
-    writeComments(const [
+    buffer.writeSingleLineComments(const [
       "GENERATED CODE - DO NOT MODIFY BY HAND",
       "coverage:ignore-file",
       "ignore_for_file: type=lint, type=warning, constant_identifier_names, non_constant_identifier_names",
@@ -186,159 +168,148 @@ String _generateCode({
   // Library.
 
   {
-    buffer.writeln();
-
-    writeDocComments(const ["@docImport 'package:flutter/material.dart';"]);
-
-    buffer.writeln("library;");
+    buffer
+      ..writeLine()
+      ..writeDocumentationComments(const [
+        "@docImport 'package:flutter/material.dart';",
+      ])
+      ..writeLine("library;");
   }
 
   // Imports.
   {
     buffer
-      ..writeln()
-      ..writeln("import 'package:flutter/widgets.dart';");
+      ..writeLine()
+      ..writeLine("import 'package:flutter/widgets.dart';");
   }
 
   // Class declaration.
   {
     // Class definition.
     {
-      buffer.writeln();
-
-      writeDocComments([
-        "A set of $fontFamily icons.",
-        "",
-        "In release builds, the Flutter tool will tree shake out of bundled fonts",
-        "the code points (or instances of [IconData]) which are not referenced from",
-        "Dart app code. See the [staticIconProvider] annotation for more details.",
-        "",
-        "See also",
-        "",
-        " * [Icon], for showing icon glyphs from a font.",
-        " * [IconTheme], which provides ambient configuration for icons.",
-        " * [IconButton], for interactive icons.",
-        " * [ImageIcon], for showing icons from [AssetImage]s or other [ImageProvider]s.",
-      ]);
-
       buffer
-        ..writeln("@staticIconProvider")
-        ..writeln("abstract final class $className {");
+        ..writeLine()
+        ..writeDocumentationComments([
+          "A set of $fontFamily icons.",
+          "",
+          "In release builds, the Flutter tool will tree shake out of bundled fonts",
+          "the code points (or instances of [IconData]) which are not referenced from",
+          "Dart app code. See the [staticIconProvider] annotation for more details.",
+          "",
+          "See also",
+          "",
+          " * [Icon], for showing icon glyphs from a font.",
+          " * [IconTheme], which provides ambient configuration for icons.",
+          " * [IconButton], for interactive icons.",
+          " * [ImageIcon], for showing icons from [AssetImage]s or other [ImageProvider]s.",
+        ])
+        ..writeLine("@staticIconProvider")
+        ..writeLine("abstract final class $className {");
     }
 
     // Font family declaration.
     {
-      writeDocComments(const [
-        "The font family from which glyph for the icon will be selected.",
-      ], indent: 2);
-      buffer.writeln("  static const String fontFamily = \"$fontFamily\";");
+      buffer
+        ..writeDocumentationComments(const [
+          "The font family from which glyph for the icon will be selected.",
+        ], indent: 2)
+        ..writeLine("  static const String fontFamily = \"$fontFamily\";");
     }
 
     // Font package declaration.
     var fontPackageArgument = "";
     if (fontPackage != null) {
       fontPackageArgument = ", fontPackage: fontPackage";
-
-      buffer.writeln();
-
-      writeDocComments(const [
-        "The name of the package from which the font family is included.",
-        "",
-        "The name is used by the [Icon] widget when configuring the [TextStyle] so",
-        "that the given [fontFamily] is obtained from the appropriate asset.",
-        "",
-        "See also:",
-        "",
-        " * [TextStyle], which describes how to use fonts from other packages.",
-      ], indent: 2);
-
-      buffer.writeln("  static const String fontPackage = \"$fontPackage\";");
+      buffer
+        ..writeLine()
+        ..writeDocumentationComments(const [
+          "The name of the package from which the font family is included.",
+          "",
+          "The name is used by the [Icon] widget when configuring the [TextStyle] so",
+          "that the given [fontFamily] is obtained from the appropriate asset.",
+          "",
+          "See also:",
+          "",
+          " * [TextStyle], which describes how to use fonts from other packages.",
+        ], indent: 2)
+        ..writeLine("  static const String fontPackage = \"$fontPackage\";");
     }
 
     // Force tree shake declaration.
     if (forceTreeShakeIconGlyph != null) {
-      buffer.writeln();
-
-      // See: https://github.com/timmaffett/material_symbols_icons/blob/master/lib/symbols.dart
-      writeDocComments(const [
-        "This routine exists to FORCE TREE SHAKING of the icon fonts that",
-        "may not be referenced at all within the application. This is required",
-        "because tree shaking DOES NOT OCCUR for fonts that are never referenced,",
-        "so having a this method FORCES a reference to the fonts - and invokes",
-        "tree shaking for each of the three fonts. In this way any unused fonts",
-        "are reduced to around 2k, which the icon tree shake will report",
-        "as 100.0% reduction. (Tree shaking occurs when a *const* declaration",
-        "to an IconData() class occurs.)",
-        "",
-        "NOTE: VERY IMPORTANT - the `@pragma('vm:entry-point')` annotation is",
-        "REQUIRED and it is being used to force the dart compilation process",
-        "to believe that this method is required and that it CAN NOT tree-shake",
-        "this method when it never finds a call to it in the dart source code.",
-      ], indent: 2);
-
+      final hex = forceTreeShakeIconGlyph.codePoint.toRadixString(16);
+      final name = forceTreeShakeIconGlyph.name ?? "U+${hex.toUpperCase()}";
       buffer
-        ..writeln("  @pragma(\"vm:entry-point\")")
-        ..writeln("  static void forceCompileTimeTreeShaking() {");
-
-      {
-        writeComments(const [
+        ..writeLine()
+        // See: https://github.com/timmaffett/material_symbols_icons/blob/master/lib/symbols.dart
+        ..writeDocumentationComments(const [
+          "This routine exists to FORCE TREE SHAKING of the icon fonts that",
+          "may not be referenced at all within the application. This is required",
+          "because tree shaking DOES NOT OCCUR for fonts that are never referenced,",
+          "so having a this method FORCES a reference to the fonts - and invokes",
+          "tree shaking for each of the three fonts. In this way any unused fonts",
+          "are reduced to around 2k, which the icon tree shake will report",
+          "as 100.0% reduction. (Tree shaking occurs when a *const* declaration",
+          "to an IconData() class occurs.)",
+          "",
+          "NOTE: VERY IMPORTANT - the `@pragma('vm:entry-point')` annotation is",
+          "REQUIRED and it is being used to force the dart compilation process",
+          "to believe that this method is required and that it CAN NOT tree-shake",
+          "this method when it never finds a call to it in the dart source code.",
+        ], indent: 2)
+        ..writeLine("  @pragma(\"vm:entry-point\")")
+        ..writeLine("  static void forceCompileTimeTreeShaking() {")
+        ..writeSingleLineComments(const [
           "These variables must be declared as var to trigger tree shaking,",
           "when declared as const then the tree shaking is not triggered.",
           "These are references to one of the smallest glyphs we can include.",
-        ], indent: 4);
-      }
-
-      {
-        buffer.writeln();
-
-        final hex = forceTreeShakeIconGlyph.codePoint.toRadixString(16);
-        final name = forceTreeShakeIconGlyph.name ?? "U+${hex.toUpperCase()}";
-        writeComments([
+        ], indent: 4)
+        ..writeLine()
+        ..writeSingleLineComments([
           "$fontFamily icon named \"$name\".",
           "ignore: prefer_final_locals, unused_local_variable",
-        ], indent: 4);
-
-        buffer.writeln(
+        ], indent: 4)
+        ..writeLine(
           // Local variable: explicitly omit type.
           "    var forceTreeShake = const IconData("
           "0x${hex.toLowerCase()}, fontFamily: fontFamily$fontPackageArgument"
           ");",
-        );
-      }
-
-      buffer.writeln("  }");
+        )
+        ..writeLine("  }");
     }
 
     // Generated icons block.
     {
       // Begin generated icons marker.
-      buffer.writeln();
-      writeComments(const ["BEGIN GENERATED ICONS"], indent: 2);
+      buffer
+        ..writeLine()
+        ..writeSingleLineComments(const ["BEGIN GENERATED ICONS"], indent: 2);
 
       // Generated icons declarations.
       for (final icon in icons) {
-        buffer.writeln();
-
         final hex = icon.codePoint.toRadixString(16);
-
         final name = icon.name ?? "U+${hex.toUpperCase()}";
-        writeDocComments(["$fontFamily icon named \"$name\"."], indent: 2);
-
-        buffer.writeln(
-          // Property: explicitly specify type.
-          "  static const IconData ${icon.identifier} = IconData("
-          "0x${hex.toLowerCase()}, fontFamily: fontFamily$fontPackageArgument"
-          ");",
-        );
+        buffer
+          ..writeLine()
+          ..writeDocumentationComments([
+            "$fontFamily icon named \"$name\".",
+          ], indent: 2)
+          ..writeLine(
+            // Property: explicitly specify type.
+            "  static const IconData ${icon.identifier} = IconData("
+            "0x${hex.toLowerCase()}, fontFamily: fontFamily$fontPackageArgument"
+            ");",
+          );
       }
 
       // End generated icons marker.
-      buffer.writeln();
-      writeComments(const ["END GENERATED ICONS"], indent: 2);
+      buffer
+        ..writeLine()
+        ..writeSingleLineComments(const ["END GENERATED ICONS"], indent: 2);
     }
 
     // Close class declaration.
-    buffer.writeln("}");
+    buffer.writeLine("}");
   }
 
   return buffer.toString();
@@ -355,4 +326,73 @@ extension type const _Icon._(
   String? get name => _.name;
 
   String get identifier => _.identifier;
+}
+
+/// A class for concatenating strings efficiently.
+extension type _BindingsBuffer._(StringBuffer _) implements Object {
+  /// Creates a string buffer.
+  new() : _ = StringBuffer();
+
+  int get length => _.length;
+
+  /// Returns whether the buffer is empty.
+  bool get isEmpty => _.isEmpty;
+
+  /// Returns whether the buffer is not empty.
+  bool get isNotEmpty => _.isNotEmpty;
+
+  /// Writes [value].
+  void write(String value) {
+    _.write(value);
+  }
+
+  /// Writes a string containing the character with code point [charCode].
+  void writeCharCode(int charCode) {
+    _.writeCharCode(charCode);
+  }
+
+  /// Writes the elements of [values] separated by [separator].
+  void writeAll(Iterable<String> values, [String separator = ""]) {
+    _.writeAll(values, separator);
+  }
+
+  /// Writes [value] followed by a newline.
+  void writeLine([String value = ""]) {
+    _.writeln(value);
+  }
+
+  void writeIndent(int indent) {
+    if (indent > 0) _.write(" " * indent);
+  }
+
+  void writePrefixedLines(
+    String marker,
+    Iterable<String> lines, {
+    int indent = 0,
+  }) {
+    for (var line in lines) {
+      line = line.trimRight();
+      writeIndent(indent);
+      if (line.isNotEmpty) {
+        write(marker);
+        write(" ");
+        writeLine(line);
+      } else {
+        writeLine(marker);
+      }
+    }
+  }
+
+  void writeSingleLineComments(Iterable<String> lines, {int indent = 0}) {
+    writePrefixedLines("//", lines, indent: indent);
+  }
+
+  void writeDocumentationComments(Iterable<String> lines, {int indent = 0}) {
+    writePrefixedLines("///", lines, indent: indent);
+  }
+
+  /// Clears the string buffer.
+  void clear() {
+    _.clear();
+  }
 }

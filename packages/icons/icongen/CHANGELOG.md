@@ -8,6 +8,10 @@
   - Empty comment and documentation comment lines no longer emit a trailing space.
   - Unified comment and documentation comment generation to trim trailing whitespace while preserving leading indentation.
 
+- Refactored internals of the bindings generator.
+  - Replaced local comment helpers and raw `StringBuffer` writes with an internal extension type.
+  - Writes indentation, comment markers, and content directly to the buffer to avoid intermediate string allocations and streamline cascaded output.
+
 ## 0.8.0
 
 - Overhauled icon identifier sanitization to use uniform `$`-prefixing instead of natural-language numerals and `$`-suffixing.
