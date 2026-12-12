@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: constant_identifier_names
-// ignore_for_file: non_constant_identifier_names
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, constant_identifier_names, non_constant_identifier_names
 // dart format off
 
 /// @docImport 'package:flutter/material.dart';
@@ -9,13 +9,13 @@ library;
 import 'package:flutter/widgets.dart';
 
 /// A set of Google Symbols Rounded icons.
-/// 
+///
 /// In release builds, the Flutter tool will tree shake out of bundled fonts
 /// the code points (or instances of [IconData]) which are not referenced from
 /// Dart app code. See the [staticIconProvider] annotation for more details.
-/// 
+///
 /// See also
-/// 
+///
 ///  * [Icon], for showing icon glyphs from a font.
 ///  * [IconTheme], which provides ambient configuration for icons.
 ///  * [IconButton], for interactive icons.
@@ -26,12 +26,12 @@ abstract final class GoogleSymbolsRounded {
   static const String fontFamily = "Google Symbols Rounded";
 
   /// The name of the package from which the font family is included.
-  /// 
+  ///
   /// The name is used by the [Icon] widget when configuring the [TextStyle] so
   /// that the given [fontFamily] is obtained from the appropriate asset.
-  /// 
+  ///
   /// See also:
-  /// 
+  ///
   ///  * [TextStyle], which describes how to use fonts from other packages.
   static const String fontPackage = "google_symbols_icons";
 
@@ -43,7 +43,7 @@ abstract final class GoogleSymbolsRounded {
   /// are reduced to around 2k, which the icon tree shake will report
   /// as 100.0% reduction. (Tree shaking occurs when a *const* declaration
   /// to an IconData() class occurs.)
-  /// 
+  ///
   /// NOTE: VERY IMPORTANT - the `@pragma('vm:entry-point')` annotation is
   /// REQUIRED and it is being used to force the dart compilation process
   /// to believe that this method is required and that it CAN NOT tree-shake

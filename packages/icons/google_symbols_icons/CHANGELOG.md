@@ -1,3 +1,9 @@
+## 0.4.1
+
+- Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.1` and regenerated icon bindings.
+  - Source files no longer produce `unnecessary_ignore` warnings.
+  - Trailing whitespace in comment lines is now trimmed properly.
+
 ## 0.4.0
 
 - Rolled the Google Symbols font from `v476` to `v478`.

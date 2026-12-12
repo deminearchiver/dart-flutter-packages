@@ -1,6 +1,6 @@
 name: google_symbols_icons
 description: Flutter bindings for Google Symbols icon fonts.
-version: 0.4.0
+version: 0.4.1
 homepage: https://github.com/deminearchiver/dart-flutter-packages
 repository: https://github.com/deminearchiver/dart-flutter-packages/tree/main/packages/icons/google_symbols_icons
 issue_tracker: https://github.com/deminearchiver/dart-flutter-packages/issues
@@ -21,4 +21,4 @@ dev_dependencies:
   icongen_tools:
     path: ../icongen_tools
   deminearchiver_lints: ^3.1.0
-  icongen: ^0.8.0
+  icongen: ^0.8.1
