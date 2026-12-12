@@ -1,4 +1,4 @@
-## Unreleased
+## 0.8.1
 
 - Updated header directives emitted by the bindings generator.
   - Added `// coverage:ignore-file` to exclude generated bindings from code coverage.
