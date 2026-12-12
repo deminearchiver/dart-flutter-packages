@@ -1,3 +1,9 @@
+## 0.4.0
+
+- Rolled the Google Symbols font from `v476` to `v478`.
+  - This update introduces 4 new icons: `beam_high`, `beam_low`, `beam_mid`, `heart_exclamation`.
+  - This update renames 2 icons: `eyeglasses_2` to `ai_glasses`, `eyeglasses_2_sound` to `ai_glasses_sound`.
+
 ## 0.3.0
 
 - Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.0` and regenerated icon bindings.

@@ -502,6 +502,12 @@ abstract final class GoogleSymbolsSharp {
   /// Google Symbols Sharp icon named "agriculture".
   static const IconData agriculture = IconData(0xea79, fontFamily: fontFamily, fontPackage: fontPackage);
 
+  /// Google Symbols Sharp icon named "ai_glasses".
+  static const IconData ai_glasses = IconData(0xf2c7, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "ai_glasses_sound".
+  static const IconData ai_glasses_sound = IconData(0xf265, fontFamily: fontFamily, fontPackage: fontPackage);
+
   /// Google Symbols Sharp icon named "ai_studio".
   static const IconData ai_studio = IconData(0xfff28, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -1716,6 +1722,15 @@ abstract final class GoogleSymbolsSharp {
 
   /// Google Symbols Sharp icon named "beach_access".
   static const IconData beach_access = IconData(0xeb3e, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "beam_high".
+  static const IconData beam_high = IconData(0xffe73, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "beam_low".
+  static const IconData beam_low = IconData(0xffe71, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "beam_mid".
+  static const IconData beam_mid = IconData(0xffe72, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Sharp icon named "bed".
   static const IconData bed = IconData(0xefdf, fontFamily: fontFamily, fontPackage: fontPackage);
@@ -4612,12 +4627,6 @@ abstract final class GoogleSymbolsSharp {
   /// Google Symbols Sharp icon named "eyeglasses".
   static const IconData eyeglasses = IconData(0xf6ee, fontFamily: fontFamily, fontPackage: fontPackage);
 
-  /// Google Symbols Sharp icon named "eyeglasses_2".
-  static const IconData eyeglasses_2 = IconData(0xf2c7, fontFamily: fontFamily, fontPackage: fontPackage);
-
-  /// Google Symbols Sharp icon named "eyeglasses_2_sound".
-  static const IconData eyeglasses_2_sound = IconData(0xf265, fontFamily: fontFamily, fontPackage: fontPackage);
-
   /// Google Symbols Sharp icon named "eyeglasses_3".
   static const IconData eyeglasses_3 = IconData(0xffef1, fontFamily: fontFamily, fontPackage: fontPackage);
 
@@ -6603,6 +6612,9 @@ abstract final class GoogleSymbolsSharp {
 
   /// Google Symbols Sharp icon named "heart_connect_off".
   static const IconData heart_connect_off = IconData(0xfffee, fontFamily: fontFamily, fontPackage: fontPackage);
+
+  /// Google Symbols Sharp icon named "heart_exclamation".
+  static const IconData heart_exclamation = IconData(0xffe70, fontFamily: fontFamily, fontPackage: fontPackage);
 
   /// Google Symbols Sharp icon named "heart_minus".
   static const IconData heart_minus = IconData(0xf883, fontFamily: fontFamily, fontPackage: fontPackage);
