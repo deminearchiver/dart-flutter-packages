@@ -1,3 +1,9 @@
+## 0.3.1
+
+- Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.1` and regenerated icon bindings.
+  - Source files no longer produce `unnecessary_ignore` warnings.
+  - Trailing whitespace in comment lines is now trimmed properly.
+
 ## 0.3.0
 
 - Upgraded [`package:icongen`](https://pub.dev/packages/icongen) to `0.8.0` and regenerated icon bindings.
