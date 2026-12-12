@@ -1,3 +1,13 @@
+## Unreleased
+
+- Updated header directives emitted by the bindings generator.
+  - Added `// coverage:ignore-file` to exclude generated bindings from code coverage.
+  - Combined `// ignore_for_file:` directives into a single line and included `type=lint` and `type=warning` alongside `constant_identifier_names` and `non_constant_identifier_names`.
+
+- Fixed trailing whitespace in comments emitted by the bindings generator.
+  - Empty comment and documentation comment lines no longer emit a trailing space.
+  - Unified comment and documentation comment generation to trim trailing whitespace while preserving leading indentation.
+
 ## 0.8.0
 
 - Overhauled icon identifier sanitization to use uniform `$`-prefixing instead of natural-language numerals and `$`-suffixing.

@@ -155,13 +155,32 @@ String _generateCode({
 }) {
   final buffer = StringBuffer();
 
+  void writeCommentLines(
+    String marker,
+    Iterable<String> lines, {
+    int indent = 0,
+  }) {
+    final prefix = "${" " * indent}$marker";
+    for (var line in lines) {
+      line = line.trimRight();
+      buffer.writeln(line.isEmpty ? prefix : "$prefix $line");
+    }
+  }
+
+  void writeComments(Iterable<String> lines, {int indent = 0}) =>
+      writeCommentLines("//", lines, indent: indent);
+
+  void writeDocComments(Iterable<String> lines, {int indent = 0}) =>
+      writeCommentLines("///", lines, indent: indent);
+
   // Top-level comments.
   {
-    buffer
-      ..writeln("// GENERATED CODE - DO NOT MODIFY BY HAND")
-      ..writeln("// ignore_for_file: constant_identifier_names")
-      ..writeln("// ignore_for_file: non_constant_identifier_names")
-      ..writeln("// dart format off");
+    writeComments(const [
+      "GENERATED CODE - DO NOT MODIFY BY HAND",
+      "coverage:ignore-file",
+      "ignore_for_file: type=lint, type=warning, constant_identifier_names, non_constant_identifier_names",
+      "dart format off",
+    ]);
   }
 
   // Library.
@@ -169,8 +188,7 @@ String _generateCode({
   {
     buffer.writeln();
 
-    const docs = <String>["@docImport 'package:flutter/material.dart';"];
-    docs.map((line) => "/// $line").forEach(buffer.writeln);
+    writeDocComments(const ["@docImport 'package:flutter/material.dart';"]);
 
     buffer.writeln("library;");
   }
@@ -188,7 +206,7 @@ String _generateCode({
     {
       buffer.writeln();
 
-      final docs = <String>[
+      writeDocComments([
         "A set of $fontFamily icons.",
         "",
         "In release builds, the Flutter tool will tree shake out of bundled fonts",
@@ -201,8 +219,7 @@ String _generateCode({
         " * [IconTheme], which provides ambient configuration for icons.",
         " * [IconButton], for interactive icons.",
         " * [ImageIcon], for showing icons from [AssetImage]s or other [ImageProvider]s.",
-      ];
-      docs.map((line) => "/// $line").forEach(buffer.writeln);
+      ]);
 
       buffer
         ..writeln("@staticIconProvider")
@@ -211,11 +228,10 @@ String _generateCode({
 
     // Font family declaration.
     {
-      buffer
-        ..writeln(
-          "  /// The font family from which glyph for the icon will be selected.",
-        )
-        ..writeln("  static const String fontFamily = \"$fontFamily\";");
+      writeDocComments(const [
+        "The font family from which glyph for the icon will be selected.",
+      ], indent: 2);
+      buffer.writeln("  static const String fontFamily = \"$fontFamily\";");
     }
 
     // Font package declaration.
@@ -225,7 +241,7 @@ String _generateCode({
 
       buffer.writeln();
 
-      const docs = <String>[
+      writeDocComments(const [
         "The name of the package from which the font family is included.",
         "",
         "The name is used by the [Icon] widget when configuring the [TextStyle] so",
@@ -234,8 +250,7 @@ String _generateCode({
         "See also:",
         "",
         " * [TextStyle], which describes how to use fonts from other packages.",
-      ];
-      docs.map((line) => "  /// $line").forEach(buffer.writeln);
+      ], indent: 2);
 
       buffer.writeln("  static const String fontPackage = \"$fontPackage\";");
     }
@@ -245,7 +260,7 @@ String _generateCode({
       buffer.writeln();
 
       // See: https://github.com/timmaffett/material_symbols_icons/blob/master/lib/symbols.dart
-      const docs = <String>[
+      writeDocComments(const [
         "This routine exists to FORCE TREE SHAKING of the icon fonts that",
         "may not be referenced at all within the application. This is required",
         "because tree shaking DOES NOT OCCUR for fonts that are never referenced,",
@@ -259,20 +274,18 @@ String _generateCode({
         "REQUIRED and it is being used to force the dart compilation process",
         "to believe that this method is required and that it CAN NOT tree-shake",
         "this method when it never finds a call to it in the dart source code.",
-      ];
-      docs.map((line) => "  /// $line").forEach(buffer.writeln);
+      ], indent: 2);
 
       buffer
         ..writeln("  @pragma(\"vm:entry-point\")")
         ..writeln("  static void forceCompileTimeTreeShaking() {");
 
       {
-        const comments = <String>[
+        writeComments(const [
           "These variables must be declared as var to trigger tree shaking,",
           "when declared as const then the tree shaking is not triggered.",
           "These are references to one of the smallest glyphs we can include.",
-        ];
-        comments.map((line) => "    // $line").forEach(buffer.writeln);
+        ], indent: 4);
       }
 
       {
@@ -280,11 +293,10 @@ String _generateCode({
 
         final hex = forceTreeShakeIconGlyph.codePoint.toRadixString(16);
         final name = forceTreeShakeIconGlyph.name ?? "U+${hex.toUpperCase()}";
-        final comments = <String>[
+        writeComments([
           "$fontFamily icon named \"$name\".",
           "ignore: prefer_final_locals, unused_local_variable",
-        ];
-        comments.map((line) => "    // $line").forEach(buffer.writeln);
+        ], indent: 4);
 
         buffer.writeln(
           // Local variable: explicitly omit type.
@@ -300,9 +312,8 @@ String _generateCode({
     // Generated icons block.
     {
       // Begin generated icons marker.
-      buffer
-        ..writeln()
-        ..writeln("  // BEGIN GENERATED ICONS");
+      buffer.writeln();
+      writeComments(const ["BEGIN GENERATED ICONS"], indent: 2);
 
       // Generated icons declarations.
       for (final icon in icons) {
@@ -311,8 +322,7 @@ String _generateCode({
         final hex = icon.codePoint.toRadixString(16);
 
         final name = icon.name ?? "U+${hex.toUpperCase()}";
-        final docs = <String>["$fontFamily icon named \"$name\"."];
-        docs.map((line) => "  /// $line").forEach(buffer.writeln);
+        writeDocComments(["$fontFamily icon named \"$name\"."], indent: 2);
 
         buffer.writeln(
           // Property: explicitly specify type.
@@ -323,9 +333,8 @@ String _generateCode({
       }
 
       // End generated icons marker.
-      buffer
-        ..writeln()
-        ..writeln("  // END GENERATED ICONS");
+      buffer.writeln();
+      writeComments(const ["END GENERATED ICONS"], indent: 2);
     }
 
     // Close class declaration.
