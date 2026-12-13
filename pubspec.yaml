@@ -29,7 +29,6 @@ workspace:
   - packages/material_3p
   - packages/named_colors
   - packages/screen_corners_ffi
-  - packages/screen_corners_ffi/example
   - packages/touch_targets
   - packages/touch_targets/example
   - packages/woff2/woff
