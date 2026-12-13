@@ -14,7 +14,6 @@ workspace:
   - packages/framework/animation
   - packages/framework/layout
   - packages/framework/material
-  - packages/framework/material/example
   - packages/harfbuzz/harfbuzz_ffi
   - packages/icons/google_symbols_icons
   - packages/icons/icongen
