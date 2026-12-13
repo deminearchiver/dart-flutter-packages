@@ -11,7 +11,6 @@ workspace:
   - packages/csscolorparser_flutter
   - packages/device_info_ffi
   - packages/dynamic_color_ffi
-  - packages/dynamic_color_ffi/example
   - packages/framework/animation
   - packages/framework/layout
   - packages/framework/material
