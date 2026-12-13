@@ -22,7 +22,6 @@ workspace:
   - packages/harfbuzz/harfbuzz
   - packages/harfbuzz/harfbuzz_ffi
   - packages/harfbuzz/harfbuzz_rs
-  - packages/icons/google_symbols
   - packages/icons/google_symbols_icons
   - packages/icons/icongen
   - packages/icons/icongen_tools
