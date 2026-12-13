@@ -10,7 +10,6 @@ workspace:
   - packages/csscolorparser
   - packages/csscolorparser_flutter
   - packages/device_info_ffi
-  - packages/device_info_ffi/example
   - packages/dynamic_color_ffi
   - packages/dynamic_color_ffi/example
   - packages/framework/animation
