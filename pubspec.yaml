@@ -18,7 +18,6 @@ workspace:
   - packages/framework/layout
   - packages/framework/material
   - packages/framework/material/example
-  - packages/harfbuzz/harfbuzz
   - packages/harfbuzz/harfbuzz_ffi
   - packages/harfbuzz/harfbuzz_rs
   - packages/icons/google_symbols_icons
