@@ -29,8 +29,6 @@ workspace:
   - packages/lz4_ffi
   - packages/material_3p
   - packages/named_colors
-  - packages/package_info_ffi
-  - packages/package_info_ffi/example
   - packages/permissions_ffi
   - packages/permissions_ffi/example
   - packages/screen_corners_ffi
