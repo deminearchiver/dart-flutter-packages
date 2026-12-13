@@ -1,3 +1,0 @@
-include:
-  - package:deminearchiver_lints/analysis_options.yaml
-  - package:deminearchiver_lints/app/loose.yaml
