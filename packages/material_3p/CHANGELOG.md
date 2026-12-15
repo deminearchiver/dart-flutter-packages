@@ -1,4 +1,4 @@
-## Unreleased
+## 0.6.8
 
 - Upgraded `material_ui` dependency constraint to support `material_ui:1.14.x`.
 
