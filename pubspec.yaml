@@ -15,7 +15,6 @@ workspace:
   - packages/icons/icongen
   - packages/icons/icongen_tools
   - packages/icons/luminous_symbols_icons
-  - packages/libmonet
   - packages/linked_layouts
   - packages/material_3p
   - packages/touch_targets
