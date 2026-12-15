@@ -5,7 +5,8 @@ on:
   push:
     branches:
       - main
-
+    paths:
+      - packages/libmonet/**
 defaults:
   run:
     working-directory: packages/libmonet

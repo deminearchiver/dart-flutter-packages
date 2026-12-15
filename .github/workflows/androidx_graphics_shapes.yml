@@ -5,7 +5,8 @@ on:
   push:
     branches:
       - main
-
+    paths:
+      - packages/androidx_graphics_shapes/**
 defaults:
   run:
     working-directory: packages/androidx_graphics_shapes
