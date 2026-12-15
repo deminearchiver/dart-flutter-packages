@@ -18,7 +18,6 @@ workspace:
   - packages/libmonet
   - packages/linked_layouts
   - packages/material_3p
-  - packages/named_colors
   - packages/touch_targets
   - packages/woff2/woff
   - packages/woff2/woff2_ffi

@@ -1,3 +1,0 @@
-# Named Colors
-
-Named colors.
