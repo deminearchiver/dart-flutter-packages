@@ -529,8 +529,8 @@ class _SwitchState extends State<Switch> with TickerProviderStateMixin {
     _iconTheme = IconTheme.of(context);
     _switchTheme = SwitchTheme.of(context);
 
-    _spatialSpring = _springTheme.fastSpatial.toSpringDescription();
-    _effectsSpring = _springTheme.defaultEffects.toSpringDescription();
+    _spatialSpring = _springTheme.fastSpatial;
+    _effectsSpring = _springTheme.defaultEffects;
   }
 
   @override

@@ -275,8 +275,7 @@ class _AppBarSearchViewRoute<T extends Object?>({
         if (controller case final controller? when !controller.isCompleted) {
           controller.animateWith(
             SpringSimulation(
-              const SpringThemeData.defaultsExpressive().fastSpatial
-                  .toSpringDescription(),
+              const SpringThemeData.defaultsExpressive().fastSpatial,
               controller.value,
               1.0,
               controller.velocity,
@@ -292,8 +291,7 @@ class _AppBarSearchViewRoute<T extends Object?>({
         if (controller case final controller? when controller.isAnimating) {
           controller.animateBackWith(
             SpringSimulation(
-              const SpringThemeData.defaultsExpressive().fastSpatial
-                  .toSpringDescription(),
+              const SpringThemeData.defaultsExpressive().fastSpatial,
               controller.value,
               0.0,
               controller.velocity,
@@ -331,8 +329,7 @@ class _AppBarSearchViewRoute<T extends Object?>({
     final value = controller?.value;
     final velocity = controller?.velocity ?? 0.0;
     return SpringSimulation(
-      const SpringThemeData.defaultsExpressive().fastSpatial
-          .toSpringDescription(),
+      const SpringThemeData.defaultsExpressive().fastSpatial,
       value ?? (forward ? 0.0 : 1.0),
       forward ? 1.0 : 0.0,
       velocity,

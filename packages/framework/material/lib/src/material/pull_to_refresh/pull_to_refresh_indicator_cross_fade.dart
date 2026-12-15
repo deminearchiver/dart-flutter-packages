@@ -26,7 +26,7 @@ class _PullToRefreshIndicatorCrossFadeState
     if (newValue == oldValue) return;
 
     final simulation = SpringSimulation(
-      _springTheme.defaultEffects.toSpringDescription(),
+      _springTheme.defaultEffects,
       oldValue,
       newValue,
       _crossFadeController.velocity,

@@ -347,8 +347,7 @@ class _Experiment2ViewState extends State<Experiment2View> {
                                       motion: Spring.custom(
                                         desc:
                                             const SpringThemeData.defaultsExpressive()
-                                                .fastSpatial
-                                                .toSpringDescription(),
+                                                .fastSpatial,
                                         snapToEnd: true,
                                       ),
                                       from: 0.0,

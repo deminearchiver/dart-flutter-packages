@@ -441,7 +441,7 @@ class _NavigationDestinationState extends State<_NavigationDestination> {
       minimumSize: const .square(48.0),
       child: SingleMotionBuilder(
         value: isSelected ? 1.0 : 0.0,
-        motion: springTheme.fastSpatial.toMotion(),
+        motion: .customSpring(springTheme.fastSpatial),
         builder: (context, value, child) {
           final containerWidth = lerpDouble(
             widget.unselectedContainerWidth,

@@ -279,8 +279,8 @@ class _CheckboxState extends State<Checkbox> with TickerProviderStateMixin {
     }
 
     final spring = _isCheckedOrIndeterminate
-        ? _springTheme.defaultEffects.toSpringDescription()
-        : _springTheme.fastEffects.toSpringDescription();
+        ? _springTheme.defaultEffects
+        : _springTheme.fastEffects;
     final simulation = SpringSimulation(spring, 0.0, 1.0, 0.0);
     unawaited(_effectsController.animateWith(simulation));
   }
@@ -437,7 +437,7 @@ class _CheckboxState extends State<Checkbox> with TickerProviderStateMixin {
           : _checkFractionController.value;
       final newCheckFraction = _checkedFraction;
       const springTheme = SpringThemeData.defaultsExpressive();
-      final spring = springTheme.defaultSpatial.toSpringDescription();
+      final spring = springTheme.defaultSpatial;
       final checkFractionSimulation = SpringSimulation(
         spring,
         oldCheckFraction,

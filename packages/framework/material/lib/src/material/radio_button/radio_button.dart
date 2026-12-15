@@ -215,7 +215,7 @@ class _RadioButtonState extends State<RadioButton>
       return;
     }
 
-    final spring = _springTheme.defaultEffects.toSpringDescription();
+    final spring = _springTheme.defaultEffects;
     final simulation = SpringSimulation(spring, 0.0, 1.0, 0.0);
     unawaited(_effectsController.animateWith(simulation));
   }
@@ -364,12 +364,7 @@ class _RadioButtonState extends State<RadioButton>
       final spring = springTheme.fastSpatial;
       final oldValue = _animationController.value;
       final newValue = newSelected ? 1.0 : 0.0;
-      final simulation = SpringSimulation(
-        spring.toSpringDescription(),
-        oldValue,
-        newValue,
-        0.0,
-      );
+      final simulation = SpringSimulation(spring, oldValue, newValue, 0.0);
       if (newValue >= oldValue) {
         unawaited(_animationController.animateWith(simulation));
       } else {
