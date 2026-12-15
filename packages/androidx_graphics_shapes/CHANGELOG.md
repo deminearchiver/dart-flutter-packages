@@ -1,3 +1,13 @@
+## Unreleased
+
+- Incorporated the official Material Shapes sample from [`package:material_ui`](https://pub.dev/packages/material_ui).
+  - The sample now serves as the main example for the library.
+  - Removed unused dependencies from the example app.
+
+- The main package now uses [Pub workspaces](https://dart.dev/tools/pub/workspaces) to combine the lock file with the example app.
+  - The example app now has the same exact workspace environment as the library itself, meaning dependency versions remain predictable and stable.
+  - The example app no longer needs a note about using a path dependency, because a normal version constraint is being used now.
+
 ## 2.0.0
 
 - Aligned the package API and implementation with the newly-released Material Shapes in the official `material_ui` package.
