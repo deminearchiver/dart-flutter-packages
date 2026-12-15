@@ -1,4 +1,4 @@
-## Unreleased
+## 2.0.1
 
 - Incorporated the official Material Shapes sample from [`package:material_ui`](https://pub.dev/packages/material_ui).
   - The sample now serves as the main example for the library.

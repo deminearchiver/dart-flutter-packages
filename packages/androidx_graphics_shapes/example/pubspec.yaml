@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  androidx_graphics_shapes: ^2.0.0
+  androidx_graphics_shapes: ^2.0.1
   material_ui: ^1.14.0
 
 dev_dependencies:
