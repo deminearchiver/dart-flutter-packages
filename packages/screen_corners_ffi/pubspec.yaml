@@ -4,7 +4,6 @@ version: 1.1.1
 homepage: https://github.com/deminearchiver/dart-flutter-packages
 repository: https://github.com/deminearchiver/dart-flutter-packages/tree/main/packages/screen_corners_ffi
 issue_tracker: https://github.com/deminearchiver/dart-flutter-packages/issues
-resolution: workspace
 
 environment:
   sdk: ^3.11.0

@@ -24,7 +24,6 @@ workspace:
   - packages/lz4_ffi
   - packages/material_3p
   - packages/named_colors
-  - packages/screen_corners_ffi
   - packages/touch_targets
   - packages/woff2/woff
   - packages/woff2/woff2_ffi
