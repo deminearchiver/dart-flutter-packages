@@ -4,6 +4,10 @@
   - The sample now serves as the main example for the library.
   - Removed unused dependencies from the example app.
 
+- Modernized package dependencies.
+  - Removed unused `package:meta` dependency.
+  - Upgraded `package:vector_math` to `^2.4.4`.
+
 - The main package now uses [Pub workspaces](https://dart.dev/tools/pub/workspaces) to combine the lock file with the example app.
   - The example app now has the same exact workspace environment as the library itself, meaning dependency versions remain predictable and stable.
   - The example app no longer needs a note about using a path dependency, because a normal version constraint is being used now.
