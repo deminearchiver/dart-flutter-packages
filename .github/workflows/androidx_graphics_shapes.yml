@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - packages/androidx_graphics_shapes/**
+  workflow_dispatch:
+
 defaults:
   run:
     working-directory: packages/androidx_graphics_shapes

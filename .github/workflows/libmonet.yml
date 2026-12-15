@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - packages/libmonet/**
+  workflow_dispatch:
+
 defaults:
   run:
     working-directory: packages/libmonet
