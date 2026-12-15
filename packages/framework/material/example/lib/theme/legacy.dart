@@ -72,7 +72,7 @@ abstract final class LegacyThemeFactory {
       ),
       visualDensity: .standard,
       splashFactory: InkSparkle.splashFactory,
-      textTheme: typescaleTheme.toBaselineTextTheme(),
+      textTheme: typescaleTheme.toTextTheme(),
       scaffoldBackgroundColor: scaffoldBackgroundColor,
       textSelectionTheme: TextSelectionThemeData(
         selectionColor: colorTheme.primary.withValues(alpha: 0.4),
