@@ -69,7 +69,11 @@ export 'package:material_ui/material_ui.dart'
         CornerRounding,
         RoundedPolygon,
         MaterialShapes,
-        MaterialShapeBorder;
+        MaterialShapeBorder,
+        // ---
+        LoadingIndicator,
+        LoadingIndicatorTheme,
+        LoadingIndicatorThemeData;
 
 // Third-party packages
 
