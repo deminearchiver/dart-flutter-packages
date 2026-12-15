@@ -1,3 +1,7 @@
+## Unreleased
+
+- Upgraded `material_ui` dependency constraint to support `material_ui:1.14.x`.
+
 ## 0.6.7
 
 - Upgraded `material_ui` dependency constraint to support `material_ui:1.13.x`.
