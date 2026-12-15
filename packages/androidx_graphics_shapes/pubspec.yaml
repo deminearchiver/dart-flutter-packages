@@ -4,7 +4,6 @@ version: 2.0.0
 homepage: https://github.com/deminearchiver/dart-flutter-packages
 repository: https://github.com/deminearchiver/dart-flutter-packages/tree/main/packages/androidx_graphics_shapes
 issue_tracker: https://github.com/deminearchiver/dart-flutter-packages/issues
-resolution: workspace
 
 environment:
   sdk: ^3.13.0

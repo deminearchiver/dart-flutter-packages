@@ -12,6 +12,10 @@
   - The example app now has the same exact workspace environment as the library itself, meaning dependency versions remain predictable and stable.
   - The example app no longer needs a note about using a path dependency, because a normal version constraint is being used now.
 
+- Internal changes were made to how the package interacts with its parent repository.
+  - This package has been detached from the root workspace.
+  - This package now creates its own workspace environment, allowing for independent dependency upgrades and faster development cycle overall.
+
 ## 2.0.0
 
 - Aligned the package API and implementation with the newly-released Material Shapes in the official `material_ui` package.
