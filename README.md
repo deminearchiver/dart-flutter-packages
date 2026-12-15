@@ -33,9 +33,6 @@ FFI bindings for the WOFF2 reference implementation library.
 - `woff2_flutter` [![Pub Version](https://img.shields.io/pub/v/woff2_flutter?include_prereleases&style=flat)](https://pub.dev/packages/woff2_flutter)\
 Allows parsing and loading WOFF2 fonts directly in Flutter using FFI.
 
-- `device_info_ffi` [![Pub Version](https://img.shields.io/pub/v/device_info_ffi?include_prereleases&style=flat)](https://pub.dev/packages/device_info_ffi)\
-An FFI-based version of the device_info_plus plugin.
-
 - `dynamic_color_ffi` [![Pub Version](https://img.shields.io/pub/v/dynamic_color_ffi?include_prereleases&style=flat)](https://pub.dev/packages/dynamic_color_ffi)\
 An FFI-based version of the dynamic_color plugin.
 
