@@ -18,7 +18,6 @@ workspace:
   - packages/icons/luminous_symbols_icons
   - packages/libmonet
   - packages/linked_layouts
-  - packages/lz4_ffi
   - packages/material_3p
   - packages/named_colors
   - packages/touch_targets
