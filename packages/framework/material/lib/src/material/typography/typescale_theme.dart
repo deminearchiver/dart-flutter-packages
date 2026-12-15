@@ -1,9 +1,7 @@
 part of 'typography.dart';
 
-abstract class TypescaleThemeDataPartial with Diagnosticable {
-  const TypescaleThemeDataPartial();
-
-  const factory TypescaleThemeDataPartial.from({
+abstract class const TypescaleThemeDataPartial() with Diagnosticable {
+  const factory from({
     TextGeometryPartial? displayLarge,
     TextGeometryPartial? displayMedium,
     TextGeometryPartial? displaySmall,
@@ -571,7 +569,7 @@ abstract class TypescaleThemeDataPartial with Diagnosticable {
         )
       : this;
 
-  TextTheme toBaselineTextTheme() => TextTheme(
+  TextTheme toTextTheme() => TextTheme(
     displayLarge: displayLarge?.toTextStyle(),
     displayMedium: displayMedium?.toTextStyle(),
     displaySmall: displaySmall?.toTextStyle(),
@@ -587,24 +585,21 @@ abstract class TypescaleThemeDataPartial with Diagnosticable {
     labelLarge: labelLarge?.toTextStyle(),
     labelMedium: labelMedium?.toTextStyle(),
     labelSmall: labelSmall?.toTextStyle(),
-  );
-
-  TextTheme toEmphasizedTextTheme() => TextTheme(
-    displayLarge: displayLargeEmphasized?.toTextStyle(),
-    displayMedium: displayMediumEmphasized?.toTextStyle(),
-    displaySmall: displaySmallEmphasized?.toTextStyle(),
-    headlineLarge: headlineLargeEmphasized?.toTextStyle(),
-    headlineMedium: headlineMediumEmphasized?.toTextStyle(),
-    headlineSmall: headlineSmallEmphasized?.toTextStyle(),
-    titleLarge: titleLargeEmphasized?.toTextStyle(),
-    titleMedium: titleMediumEmphasized?.toTextStyle(),
-    titleSmall: titleSmallEmphasized?.toTextStyle(),
-    bodyLarge: bodyLargeEmphasized?.toTextStyle(),
-    bodyMedium: bodyMediumEmphasized?.toTextStyle(),
-    bodySmall: bodySmallEmphasized?.toTextStyle(),
-    labelLarge: labelLargeEmphasized?.toTextStyle(),
-    labelMedium: labelMediumEmphasized?.toTextStyle(),
-    labelSmall: labelSmallEmphasized?.toTextStyle(),
+    displayLargeEmphasized: displayLargeEmphasized?.toTextStyle(),
+    displayMediumEmphasized: displayMediumEmphasized?.toTextStyle(),
+    displaySmallEmphasized: displaySmallEmphasized?.toTextStyle(),
+    headlineLargeEmphasized: headlineLargeEmphasized?.toTextStyle(),
+    headlineMediumEmphasized: headlineMediumEmphasized?.toTextStyle(),
+    headlineSmallEmphasized: headlineSmallEmphasized?.toTextStyle(),
+    titleLargeEmphasized: titleLargeEmphasized?.toTextStyle(),
+    titleMediumEmphasized: titleMediumEmphasized?.toTextStyle(),
+    titleSmallEmphasized: titleSmallEmphasized?.toTextStyle(),
+    bodyLargeEmphasized: bodyLargeEmphasized?.toTextStyle(),
+    bodyMediumEmphasized: bodyMediumEmphasized?.toTextStyle(),
+    bodySmallEmphasized: bodySmallEmphasized?.toTextStyle(),
+    labelLargeEmphasized: labelLargeEmphasized?.toTextStyle(),
+    labelMediumEmphasized: labelMediumEmphasized?.toTextStyle(),
+    labelSmallEmphasized: labelSmallEmphasized?.toTextStyle(),
   );
 
   @override
@@ -824,130 +819,38 @@ abstract class TypescaleThemeDataPartial with Diagnosticable {
   }
 }
 
-final class _TypescaleThemeDataPartial extends TypescaleThemeDataPartial {
-  const _TypescaleThemeDataPartial({
-    this.displayLarge,
-    this.displayMedium,
-    this.displaySmall,
-    this.headlineLarge,
-    this.headlineMedium,
-    this.headlineSmall,
-    this.titleLarge,
-    this.titleMedium,
-    this.titleSmall,
-    this.bodyLarge,
-    this.bodyMedium,
-    this.bodySmall,
-    this.labelLarge,
-    this.labelMedium,
-    this.labelSmall,
-    this.displayLargeEmphasized,
-    this.displayMediumEmphasized,
-    this.displaySmallEmphasized,
-    this.headlineLargeEmphasized,
-    this.headlineMediumEmphasized,
-    this.headlineSmallEmphasized,
-    this.titleLargeEmphasized,
-    this.titleMediumEmphasized,
-    this.titleSmallEmphasized,
-    this.bodyLargeEmphasized,
-    this.bodyMediumEmphasized,
-    this.bodySmallEmphasized,
-    this.labelLargeEmphasized,
-    this.labelMediumEmphasized,
-    this.labelSmallEmphasized,
-  });
-
-  @override
-  final TextGeometryPartial? displayLarge;
-
-  @override
-  final TextGeometryPartial? displayMedium;
-
-  @override
-  final TextGeometryPartial? displaySmall;
-
-  @override
-  final TextGeometryPartial? headlineLarge;
-
-  @override
-  final TextGeometryPartial? headlineMedium;
-
-  @override
-  final TextGeometryPartial? headlineSmall;
-
-  @override
-  final TextGeometryPartial? titleLarge;
-
-  @override
-  final TextGeometryPartial? titleMedium;
-
-  @override
-  final TextGeometryPartial? titleSmall;
-
-  @override
-  final TextGeometryPartial? bodyLarge;
-
-  @override
-  final TextGeometryPartial? bodyMedium;
-
-  @override
-  final TextGeometryPartial? bodySmall;
-
-  @override
-  final TextGeometryPartial? labelLarge;
-
-  @override
-  final TextGeometryPartial? labelMedium;
-
-  @override
-  final TextGeometryPartial? labelSmall;
-
-  @override
-  final TextGeometryPartial? displayLargeEmphasized;
-
-  @override
-  final TextGeometryPartial? displayMediumEmphasized;
-
-  @override
-  final TextGeometryPartial? displaySmallEmphasized;
-
-  @override
-  final TextGeometryPartial? headlineLargeEmphasized;
-
-  @override
-  final TextGeometryPartial? headlineMediumEmphasized;
-
-  @override
-  final TextGeometryPartial? headlineSmallEmphasized;
-
-  @override
-  final TextGeometryPartial? titleLargeEmphasized;
-
-  @override
-  final TextGeometryPartial? titleMediumEmphasized;
-
-  @override
-  final TextGeometryPartial? titleSmallEmphasized;
-
-  @override
-  final TextGeometryPartial? bodyLargeEmphasized;
-
-  @override
-  final TextGeometryPartial? bodyMediumEmphasized;
-
-  @override
-  final TextGeometryPartial? bodySmallEmphasized;
-
-  @override
-  final TextGeometryPartial? labelLargeEmphasized;
-
-  @override
-  final TextGeometryPartial? labelMediumEmphasized;
-
-  @override
-  final TextGeometryPartial? labelSmallEmphasized;
-
+final class const _TypescaleThemeDataPartial({
+  @override final TextGeometryPartial? displayLarge,
+  @override final TextGeometryPartial? displayMedium,
+  @override final TextGeometryPartial? displaySmall,
+  @override final TextGeometryPartial? headlineLarge,
+  @override final TextGeometryPartial? headlineMedium,
+  @override final TextGeometryPartial? headlineSmall,
+  @override final TextGeometryPartial? titleLarge,
+  @override final TextGeometryPartial? titleMedium,
+  @override final TextGeometryPartial? titleSmall,
+  @override final TextGeometryPartial? bodyLarge,
+  @override final TextGeometryPartial? bodyMedium,
+  @override final TextGeometryPartial? bodySmall,
+  @override final TextGeometryPartial? labelLarge,
+  @override final TextGeometryPartial? labelMedium,
+  @override final TextGeometryPartial? labelSmall,
+  @override final TextGeometryPartial? displayLargeEmphasized,
+  @override final TextGeometryPartial? displayMediumEmphasized,
+  @override final TextGeometryPartial? displaySmallEmphasized,
+  @override final TextGeometryPartial? headlineLargeEmphasized,
+  @override final TextGeometryPartial? headlineMediumEmphasized,
+  @override final TextGeometryPartial? headlineSmallEmphasized,
+  @override final TextGeometryPartial? titleLargeEmphasized,
+  @override final TextGeometryPartial? titleMediumEmphasized,
+  @override final TextGeometryPartial? titleSmallEmphasized,
+  @override final TextGeometryPartial? bodyLargeEmphasized,
+  @override final TextGeometryPartial? bodyMediumEmphasized,
+  @override final TextGeometryPartial? bodySmallEmphasized,
+  @override final TextGeometryPartial? labelLargeEmphasized,
+  @override final TextGeometryPartial? labelMediumEmphasized,
+  @override final TextGeometryPartial? labelSmallEmphasized,
+}) extends TypescaleThemeDataPartial {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1020,10 +923,8 @@ final class _TypescaleThemeDataPartial extends TypescaleThemeDataPartial {
   );
 }
 
-abstract class TypescaleThemeData extends TypescaleThemeDataPartial {
-  const TypescaleThemeData();
-
-  const factory TypescaleThemeData.from({
+abstract class const TypescaleThemeData() extends TypescaleThemeDataPartial {
+  const factory from({
     required TextGeometry displayLarge,
     required TextGeometry displayMedium,
     required TextGeometry displaySmall,
@@ -1056,12 +957,12 @@ abstract class TypescaleThemeData extends TypescaleThemeDataPartial {
     required TextGeometry labelSmallEmphasized,
   }) = _TypescaleThemeData;
 
-  const factory TypescaleThemeData.defaults({
+  const factory defaults({
     required TypefaceThemeData typefaceTheme,
     TypescaleThemeDataPartial? overrides,
   }) = _TypescaleThemeDataDefaults;
 
-  factory TypescaleThemeData.defaultsOf(
+  factory defaultsOf(
     BuildContext context, {
     TypescaleThemeDataPartial? overrides,
   }) =>
@@ -1721,130 +1622,38 @@ abstract class TypescaleThemeData extends TypescaleThemeDataPartial {
   }
 }
 
-final class _TypescaleThemeData extends TypescaleThemeData {
-  const _TypescaleThemeData({
-    required this.displayLarge,
-    required this.displayMedium,
-    required this.displaySmall,
-    required this.headlineLarge,
-    required this.headlineMedium,
-    required this.headlineSmall,
-    required this.titleLarge,
-    required this.titleMedium,
-    required this.titleSmall,
-    required this.bodyLarge,
-    required this.bodyMedium,
-    required this.bodySmall,
-    required this.labelLarge,
-    required this.labelMedium,
-    required this.labelSmall,
-    required this.displayLargeEmphasized,
-    required this.displayMediumEmphasized,
-    required this.displaySmallEmphasized,
-    required this.headlineLargeEmphasized,
-    required this.headlineMediumEmphasized,
-    required this.headlineSmallEmphasized,
-    required this.titleLargeEmphasized,
-    required this.titleMediumEmphasized,
-    required this.titleSmallEmphasized,
-    required this.bodyLargeEmphasized,
-    required this.bodyMediumEmphasized,
-    required this.bodySmallEmphasized,
-    required this.labelLargeEmphasized,
-    required this.labelMediumEmphasized,
-    required this.labelSmallEmphasized,
-  });
-
-  @override
-  final TextGeometry displayLarge;
-
-  @override
-  final TextGeometry displayMedium;
-
-  @override
-  final TextGeometry displaySmall;
-
-  @override
-  final TextGeometry headlineLarge;
-
-  @override
-  final TextGeometry headlineMedium;
-
-  @override
-  final TextGeometry headlineSmall;
-
-  @override
-  final TextGeometry titleLarge;
-
-  @override
-  final TextGeometry titleMedium;
-
-  @override
-  final TextGeometry titleSmall;
-
-  @override
-  final TextGeometry bodyLarge;
-
-  @override
-  final TextGeometry bodyMedium;
-
-  @override
-  final TextGeometry bodySmall;
-
-  @override
-  final TextGeometry labelLarge;
-
-  @override
-  final TextGeometry labelMedium;
-
-  @override
-  final TextGeometry labelSmall;
-
-  @override
-  final TextGeometry displayLargeEmphasized;
-
-  @override
-  final TextGeometry displayMediumEmphasized;
-
-  @override
-  final TextGeometry displaySmallEmphasized;
-
-  @override
-  final TextGeometry headlineLargeEmphasized;
-
-  @override
-  final TextGeometry headlineMediumEmphasized;
-
-  @override
-  final TextGeometry headlineSmallEmphasized;
-
-  @override
-  final TextGeometry titleLargeEmphasized;
-
-  @override
-  final TextGeometry titleMediumEmphasized;
-
-  @override
-  final TextGeometry titleSmallEmphasized;
-
-  @override
-  final TextGeometry bodyLargeEmphasized;
-
-  @override
-  final TextGeometry bodyMediumEmphasized;
-
-  @override
-  final TextGeometry bodySmallEmphasized;
-
-  @override
-  final TextGeometry labelLargeEmphasized;
-
-  @override
-  final TextGeometry labelMediumEmphasized;
-
-  @override
-  final TextGeometry labelSmallEmphasized;
-
+final class const _TypescaleThemeData({
+  @override required final TextGeometry displayLarge,
+  @override required final TextGeometry displayMedium,
+  @override required final TextGeometry displaySmall,
+  @override required final TextGeometry headlineLarge,
+  @override required final TextGeometry headlineMedium,
+  @override required final TextGeometry headlineSmall,
+  @override required final TextGeometry titleLarge,
+  @override required final TextGeometry titleMedium,
+  @override required final TextGeometry titleSmall,
+  @override required final TextGeometry bodyLarge,
+  @override required final TextGeometry bodyMedium,
+  @override required final TextGeometry bodySmall,
+  @override required final TextGeometry labelLarge,
+  @override required final TextGeometry labelMedium,
+  @override required final TextGeometry labelSmall,
+  @override required final TextGeometry displayLargeEmphasized,
+  @override required final TextGeometry displayMediumEmphasized,
+  @override required final TextGeometry displaySmallEmphasized,
+  @override required final TextGeometry headlineLargeEmphasized,
+  @override required final TextGeometry headlineMediumEmphasized,
+  @override required final TextGeometry headlineSmallEmphasized,
+  @override required final TextGeometry titleLargeEmphasized,
+  @override required final TextGeometry titleMediumEmphasized,
+  @override required final TextGeometry titleSmallEmphasized,
+  @override required final TextGeometry bodyLargeEmphasized,
+  @override required final TextGeometry bodyMediumEmphasized,
+  @override required final TextGeometry bodySmallEmphasized,
+  @override required final TextGeometry labelLargeEmphasized,
+  @override required final TextGeometry labelMediumEmphasized,
+  @override required final TextGeometry labelSmallEmphasized,
+}) extends TypescaleThemeData {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1917,16 +1726,11 @@ final class _TypescaleThemeData extends TypescaleThemeData {
   );
 }
 
-final class _TypescaleThemeDataDefaults extends TypescaleThemeData {
-  const _TypescaleThemeDataDefaults({
-    required TypefaceThemeData typefaceTheme,
-    TypescaleThemeDataPartial? overrides,
-  }) : _typefaceTheme = typefaceTheme,
-       _overrides = overrides ?? const .from();
-
-  final TypefaceThemeData _typefaceTheme;
-
-  final TypescaleThemeDataPartial _overrides;
+final class const _TypescaleThemeDataDefaults({
+  required final TypefaceThemeData _typefaceTheme,
+  TypescaleThemeDataPartial? overrides,
+}) extends TypescaleThemeData {
+  final TypescaleThemeDataPartial _overrides = overrides ?? const .from();
 
   @override
   TextGeometry get displayLarge => .from(
@@ -2847,40 +2651,39 @@ final class _TypescaleThemeDataDefaults extends TypescaleThemeData {
   int get hashCode => Object.hash(_typefaceTheme, _overrides);
 }
 
-abstract class TypescaleTheme extends SingleChildStatelessWidget {
-  const TypescaleTheme._({super.key, super.child});
-
-  const factory TypescaleTheme.mergeWithResolver({
+abstract class const TypescaleTheme._({super.key, super.child})
+    extends SingleChildStatelessWidget {
+  const factory mergeWithResolver({
     Key? key,
     required ThemeResolver<TypescaleThemeDataPartial> resolver,
     Widget? child,
   }) = _TypescaleThemeWithResolver<TypescaleThemeDataPartial>;
 
-  const factory TypescaleTheme.mergeWithCallback({
+  const factory mergeWithCallback({
     Key? key,
     required ThemeResolverCallback<TypescaleThemeDataPartial> callback,
     Widget? child,
   }) = _TypescaleThemeWithCallback<TypescaleThemeDataPartial>;
 
-  const factory TypescaleTheme.mergeWithData({
+  const factory mergeWithData({
     Key? key,
     required TypescaleThemeDataPartial data,
     Widget? child,
   }) = _TypescaleThemeWithData<TypescaleThemeDataPartial>;
 
-  const factory TypescaleTheme.replaceWithResolver({
+  const factory replaceWithResolver({
     Key? key,
     required ThemeResolver<TypescaleThemeData> resolver,
     Widget? child,
   }) = _TypescaleThemeWithResolver<TypescaleThemeData>;
 
-  const factory TypescaleTheme.replaceWithCallback({
+  const factory replaceWithCallback({
     Key? key,
     required ThemeResolverCallback<TypescaleThemeData> callback,
     Widget? child,
   }) = _TypescaleThemeWithCallback<TypescaleThemeData>;
 
-  const factory TypescaleTheme.replaceWithData({
+  const factory replaceWithData({
     Key? key,
     required TypescaleThemeData data,
     Widget? child,
@@ -2905,16 +2708,12 @@ abstract class TypescaleTheme extends SingleChildStatelessWidget {
   );
 }
 
-class _TypescaleThemeWithResolver<T extends TypescaleThemeDataPartial>
-    extends TypescaleTheme {
-  const _TypescaleThemeWithResolver({
-    super.key,
-    required this.resolver,
-    super.child,
-  }) : super._();
-
-  @override
-  final ThemeResolver<T> resolver;
+class const _TypescaleThemeWithResolver<T extends TypescaleThemeDataPartial>({
+  super.key,
+  @override required final ThemeResolver<T> resolver,
+  super.child,
+}) extends TypescaleTheme {
+  this : super._();
 
   @override
   SingleChildWidget wrap(BuildContext context, Widget? child) =>
@@ -2927,15 +2726,12 @@ class _TypescaleThemeWithResolver<T extends TypescaleThemeDataPartial>
   }
 }
 
-class _TypescaleThemeWithCallback<T extends TypescaleThemeDataPartial>
-    extends TypescaleTheme {
-  const _TypescaleThemeWithCallback({
-    super.key,
-    required this.callback,
-    super.child,
-  }) : super._();
-
-  final ThemeResolverCallback<T> callback;
+class const _TypescaleThemeWithCallback<T extends TypescaleThemeDataPartial>({
+  super.key,
+  required final ThemeResolverCallback<T> callback,
+  super.child,
+}) extends TypescaleTheme {
+  this : super._();
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
@@ -2953,12 +2749,12 @@ class _TypescaleThemeWithCallback<T extends TypescaleThemeDataPartial>
   }
 }
 
-class _TypescaleThemeWithData<T extends TypescaleThemeDataPartial>
-    extends TypescaleTheme {
-  const _TypescaleThemeWithData({super.key, required this.data, super.child})
-    : super._();
-
-  final T data;
+class const _TypescaleThemeWithData<T extends TypescaleThemeDataPartial>({
+  super.key,
+  required final T data,
+  super.child,
+}) extends TypescaleTheme {
+  this : super._();
 
   @override
   ThemeResolver<T> get resolver => .value(data);
@@ -2974,20 +2770,17 @@ class _TypescaleThemeWithData<T extends TypescaleThemeDataPartial>
   }
 }
 
-final class _TypescaleTheme
-    extends
+final class const _TypescaleTheme({
+  super.key,
+  required super.resolver,
+  required super.child,
+}) extends
         InheritedThemeResolverWidget<
           TypescaleThemeDataPartial,
           _TypescaleTheme,
           _TypescaleThemeElement
         >
     implements InheritedTheme {
-  const _TypescaleTheme({
-    super.key,
-    required super.resolver,
-    required super.child,
-  });
-
   @override
   TypescaleThemeDataPartial merge(
     TypescaleThemeDataPartial fallback,
@@ -3021,12 +2814,10 @@ final class _TypescaleTheme
       >(context);
 }
 
-final class _TypescaleThemeElement
+final class _TypescaleThemeElement(super.widget)
     extends
         InheritedThemeResolverElement<
           TypescaleThemeDataPartial,
           _TypescaleTheme,
           _TypescaleThemeElement
-        > {
-  _TypescaleThemeElement(super.widget);
-}
+        >;

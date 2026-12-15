@@ -7,7 +7,7 @@ FontWeight _closestFontWeightTo(double weight) =>
     FontWeight(clampInt(weight.round(), 1, 1000));
 
 extension type const _VariableFontAxis._(String _) implements String {
-  const _VariableFontAxis(String tag)
+  const new(String tag)
     : assert(tag.length == 4, "Axis tag must be exactly 4 characters long."),
       _ = tag;
 
@@ -24,10 +24,8 @@ extension type const _VariableFontAxis._(String _) implements String {
   static const hexp = _VariableFontAxis("HEXP");
 }
 
-abstract class TextGeometryPartial with Diagnosticable {
-  const TextGeometryPartial();
-
-  const factory TextGeometryPartial.from({
+abstract class const TextGeometryPartial() with Diagnosticable {
+  const factory from({
     List<String>? font,
     double? weight,
     double? size,
@@ -399,66 +397,22 @@ abstract class TextGeometryPartial with Diagnosticable {
   }
 }
 
-final class _TextGeometryPartial extends TextGeometryPartial {
-  const _TextGeometryPartial({
-    this.font,
-    this.weight,
-    this.size,
-    this.tracking,
-    this.lineHeight,
-    this.wght,
-    this.grad,
-    this.wdth,
-    this.rond,
-    this.opsz,
-    this.crsv,
-    this.slnt,
-    this.fill,
-    this.hexp,
-  });
-
-  @override
-  final List<String>? font;
-
-  @override
-  final double? weight;
-
-  @override
-  final double? size;
-
-  @override
-  final double? tracking;
-
-  @override
-  final double? lineHeight;
-
-  @override
-  final double? wght;
-
-  @override
-  final double? grad;
-
-  @override
-  final double? wdth;
-
-  @override
-  final double? rond;
-
-  @override
-  final double? opsz;
-
-  @override
-  final double? crsv;
-
-  @override
-  final double? slnt;
-
-  @override
-  final double? fill;
-
-  @override
-  final double? hexp;
-
+final class const _TextGeometryPartial({
+  @override final List<String>? font,
+  @override final double? weight,
+  @override final double? size,
+  @override final double? tracking,
+  @override final double? lineHeight,
+  @override final double? wght,
+  @override final double? grad,
+  @override final double? wdth,
+  @override final double? rond,
+  @override final double? opsz,
+  @override final double? crsv,
+  @override final double? slnt,
+  @override final double? fill,
+  @override final double? hexp,
+}) extends TextGeometryPartial {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -497,10 +451,8 @@ final class _TextGeometryPartial extends TextGeometryPartial {
   );
 }
 
-abstract class TextGeometry extends TextGeometryPartial {
-  const TextGeometry();
-
-  const factory TextGeometry.from({
+abstract class const TextGeometry() extends TextGeometryPartial {
+  const factory from({
     required List<String> font,
     required double weight,
     required double size,
@@ -889,65 +841,23 @@ abstract class TextGeometry extends TextGeometryPartial {
   }
 }
 
-final class _TextGeometry extends TextGeometry {
-  const _TextGeometry({
-    required this.font,
-    required this.weight,
-    required this.size,
-    required this.tracking,
-    required this.lineHeight,
-    required this.wght,
-    required this.grad,
-    required this.wdth,
-    required this.rond,
-    required this.opsz,
-    required this.crsv,
-    required this.slnt,
-    required this.fill,
-    required this.hexp,
-  }) : assert(font.length > 0, "TextGeometry.font must be non-empty.");
-
-  @override
-  final List<String> font;
-
-  @override
-  final double weight;
-
-  @override
-  final double size;
-
-  @override
-  final double tracking;
-
-  @override
-  final double lineHeight;
-
-  @override
-  final double wght;
-
-  @override
-  final double grad;
-
-  @override
-  final double wdth;
-
-  @override
-  final double rond;
-
-  @override
-  final double opsz;
-
-  @override
-  final double crsv;
-
-  @override
-  final double slnt;
-
-  @override
-  final double fill;
-
-  @override
-  final double hexp;
+final class const _TextGeometry({
+  @override required final List<String> font,
+  @override required final double weight,
+  @override required final double size,
+  @override required final double tracking,
+  @override required final double lineHeight,
+  @override required final double wght,
+  @override required final double grad,
+  @override required final double wdth,
+  @override required final double rond,
+  @override required final double opsz,
+  @override required final double crsv,
+  @override required final double slnt,
+  @override required final double fill,
+  @override required final double hexp,
+}) extends TextGeometry {
+  this : assert(font.length > 0, "TextGeometry.font must be non-empty.");
 
   @override
   bool operator ==(Object other) =>

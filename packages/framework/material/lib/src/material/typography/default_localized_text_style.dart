@@ -1,13 +1,8 @@
 part of 'typography.dart';
 
 /// A widget that provides localized text style defaults to its descendants.
-class DefaultLocalizedTextStyle extends SingleChildStatelessWidget {
-  const DefaultLocalizedTextStyle({
-    super.key,
-    this.scriptCategory,
-    required this.style,
-    super.child,
-  });
+class const DefaultLocalizedTextStyle({
+  super.key,
 
   /// The [ScriptCategory] used to determine the localized properties of the
   /// text.
@@ -15,13 +10,14 @@ class DefaultLocalizedTextStyle extends SingleChildStatelessWidget {
   /// If this is null, the value is fetched from the nearest
   /// [MaterialLocalizations] ancestor delegate. If no [MaterialLocalizations]
   /// are found, it defaults to [ScriptCategory.englishLike].
-  final ScriptCategory? scriptCategory;
+  final ScriptCategory? scriptCategory,
 
   /// Default [TextStyle] to use.
   ///
   /// Localized defaults will be provided for this text style.
-  final TextStyle style;
-
+  required final TextStyle style,
+  super.child,
+}) extends SingleChildStatelessWidget {
   @override
   SingleChildWidget wrap(BuildContext context, Widget? child) =>
       DefaultLocalizedTextStyle(

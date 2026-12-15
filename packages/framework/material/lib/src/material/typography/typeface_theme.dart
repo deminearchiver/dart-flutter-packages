@@ -1,9 +1,7 @@
 part of 'typography.dart';
 
-abstract class TypefaceThemeDataPartial with Diagnosticable {
-  const TypefaceThemeDataPartial();
-
-  const factory TypefaceThemeDataPartial.from({
+abstract class const TypefaceThemeDataPartial() with Diagnosticable {
+  const factory from({
     List<String>? plain,
     List<String>? brand,
     double? weightRegular,
@@ -151,30 +149,13 @@ abstract class TypefaceThemeDataPartial with Diagnosticable {
   }
 }
 
-final class _TypefaceThemeDataPartial extends TypefaceThemeDataPartial {
-  const _TypefaceThemeDataPartial({
-    this.plain,
-    this.brand,
-    this.weightRegular,
-    this.weightMedium,
-    this.weightBold,
-  });
-
-  @override
-  final List<String>? plain;
-
-  @override
-  final List<String>? brand;
-
-  @override
-  final double? weightRegular;
-
-  @override
-  final double? weightMedium;
-
-  @override
-  final double? weightBold;
-
+final class const _TypefaceThemeDataPartial({
+  @override final List<String>? plain,
+  @override final List<String>? brand,
+  @override final double? weightRegular,
+  @override final double? weightMedium,
+  @override final double? weightBold,
+}) extends TypefaceThemeDataPartial {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -190,12 +171,11 @@ final class _TypefaceThemeDataPartial extends TypefaceThemeDataPartial {
       Object.hash(plain, brand, weightRegular, weightMedium, weightBold);
 }
 
-final class _TypefaceThemeDataPartialAsConcrete extends TypefaceThemeData {
-  _TypefaceThemeDataPartialAsConcrete(TypefaceThemeDataPartial value)
-    : assert(value.isConcrete),
-      _value = value;
+final class _TypefaceThemeDataPartialAsConcrete(TypefaceThemeDataPartial value)
+    extends TypefaceThemeData {
+  this : assert(value.isConcrete);
 
-  final TypefaceThemeDataPartial _value;
+  final TypefaceThemeDataPartial _value = value;
 
   @override
   List<String> get plain => _value.plain!;
@@ -309,10 +289,8 @@ final class _TypefaceThemeDataPartialAsConcrete extends TypefaceThemeData {
   int get hashCode => _value.hashCode;
 }
 
-abstract class TypefaceThemeData extends TypefaceThemeDataPartial {
-  const TypefaceThemeData();
-
-  const factory TypefaceThemeData.from({
+abstract class const TypefaceThemeData() extends TypefaceThemeDataPartial {
+  const factory from({
     required List<String> plain,
     required List<String> brand,
     required double weightRegular,
@@ -320,9 +298,8 @@ abstract class TypefaceThemeData extends TypefaceThemeDataPartial {
     required double weightBold,
   }) = _TypefaceThemeData;
 
-  const factory TypefaceThemeData.defaults({
-    TypefaceThemeDataPartial? overrides,
-  }) = _TypefaceThemeDataDefaults;
+  const factory defaults({TypefaceThemeDataPartial? overrides}) =
+      _TypefaceThemeDataDefaults;
 
   @override
   List<String> get plain;
@@ -462,30 +439,16 @@ abstract class TypefaceThemeData extends TypefaceThemeDataPartial {
   }
 }
 
-final class _TypefaceThemeData extends TypefaceThemeData {
-  const _TypefaceThemeData({
-    required this.plain,
-    required this.brand,
-    required this.weightRegular,
-    required this.weightMedium,
-    required this.weightBold,
-  }) : assert(plain.length > 0, "TypefaceThemeData.plain must not be empty."),
-       assert(brand.length > 0, "TypefaceThemeData.brand must not be empty.");
-
-  @override
-  final List<String> plain;
-
-  @override
-  final List<String> brand;
-
-  @override
-  final double weightRegular;
-
-  @override
-  final double weightMedium;
-
-  @override
-  final double weightBold;
+final class const _TypefaceThemeData({
+  @override required final List<String> plain,
+  @override required final List<String> brand,
+  @override required final double weightRegular,
+  @override required final double weightMedium,
+  @override required final double weightBold,
+}) extends TypefaceThemeData {
+  this
+    : assert(plain.length > 0, "TypefaceThemeData.plain must not be empty."),
+      assert(brand.length > 0, "TypefaceThemeData.brand must not be empty.");
 
   @override
   bool operator ==(Object other) =>
@@ -502,11 +465,10 @@ final class _TypefaceThemeData extends TypefaceThemeData {
       Object.hash(plain, brand, weightRegular, weightMedium, weightBold);
 }
 
-final class _TypefaceThemeDataDefaults extends TypefaceThemeData {
-  const _TypefaceThemeDataDefaults({TypefaceThemeDataPartial? overrides})
-    : _overrides = overrides ?? const .from();
-
-  final TypefaceThemeDataPartial _overrides;
+final class const _TypefaceThemeDataDefaults({
+  TypefaceThemeDataPartial? overrides,
+}) extends TypefaceThemeData {
+  final TypefaceThemeDataPartial _overrides = overrides ?? const .from();
 
   @override
   List<String> get plain => _mergeFonts(const ["Roboto"], _overrides.plain);
@@ -620,40 +582,39 @@ final class _TypefaceThemeDataDefaults extends TypefaceThemeData {
   int get hashCode => _overrides.hashCode;
 }
 
-abstract class TypefaceTheme extends SingleChildStatelessWidget {
-  const TypefaceTheme._({super.key, super.child});
-
-  const factory TypefaceTheme.mergeWithResolver({
+abstract class const TypefaceTheme._({super.key, super.child})
+    extends SingleChildStatelessWidget {
+  const factory mergeWithResolver({
     Key? key,
     required ThemeResolver<TypefaceThemeDataPartial> resolver,
     Widget? child,
   }) = _TypefaceThemeWithResolver<TypefaceThemeDataPartial>;
 
-  const factory TypefaceTheme.mergeWithCallback({
+  const factory mergeWithCallback({
     Key? key,
     required ThemeResolverCallback<TypefaceThemeDataPartial> callback,
     Widget? child,
   }) = _TypefaceThemeWithCallback<TypefaceThemeDataPartial>;
 
-  const factory TypefaceTheme.mergeWithData({
+  const factory mergeWithData({
     Key? key,
     required TypefaceThemeDataPartial data,
     Widget? child,
   }) = _TypefaceThemeWithData<TypefaceThemeDataPartial>;
 
-  const factory TypefaceTheme.replaceWithResolver({
+  const factory replaceWithResolver({
     Key? key,
     required ThemeResolver<TypefaceThemeData> resolver,
     Widget? child,
   }) = _TypefaceThemeWithResolver<TypefaceThemeData>;
 
-  const factory TypefaceTheme.replaceWithCallback({
+  const factory replaceWithCallback({
     Key? key,
     required ThemeResolverCallback<TypefaceThemeData> callback,
     Widget? child,
   }) = _TypefaceThemeWithCallback<TypefaceThemeData>;
 
-  const factory TypefaceTheme.replaceWithData({
+  const factory replaceWithData({
     Key? key,
     required TypefaceThemeData data,
     Widget? child,
@@ -676,16 +637,12 @@ abstract class TypefaceTheme extends SingleChildStatelessWidget {
       .defaults(overrides: _TypefaceTheme.maybeOverridesOf(context));
 }
 
-class _TypefaceThemeWithResolver<T extends TypefaceThemeDataPartial>
-    extends TypefaceTheme {
-  const _TypefaceThemeWithResolver({
-    super.key,
-    required this.resolver,
-    super.child,
-  }) : super._();
-
-  @override
-  final ThemeResolver<T> resolver;
+class const _TypefaceThemeWithResolver<T extends TypefaceThemeDataPartial>({
+  super.key,
+  @override required final ThemeResolver<T> resolver,
+  super.child,
+}) extends TypefaceTheme {
+  this : super._();
 
   @override
   SingleChildWidget wrap(BuildContext context, Widget? child) =>
@@ -698,15 +655,12 @@ class _TypefaceThemeWithResolver<T extends TypefaceThemeDataPartial>
   }
 }
 
-class _TypefaceThemeWithCallback<T extends TypefaceThemeDataPartial>
-    extends TypefaceTheme {
-  const _TypefaceThemeWithCallback({
-    super.key,
-    required this.callback,
-    super.child,
-  }) : super._();
-
-  final ThemeResolverCallback<T> callback;
+class const _TypefaceThemeWithCallback<T extends TypefaceThemeDataPartial>({
+  super.key,
+  required final ThemeResolverCallback<T> callback,
+  super.child,
+}) extends TypefaceTheme {
+  this : super._();
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
@@ -724,12 +678,12 @@ class _TypefaceThemeWithCallback<T extends TypefaceThemeDataPartial>
   }
 }
 
-class _TypefaceThemeWithData<T extends TypefaceThemeDataPartial>
-    extends TypefaceTheme {
-  const _TypefaceThemeWithData({super.key, required this.data, super.child})
-    : super._();
-
-  final T data;
+class const _TypefaceThemeWithData<T extends TypefaceThemeDataPartial>({
+  super.key,
+  required final T data,
+  super.child,
+}) extends TypefaceTheme {
+  this : super._();
 
   @override
   ThemeResolver<T> get resolver => .value(data);
@@ -745,20 +699,17 @@ class _TypefaceThemeWithData<T extends TypefaceThemeDataPartial>
   }
 }
 
-final class _TypefaceTheme
-    extends
+final class const _TypefaceTheme({
+  super.key,
+  required super.resolver,
+  required super.child,
+}) extends
         InheritedThemeResolverWidget<
           TypefaceThemeDataPartial,
           _TypefaceTheme,
           _TypefaceThemeElement
         >
     implements InheritedTheme {
-  const _TypefaceTheme({
-    super.key,
-    required super.resolver,
-    required super.child,
-  });
-
   @override
   TypefaceThemeDataPartial merge(
     TypefaceThemeDataPartial fallback,
@@ -792,12 +743,10 @@ final class _TypefaceTheme
       >(context);
 }
 
-final class _TypefaceThemeElement
+final class _TypefaceThemeElement(super.widget)
     extends
         InheritedThemeResolverElement<
           TypefaceThemeDataPartial,
           _TypefaceTheme,
           _TypefaceThemeElement
-        > {
-  _TypefaceThemeElement(super.widget);
-}
+        >;
