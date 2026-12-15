@@ -48,6 +48,7 @@ jobs:
         with:
           channel: ${{ matrix.channel }}
           cache: true
+          pub-cache: false
       - id: install
         run: flutter pub get
       - run: flutter test
