@@ -6,6 +6,7 @@ on:
     branches:
       - main
     paths:
+      - .github/workflows/androidx_graphics_shapes.yml
       - packages/androidx_graphics_shapes/**
   workflow_dispatch:
 
