@@ -4,8 +4,10 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 abstract class DynamicColorPlatform() extends PlatformInterface {
   this : super(token: _token);
 
-  Future<String?> getPlatformVersion() {
-    throw UnimplementedError('platformVersion() has not been implemented.');
+  bool get isDynamicColorAvailable {
+    throw UnimplementedError(
+      "isDynamicColorAvailable has not been implemented.",
+    );
   }
 
   static final Object _token = Object();
