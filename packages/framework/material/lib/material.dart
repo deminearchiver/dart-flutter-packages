@@ -32,8 +32,6 @@ export 'src/material/state/states.dart';
 
 export 'src/material/typography/typography.dart';
 
-export 'src/material/elevation/elevation_theme.dart';
-
 export 'src/material/icon/icon.dart';
 export 'src/material/icon/icon_theme.dart';
 
@@ -83,6 +81,7 @@ export 'src/material/pull_to_refresh/pull_to_refresh_progress_indicator.dart';
 
 // THEME SYSTEM v3 WIP
 
+export 'src/material/theme/elevation/elevation_theme.dart';
 export 'src/material/theme/motion/duration_theme.dart';
 export 'src/material/theme/motion/easing_theme.dart';
 export 'src/material/theme/motion/spring_theme.dart';
