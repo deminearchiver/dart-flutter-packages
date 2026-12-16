@@ -76,7 +76,6 @@ export 'package:material_ui/material_ui.dart'
         LoadingIndicatorThemeData;
 
 // Synchronized packages
-export 'package:animation/animation.dart';
 export 'package:layout/layout.dart';
 
 // Third-party packages

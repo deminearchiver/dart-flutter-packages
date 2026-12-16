@@ -7,7 +7,6 @@ environment:
 
 workspace:
   - packages/dynamic_color_ffi
-  - packages/framework/animation
   - packages/framework/layout
   - packages/framework/material
   - packages/harfbuzz/harfbuzz_ffi
