@@ -16,8 +16,8 @@ dependencies:
     sdk: flutter
 
   # Hosted dependencies
-  meta: ^1.18.0
-  vector_math: ^2.2.0
+  meta: ^1.19.0
+  vector_math: ^2.4.4
 
 dev_dependencies:
   # SDK dependencies
