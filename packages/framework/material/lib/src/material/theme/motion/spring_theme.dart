@@ -1,284 +1,41 @@
+import 'dart:math' as math;
+
 import 'package:material/src/material/flutter.dart';
 
-abstract class const SpringThemeDataPartial() with Diagnosticable {
-  const factory from({
-    SpringDescription? fastSpatial,
-    SpringDescription? fastEffects,
-    SpringDescription? defaultSpatial,
-    SpringDescription? defaultEffects,
-    SpringDescription? slowSpatial,
-    SpringDescription? slowEffects,
-  }) = _SpringThemeDataPartial;
-
-  SpringDescription? get fastSpatial;
-
-  SpringDescription? get fastEffects;
-
-  SpringDescription? get defaultSpatial;
-
-  SpringDescription? get defaultEffects;
-
-  SpringDescription? get slowSpatial;
-
-  SpringDescription? get slowEffects;
-
-  SpringThemeDataPartial copy() => copyWith();
-
-  SpringThemeDataPartial copyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) => .from(
-    fastSpatial: fastSpatial ?? this.fastSpatial,
-    fastEffects: fastEffects ?? this.fastEffects,
-    defaultSpatial: defaultSpatial ?? this.defaultSpatial,
-    defaultEffects: defaultEffects ?? this.defaultEffects,
-    slowSpatial: slowSpatial ?? this.slowSpatial,
-    slowEffects: slowEffects ?? this.slowEffects,
-  );
-
-  SpringThemeDataPartial maybeCopyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) =>
-      fastSpatial != null ||
-          fastEffects != null ||
-          defaultSpatial != null ||
-          defaultEffects != null ||
-          slowSpatial != null ||
-          slowEffects != null
-      ? copyWith(
-          fastSpatial: fastSpatial,
-          fastEffects: fastEffects,
-          defaultSpatial: defaultSpatial,
-          defaultEffects: defaultEffects,
-          slowSpatial: slowSpatial,
-          slowEffects: slowEffects,
-        )
-      : this;
-
-  SpringThemeDataPartial merge(SpringThemeDataPartial? other) => other != null
-      ? copyWith(
-          fastSpatial: other.fastSpatial,
-          fastEffects: other.fastEffects,
-          defaultSpatial: other.defaultSpatial,
-          defaultEffects: other.defaultEffects,
-          slowSpatial: other.slowSpatial,
-          slowEffects: other.slowEffects,
-        )
-      : copy();
-
-  SpringThemeDataPartial maybeMerge(SpringThemeDataPartial? other) =>
-      other != null
-      ? maybeCopyWith(
-          fastSpatial: other.fastSpatial,
-          fastEffects: other.fastEffects,
-          defaultSpatial: other.defaultSpatial,
-          defaultEffects: other.defaultEffects,
-          slowSpatial: other.slowSpatial,
-          slowEffects: other.slowEffects,
-        )
-      : this;
-
-  bool get isEmpty =>
-      fastSpatial == null ||
-      fastEffects == null ||
-      defaultSpatial == null ||
-      defaultEffects == null ||
-      slowSpatial == null ||
-      slowEffects == null;
-
-  bool get isNotEmpty => !isEmpty;
-
-  bool get isConcrete =>
-      fastSpatial != null &&
-      fastEffects != null &&
-      defaultSpatial != null &&
-      defaultEffects != null &&
-      slowSpatial != null &&
-      slowEffects != null;
-
-  SpringThemeData? get asConcrete =>
-      isConcrete ? _SpringThemeDataPartialAsConcrete(this) : null;
+@immutable
+final class const _Spring({
+  @override required final double stiffness,
+  @override required final double damping,
+  required final double dampingRatio,
+  final String? debugLabel,
+}) implements SpringDescription {
+  @override
+  double get mass => 1.0;
 
   @override
-  // ignore: must_call_super
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-      ..add(
-        DiagnosticsProperty<SpringDescription>(
-          "fastSpatial",
-          fastSpatial,
-          defaultValue: null,
-        ),
-      )
-      ..add(
-        DiagnosticsProperty<SpringDescription>(
-          "fastEffects",
-          fastEffects,
-          defaultValue: null,
-        ),
-      )
-      ..add(
-        DiagnosticsProperty<SpringDescription>(
-          "defaultSpatial",
-          defaultSpatial,
-          defaultValue: null,
-        ),
-      )
-      ..add(
-        DiagnosticsProperty<SpringDescription>(
-          "defaultEffects",
-          defaultEffects,
-          defaultValue: null,
-        ),
-      )
-      ..add(
-        DiagnosticsProperty<SpringDescription>(
-          "slowSpatial",
-          slowSpatial,
-          defaultValue: null,
-        ),
-      )
-      ..add(
-        DiagnosticsProperty<SpringDescription>(
-          "slowEffects",
-          slowEffects,
-          defaultValue: null,
-        ),
-      );
+  Duration get duration {
+    final durationInSeconds = math.sqrt((4.0 * math.pi * math.pi) / stiffness);
+    final milliseconds = (durationInSeconds * Duration.millisecondsPerSecond)
+        .round();
+    return Duration(milliseconds: milliseconds);
   }
+
+  @override
+  double get bounce =>
+      dampingRatio < 1.0 ? (1.0 - dampingRatio) : ((1.0 / dampingRatio) - 1.0);
+
+  @override
+  String toString() =>
+      "SpringDescription("
+      "${debugLabel != null ? "\"$debugLabel\"; " : ""}"
+      "stiffness: $stiffness, "
+      "dampingRatio: $dampingRatio"
+      ")";
 }
 
-final class const _SpringThemeDataPartial({
-  @override final SpringDescription? fastSpatial,
-  @override final SpringDescription? fastEffects,
-  @override final SpringDescription? defaultSpatial,
-  @override final SpringDescription? defaultEffects,
-  @override final SpringDescription? slowSpatial,
-  @override final SpringDescription? slowEffects,
-}) extends SpringThemeDataPartial {
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is _SpringThemeDataPartial &&
-          fastSpatial == other.fastSpatial &&
-          fastEffects == other.fastEffects &&
-          defaultSpatial == other.defaultSpatial &&
-          defaultEffects == other.defaultEffects &&
-          slowSpatial == other.slowSpatial &&
-          slowEffects == other.slowEffects;
-
-  @override
-  int get hashCode => Object.hash(
-    fastSpatial,
-    fastEffects,
-    defaultSpatial,
-    defaultEffects,
-    slowSpatial,
-    slowEffects,
-  );
-}
-
-final class _SpringThemeDataPartialAsConcrete(
-  final SpringThemeDataPartial _value,
-) extends SpringThemeData {
-  this : assert(_value.isConcrete);
-
-  @override
-  SpringDescription get fastSpatial => _value.fastSpatial!;
-
-  @override
-  SpringDescription get fastEffects => _value.fastEffects!;
-
-  @override
-  SpringDescription get defaultSpatial => _value.defaultSpatial!;
-
-  @override
-  SpringDescription get defaultEffects => _value.defaultEffects!;
-
-  @override
-  SpringDescription get slowSpatial => _value.slowSpatial!;
-
-  @override
-  SpringDescription get slowEffects => _value.slowEffects!;
-
-  @override
-  SpringThemeData copyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) => _SpringThemeDataPartialAsConcrete(
-    _value.copyWith(
-      fastSpatial: fastSpatial,
-      fastEffects: fastEffects,
-      defaultSpatial: defaultSpatial,
-      defaultEffects: defaultEffects,
-      slowSpatial: slowSpatial,
-      slowEffects: slowEffects,
-    ),
-  );
-
-  @override
-  SpringThemeData maybeCopyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) =>
-      fastSpatial != null &&
-          fastEffects != null &&
-          defaultSpatial != null &&
-          defaultEffects != null &&
-          slowSpatial != null &&
-          slowEffects != null
-      ? .from(
-          fastSpatial: fastSpatial,
-          fastEffects: fastEffects,
-          defaultSpatial: defaultSpatial,
-          defaultEffects: defaultEffects,
-          slowSpatial: slowSpatial,
-          slowEffects: slowEffects,
-        )
-      : fastSpatial != null ||
-            fastEffects != null ||
-            defaultSpatial != null ||
-            defaultEffects != null ||
-            slowSpatial != null ||
-            slowEffects != null
-      ? copyWith(
-          fastSpatial: fastSpatial,
-          fastEffects: fastEffects,
-          defaultSpatial: defaultSpatial,
-          defaultEffects: defaultEffects,
-          slowSpatial: slowSpatial,
-          slowEffects: slowEffects,
-        )
-      : this;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is _SpringThemeDataPartialAsConcrete && _value == other._value;
-
-  @override
-  int get hashCode => _value.hashCode;
-}
-
-abstract class const SpringThemeData() extends SpringThemeDataPartial {
-  const factory from({
+@immutable
+abstract class const SpringThemeData() with Diagnosticable {
+  const factory values({
     required SpringDescription fastSpatial,
     required SpringDescription fastEffects,
     required SpringDescription defaultSpatial,
@@ -287,58 +44,49 @@ abstract class const SpringThemeData() extends SpringThemeDataPartial {
     required SpringDescription slowEffects,
   }) = _SpringThemeData;
 
-  const factory defaultsStandard({SpringThemeDataPartial? overrides}) =
-      _SpringThemeDataStandardDefaults;
+  const factory defaultsStandard({
+    SpringDescription fastSpatial,
+    SpringDescription fastEffects,
+    SpringDescription defaultSpatial,
+    SpringDescription defaultEffects,
+    SpringDescription slowSpatial,
+    SpringDescription slowEffects,
+  }) = _SpringThemeData.defaultsStandard;
 
-  const factory defaultsExpressive({SpringThemeDataPartial? overrides}) =
-      _SpringThemeDataExpressiveDefaults;
+  const factory defaultsExpressive({
+    SpringDescription fastSpatial,
+    SpringDescription fastEffects,
+    SpringDescription defaultSpatial,
+    SpringDescription defaultEffects,
+    SpringDescription slowSpatial,
+    SpringDescription slowEffects,
+  }) = _SpringThemeData.defaultsExpressive;
 
-  @override
+  /// `md.sys.motion.spring.fast.spatial`
   SpringDescription get fastSpatial;
 
-  @override
+  /// `md.sys.motion.spring.fast.effects`
   SpringDescription get fastEffects;
 
-  @override
+  /// `md.sys.motion.spring.default.spatial`
   SpringDescription get defaultSpatial;
 
-  @override
+  /// `md.sys.motion.spring.default.effects`
   SpringDescription get defaultEffects;
 
-  @override
+  /// `md.sys.motion.spring.slow.spatial`
   SpringDescription get slowSpatial;
 
-  @override
+  /// `md.sys.motion.spring.slow.effects`
   SpringDescription get slowEffects;
 
-  @override
-  SpringThemeData copy() => copyWith();
-
-  @override
   SpringThemeData copyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) => .from(
-    fastSpatial: fastSpatial ?? this.fastSpatial,
-    fastEffects: fastEffects ?? this.fastEffects,
-    defaultSpatial: defaultSpatial ?? this.defaultSpatial,
-    defaultEffects: defaultEffects ?? this.defaultEffects,
-    slowSpatial: slowSpatial ?? this.slowSpatial,
-    slowEffects: slowEffects ?? this.slowEffects,
-  );
-
-  @override
-  SpringThemeData maybeCopyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
+    SpringDescription? fastSpatial,
+    SpringDescription? fastEffects,
+    SpringDescription? defaultSpatial,
+    SpringDescription? defaultEffects,
+    SpringDescription? slowSpatial,
+    SpringDescription? slowEffects,
   }) =>
       fastSpatial != null ||
           fastEffects != null ||
@@ -346,55 +94,19 @@ abstract class const SpringThemeData() extends SpringThemeDataPartial {
           defaultEffects != null ||
           slowSpatial != null ||
           slowEffects != null
-      ? copyWith(
-          fastSpatial: fastSpatial,
-          fastEffects: fastEffects,
-          defaultSpatial: defaultSpatial,
-          defaultEffects: defaultEffects,
-          slowSpatial: slowSpatial,
-          slowEffects: slowEffects,
+      ? .values(
+          fastSpatial: fastSpatial ?? this.fastSpatial,
+          fastEffects: fastEffects ?? this.fastEffects,
+          defaultSpatial: defaultSpatial ?? this.defaultSpatial,
+          defaultEffects: defaultEffects ?? this.defaultEffects,
+          slowSpatial: slowSpatial ?? this.slowSpatial,
+          slowEffects: slowEffects ?? this.slowEffects,
         )
       : this;
 
   @override
-  SpringThemeData merge(SpringThemeDataPartial? other) => other != null
-      ? copyWith(
-          fastSpatial: other.fastSpatial,
-          fastEffects: other.fastEffects,
-          defaultSpatial: other.defaultSpatial,
-          defaultEffects: other.defaultEffects,
-          slowSpatial: other.slowSpatial,
-          slowEffects: other.slowEffects,
-        )
-      : copy();
-
-  @override
-  SpringThemeData maybeMerge(SpringThemeDataPartial? other) => other != null
-      ? maybeCopyWith(
-          fastSpatial: other.fastSpatial,
-          fastEffects: other.fastEffects,
-          defaultSpatial: other.defaultSpatial,
-          defaultEffects: other.defaultEffects,
-          slowSpatial: other.slowSpatial,
-          slowEffects: other.slowEffects,
-        )
-      : this;
-
-  @override
-  bool get isEmpty => false;
-
-  @override
-  bool get isNotEmpty => true;
-
-  @override
-  bool get isConcrete => true;
-
-  @override
-  SpringThemeData get asConcrete => this;
-
-  @override
-  // ignore: must_call_super
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty<SpringDescription>("fastSpatial", fastSpatial))
       ..add(DiagnosticsProperty<SpringDescription>("fastEffects", fastEffects))
@@ -423,6 +135,98 @@ final class const _SpringThemeData({
   @override required final SpringDescription slowSpatial,
   @override required final SpringDescription slowEffects,
 }) extends SpringThemeData {
+  const new defaultsStandard({
+    SpringDescription fastSpatial = const _Spring(
+      stiffness: 1400.0,
+      damping: 67.34983296193096,
+      dampingRatio: 0.9,
+      debugLabel: "md.sys.motion.spring.fast.spatial (standard)",
+    ),
+    SpringDescription fastEffects = const _Spring(
+      stiffness: 3800.0,
+      damping: 123.28828005937953,
+      dampingRatio: 1.0,
+      debugLabel: "md.sys.motion.spring.fast.effects (standard)",
+    ),
+    SpringDescription defaultSpatial = const _Spring(
+      stiffness: 700.0,
+      damping: 47.62352359916263,
+      dampingRatio: 0.9,
+      debugLabel: "md.sys.motion.spring.default.spatial (standard)",
+    ),
+    SpringDescription defaultEffects = const _Spring(
+      stiffness: 1600.0,
+      damping: 80.0,
+      dampingRatio: 1.0,
+      debugLabel: "md.sys.motion.spring.default.effects (standard)",
+    ),
+    SpringDescription slowSpatial = const _Spring(
+      stiffness: 300.0,
+      damping: 31.176914536239796,
+      dampingRatio: 0.9,
+      debugLabel: "md.sys.motion.spring.slow.spatial (standard)",
+    ),
+    SpringDescription slowEffects = const _Spring(
+      stiffness: 800.0,
+      damping: 56.568542494923804,
+      dampingRatio: 1.0,
+      debugLabel: "md.sys.motion.spring.slow.effects (standard)",
+    ),
+  }) : this(
+         fastSpatial: fastSpatial,
+         fastEffects: fastEffects,
+         defaultSpatial: defaultSpatial,
+         defaultEffects: defaultEffects,
+         slowSpatial: slowSpatial,
+         slowEffects: slowEffects,
+       );
+
+  const new defaultsExpressive({
+    SpringDescription fastSpatial = const _Spring(
+      stiffness: 800.0,
+      damping: 33.94112549695428,
+      dampingRatio: 0.6,
+      debugLabel: "md.sys.motion.spring.fast.spatial (expressive)",
+    ),
+    SpringDescription fastEffects = const _Spring(
+      stiffness: 3800.0,
+      damping: 123.28828005937953,
+      dampingRatio: 1.0,
+      debugLabel: "md.sys.motion.spring.fast.effects (expressive)",
+    ),
+    SpringDescription defaultSpatial = const _Spring(
+      stiffness: 380.0,
+      damping: 31.189741903388683,
+      dampingRatio: 0.8,
+      debugLabel: "md.sys.motion.spring.default.spatial (expressive)",
+    ),
+    SpringDescription defaultEffects = const _Spring(
+      stiffness: 1600.0,
+      damping: 80.0,
+      dampingRatio: 1.0,
+      debugLabel: "md.sys.motion.spring.default.effects (expressive)",
+    ),
+    SpringDescription slowSpatial = const _Spring(
+      stiffness: 200.0,
+      damping: 22.627416997969522,
+      dampingRatio: 0.8,
+      debugLabel: "md.sys.motion.spring.slow.spatial (expressive)",
+    ),
+    SpringDescription slowEffects = const _Spring(
+      stiffness: 800.0,
+      damping: 56.568542494923804,
+      dampingRatio: 1.0,
+      debugLabel: "md.sys.motion.spring.slow.effects (expressive)",
+    ),
+  }) : this(
+         fastSpatial: fastSpatial,
+         fastEffects: fastEffects,
+         defaultSpatial: defaultSpatial,
+         defaultEffects: defaultEffects,
+         slowSpatial: slowSpatial,
+         slowEffects: slowEffects,
+       );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -445,320 +249,27 @@ final class const _SpringThemeData({
   );
 }
 
-mixin _SpringThemeDataDefaultsMixin<T extends _SpringThemeDataDefaultsMixin<T>>
-    on SpringThemeData {
-  SpringThemeDataPartial get _overrides;
-
-  SpringDescription get _fastSpatial;
-  SpringDescription get _fastEffects;
-  SpringDescription get _defaultSpatial;
-  SpringDescription get _defaultEffects;
-  SpringDescription get _slowSpatial;
-  SpringDescription get _slowEffects;
-
-  @override
-  SpringDescription get fastSpatial => _overrides.fastSpatial ?? _fastSpatial;
-
-  @override
-  SpringDescription get fastEffects => _overrides.fastEffects ?? _fastEffects;
-
-  @override
-  SpringDescription get defaultSpatial =>
-      _overrides.defaultSpatial ?? _defaultSpatial;
-
-  @override
-  SpringDescription get defaultEffects =>
-      _overrides.defaultEffects ?? _defaultEffects;
-
-  @override
-  SpringDescription get slowSpatial => _overrides.slowSpatial ?? _slowSpatial;
-
-  @override
-  SpringDescription get slowEffects => _overrides.slowEffects ?? _slowEffects;
-
-  T _create({SpringThemeDataPartial? overrides});
-
-  @override
-  SpringThemeData copyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) => _create(
-    overrides: _overrides.copyWith(
-      fastSpatial: fastSpatial,
-      fastEffects: fastEffects,
-      defaultSpatial: defaultSpatial,
-      defaultEffects: defaultEffects,
-      slowSpatial: slowSpatial,
-      slowEffects: slowEffects,
-    ),
-  );
-
-  @override
-  SpringThemeData maybeCopyWith({
-    covariant SpringDescription? fastSpatial,
-    covariant SpringDescription? fastEffects,
-    covariant SpringDescription? defaultSpatial,
-    covariant SpringDescription? defaultEffects,
-    covariant SpringDescription? slowSpatial,
-    covariant SpringDescription? slowEffects,
-  }) =>
-      fastSpatial != null &&
-          fastEffects != null &&
-          defaultSpatial != null &&
-          defaultEffects != null &&
-          slowSpatial != null &&
-          slowEffects != null
-      ? .from(
-          fastSpatial: fastSpatial,
-          fastEffects: fastEffects,
-          defaultSpatial: defaultSpatial,
-          defaultEffects: defaultEffects,
-          slowSpatial: slowSpatial,
-          slowEffects: slowEffects,
-        )
-      : fastSpatial != null ||
-            fastEffects != null ||
-            defaultSpatial != null ||
-            defaultEffects != null ||
-            slowSpatial != null ||
-            slowEffects != null
-      ? copyWith(
-          fastSpatial: fastSpatial,
-          fastEffects: fastEffects,
-          defaultSpatial: defaultSpatial,
-          defaultEffects: defaultEffects,
-          slowSpatial: slowSpatial,
-          slowEffects: slowEffects,
-        )
-      : this;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) || other is T && _overrides == other._overrides;
-
-  @override
-  int get hashCode => _overrides.hashCode;
-}
-
-final class const _SpringThemeDataStandardDefaults({
-  SpringThemeDataPartial? overrides,
-}) extends SpringThemeData
-    with _SpringThemeDataDefaultsMixin<_SpringThemeDataStandardDefaults> {
-  @override
-  final SpringThemeDataPartial _overrides = overrides ?? const .from();
-
-  @override
-  SpringDescription get _fastSpatial => Springs.standardFastSpatial;
-
-  @override
-  SpringDescription get _fastEffects => Springs.standardFastEffects;
-
-  @override
-  SpringDescription get _defaultSpatial => Springs.standardDefaultSpatial;
-
-  @override
-  SpringDescription get _defaultEffects => Springs.standardDefaultEffects;
-
-  @override
-  SpringDescription get _slowSpatial => Springs.standardSlowSpatial;
-
-  @override
-  SpringDescription get _slowEffects => Springs.standardSlowEffects;
-
-  @override
-  _SpringThemeDataStandardDefaults _create({
-    SpringThemeDataPartial? overrides,
-  }) => .new(overrides: overrides);
-}
-
-final class const _SpringThemeDataExpressiveDefaults({
-  SpringThemeDataPartial? overrides,
-}) extends SpringThemeData
-    with _SpringThemeDataDefaultsMixin<_SpringThemeDataExpressiveDefaults> {
-  @override
-  final SpringThemeDataPartial _overrides = overrides ?? const .from();
-
-  @override
-  SpringDescription get _fastSpatial => Springs.expressiveFastSpatial;
-
-  @override
-  SpringDescription get _fastEffects => Springs.expressiveFastEffects;
-
-  @override
-  SpringDescription get _defaultSpatial => Springs.expressiveDefaultSpatial;
-
-  @override
-  SpringDescription get _defaultEffects => Springs.expressiveDefaultEffects;
-
-  @override
-  SpringDescription get _slowSpatial => Springs.expressiveSlowSpatial;
-
-  @override
-  SpringDescription get _slowEffects => Springs.expressiveSlowEffects;
-
-  @override
-  _SpringThemeDataExpressiveDefaults _create({
-    SpringThemeDataPartial? overrides,
-  }) => .new(overrides: overrides);
-}
-
-abstract class const SpringTheme._({super.key, super.child})
-    extends SingleChildStatelessWidget {
-  const factory mergeWithResolver({
-    Key? key,
-    required ThemeResolver<SpringThemeDataPartial> resolver,
-    Widget? child,
-  }) = _SpringThemeWithResolver<SpringThemeDataPartial>;
-
-  const factory mergeWithCallback({
-    Key? key,
-    required ThemeResolverCallback<SpringThemeDataPartial> callback,
-    Widget? child,
-  }) = _SpringThemeWithCallback<SpringThemeDataPartial>;
-
-  const factory mergeWithData({
-    Key? key,
-    required SpringThemeDataPartial data,
-    Widget? child,
-  }) = _SpringThemeWithData<SpringThemeDataPartial>;
-
-  const factory replaceWithResolver({
-    Key? key,
-    required ThemeResolver<SpringThemeData> resolver,
-    Widget? child,
-  }) = _SpringThemeWithResolver<SpringThemeData>;
-
-  const factory replaceWithCallback({
-    Key? key,
-    required ThemeResolverCallback<SpringThemeData> callback,
-    Widget? child,
-  }) = _SpringThemeWithCallback<SpringThemeData>;
-
-  const factory replaceWithData({
-    Key? key,
-    required SpringThemeData data,
-    Widget? child,
-  }) = _SpringThemeWithData<SpringThemeData>;
-
-  ThemeResolver<SpringThemeDataPartial> get resolver;
-
-  @override
-  Widget buildWithChild(BuildContext context, Widget? child) => child != null
-      ? _SpringTheme(resolver: resolver, child: child)
-      : const SizedBox.shrink();
-
-  static SpringThemeData? maybeOf(BuildContext context) {
-    final overrides = _SpringTheme.maybeOverridesOf(context);
-    if (overrides == null) return null;
-    return .defaultsStandard(overrides: overrides);
-  }
-
-  static SpringThemeData of(BuildContext context) =>
-      .defaultsStandard(overrides: _SpringTheme.maybeOverridesOf(context));
-}
-
-class const _SpringThemeWithResolver<T extends SpringThemeDataPartial>({
+class const SpringTheme({
   super.key,
-  @override required final ThemeResolver<T> resolver,
-  super.child,
-}) extends SpringTheme {
-  this : super._();
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
-  }
-}
-
-class const _SpringThemeWithCallback<T extends SpringThemeDataPartial>({
-  super.key,
-  required final ThemeResolverCallback<T> callback,
-  super.child,
-}) extends SpringTheme {
-  this : super._();
-
-  @override
-  ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(
-      DiagnosticsProperty<ThemeResolverCallback<T>>("callback", callback),
-    );
-  }
-}
-
-class const _SpringThemeWithData<T extends SpringThemeDataPartial>({
-  super.key,
-  required final T data,
-  super.child,
-}) extends SpringTheme {
-  this : super._();
-
-  @override
-  ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<T>("data", data));
-  }
-}
-
-final class const _SpringTheme({
-  super.key,
-  required super.resolver,
+  required final SpringThemeData data,
   required super.child,
-}) extends
-        InheritedThemeResolverWidget<
-          SpringThemeDataPartial,
-          _SpringTheme,
-          _SpringThemeElement
-        >
-    implements InheritedTheme {
+}) extends InheritedTheme {
   @override
-  SpringThemeDataPartial merge(
-    SpringThemeDataPartial fallback,
-    SpringThemeDataPartial? overrides,
-  ) => fallback.maybeMerge(overrides);
-
-  @override
-  bool isConcrete(SpringThemeDataPartial data) => data.isConcrete;
-
-  @override
-  _SpringThemeElement createElement() => _SpringThemeElement(this);
+  bool updateShouldNotify(SpringTheme oldWidget) => data != oldWidget.data;
 
   @override
   Widget wrap(BuildContext context, Widget child) =>
-      _SpringTheme(resolver: resolver, child: child);
+      SpringTheme(data: data, child: child);
 
-  static ThemeResolver<SpringThemeDataPartial>? maybeResolverOf(
-    BuildContext context,
-  ) =>
-      InheritedThemeResolverWidget.maybeResolverOf<
-        SpringThemeDataPartial,
-        _SpringTheme,
-        _SpringThemeElement
-      >(context);
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<SpringThemeData>("data", data));
+  }
 
-  static SpringThemeDataPartial? maybeOverridesOf(BuildContext context) =>
-      InheritedThemeResolverWidget.maybeOverridesOf<
-        SpringThemeDataPartial,
-        _SpringTheme,
-        _SpringThemeElement
-      >(context);
+  static SpringThemeData? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SpringTheme>()?.data;
+
+  static SpringThemeData of(BuildContext context) =>
+      maybeOf(context) ?? const .defaultsStandard();
 }
-
-final class _SpringThemeElement(super.widget)
-    extends
-        InheritedThemeResolverElement<
-          SpringThemeDataPartial,
-          _SpringTheme,
-          _SpringThemeElement
-        >;
