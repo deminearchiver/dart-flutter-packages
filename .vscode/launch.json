@@ -29,6 +29,33 @@
       "program": "lib/main.dart"
     },
     {
+      "name": "dynamic_color_ffi/example (debug)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "debug",
+      "args": [],
+      "cwd": "packages/dynamic_color_ffi/example",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "dynamic_color_ffi/example (profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "args": [],
+      "cwd": "packages/dynamic_color_ffi/example",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "dynamic_color_ffi/example (release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "args": [],
+      "cwd": "packages/dynamic_color_ffi/example",
+      "program": "lib/main.dart"
+    },
+    {
       "name": "material/example (debug)",
       "request": "launch",
       "type": "dart",

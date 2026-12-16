@@ -14,6 +14,7 @@ dependencies:
 
   # Hosted dependencies
   dynamic_color_ffi: ^2.0.0
+  libmonet: 2.0.0-dev.24
   material_ui: ^1.1.0
 
 dev_dependencies:

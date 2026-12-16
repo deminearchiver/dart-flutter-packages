@@ -20,6 +20,8 @@ dependencies:
   # Hosted dependencies
   jni: ^1.2.1
   jni_flutter: ^1.1.0
+  libmonet: 2.0.0-dev.24
+  material_ui: ^1.0.0
   plugin_platform_interface: ^2.1.8
 
 dev_dependencies:
