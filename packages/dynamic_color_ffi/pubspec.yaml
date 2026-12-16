@@ -40,3 +40,6 @@ flutter:
         dartPluginClass: DynamicColorAndroid
         dartFileName: dynamic_color.dart
         ffiPlugin: true
+      web:
+        pluginClass: DynamicColorDefault
+        fileName: src/dynamic_color_default.dart
