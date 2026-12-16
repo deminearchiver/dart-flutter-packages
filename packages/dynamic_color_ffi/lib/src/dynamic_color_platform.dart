@@ -1,25 +1,11 @@
+import 'package:dynamic_color_ffi/dynamic_color_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
 
-abstract class DynamicColorPlatform extends PlatformInterface {
-  DynamicColorPlatform() : super(token: _token);
+abstract class DynamicColorPlatform() extends PlatformInterface {
+  this : super(token: _token);
 
-  bool isDynamicColorAvailable() {
-    throw UnimplementedError(
-      "isDynamicColorAvailable() has not been implemented.",
-    );
-  }
-
-  DynamicColorScheme? dynamicLightColorScheme() {
-    throw UnimplementedError(
-      "dynamicLightColorScheme() has not been implemented.",
-    );
-  }
-
-  DynamicColorScheme? dynamicDarkColorScheme() {
-    throw UnimplementedError(
-      "dynamicDarkColorScheme() has not been implemented.",
-    );
+  Future<String?> getPlatformVersion() {
+    throw UnimplementedError('platformVersion() has not been implemented.');
   }
 
   static final Object _token = Object();

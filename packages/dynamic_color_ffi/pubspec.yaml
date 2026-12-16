@@ -1,35 +1,40 @@
 name: dynamic_color_ffi
 description: An FFI-based version of the dynamic_color plugin.
-version: 1.1.2
+version: 2.0.0
 homepage: https://github.com/deminearchiver/dart-flutter-packages
 repository: https://github.com/deminearchiver/dart-flutter-packages/tree/main/packages/dynamic_color_ffi
 issue_tracker: https://github.com/deminearchiver/dart-flutter-packages/issues
-resolution: workspace
 
 environment:
-  sdk: ^3.11.0
-  flutter: ">=3.41.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 workspace:
   - example
 
 dependencies:
+  # SDK dependencies
   flutter:
     sdk: flutter
-  jni: ^1.0.0
-  jni_flutter: ^1.0.1
-  meta: ^1.19.0
+
+  # Hosted dependencies
+  jni: ^1.2.1
+  jni_flutter: ^1.1.0
   plugin_platform_interface: ^2.1.8
 
 dev_dependencies:
+  # SDK dependencies
   flutter_test:
     sdk: flutter
+
+  # Hosted dependencies
   deminearchiver_lints: ^3.1.0
-  jnigen: ^1.0.0
+  jnigen: ^1.1.1
 
 flutter:
   plugin:
     platforms:
       android:
         dartPluginClass: DynamicColorAndroid
+        dartFileName: dynamic_color.dart
         ffiPlugin: true

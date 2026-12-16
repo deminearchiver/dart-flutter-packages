@@ -6,7 +6,6 @@ environment:
   flutter: ">=3.47.0"
 
 workspace:
-  - packages/dynamic_color_ffi
   - packages/framework/layout
   - packages/framework/material
   - packages/harfbuzz/harfbuzz_ffi
