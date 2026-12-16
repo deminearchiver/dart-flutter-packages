@@ -39,11 +39,34 @@ abstract class DynamicColorPlatform() extends PlatformInterface {
   static final Object _token = Object();
 
   static DynamicColorPlatform _instance = DynamicColorDefault();
-
   static DynamicColorPlatform get instance => _instance;
-
   static set instance(DynamicColorPlatform instance) {
     PlatformInterface.verify(instance, _token);
     _instance = instance;
+  }
+}
+
+class DynamicColorDefault() extends DynamicColorPlatform {
+  @override
+  bool get isDynamicColorAvailable => false;
+
+  @override
+  DynamicColorScheme? get dynamicLightColorScheme => null;
+
+  @override
+  DynamicColorScheme? get dynamicDarkColorScheme => null;
+
+  @override
+  DynamicColorScheme? dynamicColorScheme(Brightness brightness) => null;
+
+  @override
+  ResolvedDynamicColorScheme dynamicColorSchemeWithFallback(
+    DynamicScheme fallbackScheme,
+  ) =>
+      DynamicColorScheme(brightness: fallbackScheme.isDark ? .dark : .light)
+          .resolve(fallbackScheme);
+
+  static void registerWith() {
+    DynamicColorPlatform.instance = DynamicColorDefault();
   }
 }

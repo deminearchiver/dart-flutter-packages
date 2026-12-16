@@ -42,4 +42,4 @@ flutter:
         ffiPlugin: true
       web:
         pluginClass: DynamicColorDefault
-        fileName: src/dynamic_color_default.dart
+        fileName: dynamic_color_platform_interface.dart
