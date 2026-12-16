@@ -12,15 +12,12 @@ typedef ToggleButtonSize = ButtonSize;
 
 typedef ToggleButtonShape = ButtonShape;
 
-enum ToggleButtonColor {
+// ignore: unused_field_from_primary_constructor
+enum ToggleButtonColor(final ButtonColor _color) {
   elevated(.elevated),
   filled(.filled),
   tonal(.tonal),
-  outlined(.outlined);
-
-  const ToggleButtonColor(this._color);
-
-  final ButtonColor _color;
+  outlined(.outlined),
 }
 
 typedef IconButtonSize = ButtonSize;
