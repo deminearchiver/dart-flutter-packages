@@ -25,7 +25,7 @@ dependencies:
   # Hosted dependencies
   collection: ^1.19.1
   cue: ^0.4.0
-  dynamic_color_ffi: ^1.1.2
+  dynamic_color_ffi: 2.0.0-dev.1
   flutter_markdown_plus: ^1.1.0
   flutter_shaders: ^0.1.5
   freezed_annotation: ^3.1.0
@@ -57,10 +57,6 @@ dev_dependencies:
   freezed: ^4.0.3
   json_serializable: ^6.15.2
   slang_build_runner: ^4.19.0
-
-dependency_overrides:
-  dynamic_color_ffi:
-    path: ../../../dynamic_color_ffi
 
 flutter:
   uses-material-design: true
