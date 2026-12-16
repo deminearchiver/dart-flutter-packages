@@ -19,10 +19,6 @@ export 'src/material/color/palette_theme_data.dart';
 export 'src/material/color/palette_theme.dart';
 export 'src/material/color/color_theme.dart';
 
-export 'src/material/motion/duration_theme.dart';
-export 'src/material/motion/easing_theme.dart';
-export 'src/material/motion/spring_theme.dart';
-
 export 'src/material/shape/corner.dart';
 export 'src/material/shape/corners.dart';
 export 'src/material/shape/corners_border.dart';
@@ -84,6 +80,12 @@ export 'src/material/pull_to_refresh/pull_to_refresh_fade_transition.dart';
 export 'src/material/pull_to_refresh/pull_to_refresh_indicator_cross_fade.dart';
 export 'src/material/pull_to_refresh/pull_to_refresh_loading_indicator.dart';
 export 'src/material/pull_to_refresh/pull_to_refresh_progress_indicator.dart';
+
+// THEME SYSTEM v3 WIP
+
+export 'src/material/theme/motion/duration_theme.dart';
+export 'src/material/theme/motion/easing_theme.dart';
+export 'src/material/theme/motion/spring_theme.dart';
 
 import 'package:material/src/material/flutter.dart';
 
