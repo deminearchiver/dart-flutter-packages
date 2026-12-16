@@ -17,10 +17,7 @@ abstract final class DynamicColor {
 
   static ResolvedDynamicColorScheme dynamicColorSchemeWithFallback(
     DynamicScheme fallbackScheme,
-  ) {
-    final Brightness brightness = fallbackScheme.isDark ? .dark : .light;
-    final baseScheme =
-        dynamicColorScheme(brightness) ?? .new(brightness: brightness);
-    return baseScheme.resolve(fallbackScheme);
-  }
+  ) => DynamicColorPlatform.instance.dynamicColorSchemeWithFallback(
+    fallbackScheme,
+  );
 }

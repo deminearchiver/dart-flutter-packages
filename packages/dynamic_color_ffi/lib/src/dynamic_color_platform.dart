@@ -1,4 +1,5 @@
 import 'package:dynamic_color_ffi/dynamic_color_platform_interface.dart';
+import 'package:libmonet/libmonet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
@@ -25,6 +26,14 @@ abstract class DynamicColorPlatform() extends PlatformInterface {
 
   DynamicColorScheme? dynamicColorScheme(Brightness brightness) {
     throw UnimplementedError("dynamicColorScheme() has not been implemented.");
+  }
+
+  ResolvedDynamicColorScheme dynamicColorSchemeWithFallback(
+    DynamicScheme fallbackScheme,
+  ) {
+    throw UnimplementedError(
+      "dynamicColorSchemeWithFallback() has not been implemented.",
+    );
   }
 
   static final Object _token = Object();

@@ -1,6 +1,7 @@
 import 'package:dynamic_color_ffi/dynamic_color.dart';
 import 'package:jni/jni.dart';
 import 'package:jni_flutter/jni_flutter.dart';
+import 'package:libmonet/libmonet.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'jni_bindings.g.dart' as jb;
@@ -26,6 +27,16 @@ class DynamicColorAndroid() extends DynamicColorPlatform {
         .light => dynamicLightColorScheme,
         .dark => dynamicDarkColorScheme,
       };
+
+  @override
+  ResolvedDynamicColorScheme dynamicColorSchemeWithFallback(
+    DynamicScheme fallbackScheme,
+  ) {
+    final Brightness brightness = fallbackScheme.isDark ? .dark : .light;
+    final baseScheme =
+        dynamicColorScheme(brightness) ?? .new(brightness: brightness);
+    return baseScheme.resolve(fallbackScheme);
+  }
 
   static jb.DynamicColorScheme _lightScheme(JObject context) =>
       jb.DynamicColorPlugin.lightDynamicScheme(context, _sentinel);
