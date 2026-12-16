@@ -98,11 +98,11 @@ class _FocusRingState extends State<FocusRing>
   late AnimationController _animationController;
 
   final _growCurveTween = CurveTween(
-    curve: const EasingThemeData.defaults().linear,
+    curve: const EasingThemeData.values().linear,
   );
 
   final _shrinkCurveTween = CurveTween(
-    curve: const EasingThemeData.defaults().linear,
+    curve: const EasingThemeData.values().linear,
   );
 
   final Tween<double> _offsetGrowTween = Tween<double>();
