@@ -3,6 +3,25 @@ import 'package:material/src/material/flutter.dart';
 @immutable
 abstract class const DurationThemeData() with Diagnosticable {
   const factory values({
+    required Duration short1,
+    required Duration short2,
+    required Duration short3,
+    required Duration short4,
+    required Duration medium1,
+    required Duration medium2,
+    required Duration medium3,
+    required Duration medium4,
+    required Duration long1,
+    required Duration long2,
+    required Duration long3,
+    required Duration long4,
+    required Duration extraLong1,
+    required Duration extraLong2,
+    required Duration extraLong3,
+    required Duration extraLong4,
+  }) = _DurationThemeData;
+
+  const factory defaults({
     Duration short1,
     Duration short2,
     Duration short3,
@@ -19,7 +38,7 @@ abstract class const DurationThemeData() with Diagnosticable {
     Duration extraLong2,
     Duration extraLong3,
     Duration extraLong4,
-  }) = _DurationThemeData;
+  }) = _DurationThemeData.defaults;
 
   /// `md.sys.motion.duration.short1`
   Duration get short1;
@@ -147,23 +166,59 @@ abstract class const DurationThemeData() with Diagnosticable {
 }
 
 final class const _DurationThemeData({
-  @override final Duration short1 = const .new(milliseconds: 50),
-  @override final Duration short2 = const .new(milliseconds: 100),
-  @override final Duration short3 = const .new(milliseconds: 150),
-  @override final Duration short4 = const .new(milliseconds: 200),
-  @override final Duration medium1 = const .new(milliseconds: 250),
-  @override final Duration medium2 = const .new(milliseconds: 300),
-  @override final Duration medium3 = const .new(milliseconds: 350),
-  @override final Duration medium4 = const .new(milliseconds: 400),
-  @override final Duration long1 = const .new(milliseconds: 450),
-  @override final Duration long2 = const .new(milliseconds: 500),
-  @override final Duration long3 = const .new(milliseconds: 550),
-  @override final Duration long4 = const .new(milliseconds: 600),
-  @override final Duration extraLong1 = const .new(milliseconds: 700),
-  @override final Duration extraLong2 = const .new(milliseconds: 800),
-  @override final Duration extraLong3 = const .new(milliseconds: 900),
-  @override final Duration extraLong4 = const .new(milliseconds: 1000),
+  @override required final Duration short1,
+  @override required final Duration short2,
+  @override required final Duration short3,
+  @override required final Duration short4,
+  @override required final Duration medium1,
+  @override required final Duration medium2,
+  @override required final Duration medium3,
+  @override required final Duration medium4,
+  @override required final Duration long1,
+  @override required final Duration long2,
+  @override required final Duration long3,
+  @override required final Duration long4,
+  @override required final Duration extraLong1,
+  @override required final Duration extraLong2,
+  @override required final Duration extraLong3,
+  @override required final Duration extraLong4,
 }) extends DurationThemeData {
+  const new defaults({
+    Duration short1 = const .new(milliseconds: 50),
+    Duration short2 = const .new(milliseconds: 100),
+    Duration short3 = const .new(milliseconds: 150),
+    Duration short4 = const .new(milliseconds: 200),
+    Duration medium1 = const .new(milliseconds: 250),
+    Duration medium2 = const .new(milliseconds: 300),
+    Duration medium3 = const .new(milliseconds: 350),
+    Duration medium4 = const .new(milliseconds: 400),
+    Duration long1 = const .new(milliseconds: 450),
+    Duration long2 = const .new(milliseconds: 500),
+    Duration long3 = const .new(milliseconds: 550),
+    Duration long4 = const .new(milliseconds: 600),
+    Duration extraLong1 = const .new(milliseconds: 700),
+    Duration extraLong2 = const .new(milliseconds: 800),
+    Duration extraLong3 = const .new(milliseconds: 900),
+    Duration extraLong4 = const .new(milliseconds: 1000),
+  }) : this(
+         short1: short1,
+         short2: short2,
+         short3: short3,
+         short4: short4,
+         medium1: medium1,
+         medium2: medium2,
+         medium3: medium3,
+         medium4: medium4,
+         long1: long1,
+         long2: long2,
+         long3: long3,
+         long4: long4,
+         extraLong1: extraLong1,
+         extraLong2: extraLong2,
+         extraLong3: extraLong3,
+         extraLong4: extraLong4,
+       );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -228,5 +283,5 @@ class const DurationTheme({
       context.dependOnInheritedWidgetOfExactType<DurationTheme>()?.data;
 
   static DurationThemeData of(BuildContext context) =>
-      maybeOf(context) ?? const .values();
+      maybeOf(context) ?? const .defaults();
 }

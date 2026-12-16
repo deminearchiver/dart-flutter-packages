@@ -49,6 +49,19 @@ final class const _ThreePointCubic(
 @immutable
 abstract class const EasingThemeData() with Diagnosticable {
   const factory values({
+    required Curve emphasized,
+    required Curve emphasizedAccelerate,
+    required Curve emphasizedDecelerate,
+    required Curve standard,
+    required Curve standardAccelerate,
+    required Curve standardDecelerate,
+    required Curve legacy,
+    required Curve legacyAccelerate,
+    required Curve legacyDecelerate,
+    required Curve linear,
+  }) = _EasingThemeData;
+
+  const factory defaults({
     Curve emphasized,
     Curve emphasizedAccelerate,
     Curve emphasizedDecelerate,
@@ -59,7 +72,7 @@ abstract class const EasingThemeData() with Diagnosticable {
     Curve legacyAccelerate,
     Curve legacyDecelerate,
     Curve linear,
-  }) = _EasingThemeData;
+  }) = _EasingThemeData.defaults;
 
   /// `md.sys.motion.easing.emphasized`
   Curve get emphasized;
@@ -161,82 +174,96 @@ abstract class const EasingThemeData() with Diagnosticable {
 }
 
 final class const _EasingThemeData({
-  @override
-  final Curve emphasized = const _ThreePointCubic(
-    Offset(0.05, 0),
-    Offset(0.133333, 0.06),
-    Offset(0.166666, 0.4),
-    Offset(0.208333, 0.82),
-    Offset(0.25, 1),
-    debugLabel: "md.sys.motion.easing.emphasized",
-  ),
-  @override
-  final Curve emphasizedAccelerate = const _Cubic(
-    0.3,
-    0.0,
-    0.8,
-    0.15,
-    debugLabel: "md.sys.motion.easing.emphasized.accelerate",
-  ),
-  @override
-  final Curve emphasizedDecelerate = const _Cubic(
-    0.05,
-    0.7,
-    0.1,
-    1.0,
-    debugLabel: "md.sys.motion.easing.emphasized.decelerate",
-  ),
-  @override
-  final Curve standard = const _Cubic(
-    0.2,
-    0.0,
-    0.0,
-    1.0,
-    debugLabel: "md.sys.motion.easing.standard",
-  ),
-  @override
-  final Curve standardAccelerate = const _Cubic(
-    0.3,
-    0.0,
-    1.0,
-    1.0,
-    debugLabel: "md.sys.motion.easing.standard.accelerate",
-  ),
-  @override
-  final Curve standardDecelerate = const _Cubic(
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    debugLabel: "md.sys.motion.easing.standard.decelerate",
-  ),
-  @override
-  final Curve legacy = const _Cubic(
-    0.4,
-    0.0,
-    0.2,
-    1.0,
-    debugLabel: "md.sys.motion.easing.legacy",
-  ),
-  @override
-  final Curve legacyAccelerate = const _Cubic(
-    0.4,
-    0.0,
-    1.0,
-    1.0,
-    debugLabel: "md.sys.motion.easing.legacy.accelerate",
-  ),
-  @override
-  final Curve legacyDecelerate = const _Cubic(
-    0.0,
-    0.0,
-    0.2,
-    1.0,
-    debugLabel: "md.sys.motion.easing.legacy.decelerate",
-  ),
-  @override
-  final Curve linear = const _Linear(debugLabel: "md.sys.motion.easing.linear"),
+  @override required final Curve emphasized,
+  @override required final Curve emphasizedAccelerate,
+  @override required final Curve emphasizedDecelerate,
+  @override required final Curve standard,
+  @override required final Curve standardAccelerate,
+  @override required final Curve standardDecelerate,
+  @override required final Curve legacy,
+  @override required final Curve legacyAccelerate,
+  @override required final Curve legacyDecelerate,
+  @override required final Curve linear,
 }) extends EasingThemeData {
+  const new defaults({
+    Curve emphasized = const _ThreePointCubic(
+      Offset(0.05, 0),
+      Offset(0.133333, 0.06),
+      Offset(0.166666, 0.4),
+      Offset(0.208333, 0.82),
+      Offset(0.25, 1),
+      debugLabel: "md.sys.motion.easing.emphasized",
+    ),
+    Curve emphasizedAccelerate = const _Cubic(
+      0.3,
+      0.0,
+      0.8,
+      0.15,
+      debugLabel: "md.sys.motion.easing.emphasized.accelerate",
+    ),
+    Curve emphasizedDecelerate = const _Cubic(
+      0.05,
+      0.7,
+      0.1,
+      1.0,
+      debugLabel: "md.sys.motion.easing.emphasized.decelerate",
+    ),
+    Curve standard = const _Cubic(
+      0.2,
+      0.0,
+      0.0,
+      1.0,
+      debugLabel: "md.sys.motion.easing.standard",
+    ),
+    Curve standardAccelerate = const _Cubic(
+      0.3,
+      0.0,
+      1.0,
+      1.0,
+      debugLabel: "md.sys.motion.easing.standard.accelerate",
+    ),
+    Curve standardDecelerate = const _Cubic(
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      debugLabel: "md.sys.motion.easing.standard.decelerate",
+    ),
+    Curve legacy = const _Cubic(
+      0.4,
+      0.0,
+      0.2,
+      1.0,
+      debugLabel: "md.sys.motion.easing.legacy",
+    ),
+    Curve legacyAccelerate = const _Cubic(
+      0.4,
+      0.0,
+      1.0,
+      1.0,
+      debugLabel: "md.sys.motion.easing.legacy.accelerate",
+    ),
+    Curve legacyDecelerate = const _Cubic(
+      0.0,
+      0.0,
+      0.2,
+      1.0,
+      debugLabel: "md.sys.motion.easing.legacy.decelerate",
+    ),
+    Curve linear = const _Linear(debugLabel: "md.sys.motion.easing.linear"),
+  }) : this(
+         emphasized: emphasized,
+         emphasizedAccelerate: emphasizedAccelerate,
+         emphasizedDecelerate: emphasizedDecelerate,
+         standard: standard,
+         standardAccelerate: standardAccelerate,
+         standardDecelerate: standardDecelerate,
+         legacy: legacy,
+         legacyAccelerate: legacyAccelerate,
+         legacyDecelerate: legacyDecelerate,
+         linear: linear,
+       );
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -289,5 +316,5 @@ class const EasingTheme({
       context.dependOnInheritedWidgetOfExactType<EasingTheme>()?.data;
 
   static EasingThemeData of(BuildContext context) =>
-      maybeOf(context) ?? const .values();
+      maybeOf(context) ?? const .defaults();
 }
