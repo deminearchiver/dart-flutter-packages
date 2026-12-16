@@ -1,4 +1,4 @@
-import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
+import 'package:dynamic_color_ffi/dynamic_color.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_example/flutter.dart';
 import 'package:material_example/experiment1.dart' show Experiment1View;

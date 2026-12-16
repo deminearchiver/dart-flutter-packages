@@ -58,6 +58,10 @@ dev_dependencies:
   json_serializable: ^6.15.2
   slang_build_runner: ^4.19.0
 
+dependency_overrides:
+  dynamic_color_ffi:
+    path: ../../../dynamic_color_ffi
+
 flutter:
   uses-material-design: true
   assets:

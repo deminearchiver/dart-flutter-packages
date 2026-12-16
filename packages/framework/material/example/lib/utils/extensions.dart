@@ -1,4 +1,4 @@
-import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
+import 'package:dynamic_color_ffi/dynamic_color.dart';
 import 'package:material_example/flutter.dart';
 
 // extension ScreenCornersDataExtension on ScreenCornersData {
