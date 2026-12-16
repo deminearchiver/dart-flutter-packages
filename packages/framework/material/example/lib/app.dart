@@ -91,7 +91,6 @@ class _AppState extends State<App> {
     _buildColorTheme(context),
     _buildSpringTheme(context),
     _buildTypescaleTheme(context),
-    // const MeasurementTheme.mergeWithData(data: .from(space100: 4.0)),
     // const ShapeTheme.mergeWithData(data: .from(cornerFamily: .cut)),
   ];
 

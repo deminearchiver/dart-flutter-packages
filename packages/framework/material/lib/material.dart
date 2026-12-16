@@ -58,7 +58,6 @@ export 'src/material/loading_indicator/loading_indicator_theme.dart';
 export 'src/material/raw_material_app.dart';
 
 export 'src/material/experimental/theme_resolver.dart';
-export 'src/material/measurement/measurement_theme.dart';
 export 'src/material/experimental/breakpoints.dart';
 export 'src/material/experimental/stateful_custom_painter.dart';
 export 'src/material/experimental/shape_borders.dart';
@@ -82,6 +81,7 @@ export 'src/material/pull_to_refresh/pull_to_refresh_progress_indicator.dart';
 // THEME SYSTEM v3 WIP
 
 export 'src/material/theme/elevation/elevation_theme.dart';
+export 'src/material/theme/measurement/measurement_theme.dart';
 export 'src/material/theme/motion/duration_theme.dart';
 export 'src/material/theme/motion/easing_theme.dart';
 export 'src/material/theme/motion/spring_theme.dart';
