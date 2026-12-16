@@ -70,10 +70,6 @@ class _PaletteThemeWithResolver<T extends PaletteThemeDataPartial>
   final ThemeResolver<T> resolver;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _PaletteThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -94,10 +90,6 @@ class _PaletteThemeWithCallback<T extends PaletteThemeDataPartial>
   ThemeResolver<T> get resolver => .callback(callback);
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _PaletteThemeWithCallback(key: key, callback: callback, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(
@@ -115,10 +107,6 @@ class _PaletteThemeWithData<T extends PaletteThemeDataPartial>
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _PaletteThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

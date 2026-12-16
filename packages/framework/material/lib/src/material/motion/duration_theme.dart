@@ -1209,10 +1209,6 @@ class _DurationThemeWithResolver<T extends DurationThemeDataPartial>
   final ThemeResolver<T> resolver;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _DurationThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -1233,10 +1229,6 @@ class _DurationThemeWithCallback<T extends DurationThemeDataPartial>
   ThemeResolver<T> get resolver => .callback(callback);
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _DurationThemeWithCallback(key: key, callback: callback, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(
@@ -1254,10 +1246,6 @@ class _DurationThemeWithData<T extends DurationThemeDataPartial>
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _DurationThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

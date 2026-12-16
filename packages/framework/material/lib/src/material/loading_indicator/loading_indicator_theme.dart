@@ -739,14 +739,6 @@ class const _LoadingIndicatorThemeWithResolver<
   this : super._();
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _LoadingIndicatorThemeWithResolver(
-        key: key,
-        resolver: resolver,
-        child: child,
-      );
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -761,14 +753,6 @@ class const _LoadingIndicatorThemeWithCallback<
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _LoadingIndicatorThemeWithCallback(
-        key: key,
-        callback: callback,
-        child: child,
-      );
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -787,10 +771,6 @@ class const _LoadingIndicatorThemeWithData<
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _LoadingIndicatorThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

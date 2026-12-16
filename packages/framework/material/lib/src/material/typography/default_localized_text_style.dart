@@ -19,15 +19,6 @@ class const DefaultLocalizedTextStyle({
   super.child,
 }) extends SingleChildStatelessWidget {
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      DefaultLocalizedTextStyle(
-        key: key,
-        scriptCategory: scriptCategory,
-        style: style,
-        child: child,
-      );
-
-  @override
   Widget buildWithChild(BuildContext context, Widget? child) {
     if (child == null) return const SizedBox.shrink();
     final scriptCategory = this.scriptCategory;

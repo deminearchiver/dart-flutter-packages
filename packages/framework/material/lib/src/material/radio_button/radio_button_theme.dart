@@ -829,10 +829,6 @@ class _RadioButtonThemeWithResolver<T extends RadioButtonThemeDataPartial>
   final ThemeResolver<T> resolver;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _RadioButtonThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -853,10 +849,6 @@ class _RadioButtonThemeWithCallback<T extends RadioButtonThemeDataPartial>
   ThemeResolver<T> get resolver => .callback(callback);
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _RadioButtonThemeWithCallback(key: key, callback: callback, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(
@@ -874,10 +866,6 @@ class _RadioButtonThemeWithData<T extends RadioButtonThemeDataPartial>
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _RadioButtonThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

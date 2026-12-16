@@ -1464,10 +1464,6 @@ class _ListItemThemeWithResolver<T extends ListItemThemeDataPartial>
   final ThemeResolver<T> resolver;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _ListItemThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -1488,10 +1484,6 @@ class _ListItemThemeWithCallback<T extends ListItemThemeDataPartial>
   ThemeResolver<T> get resolver => .callback(callback);
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _ListItemThemeWithCallback(key: key, callback: callback, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(
@@ -1509,10 +1501,6 @@ class _ListItemThemeWithData<T extends ListItemThemeDataPartial>
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _ListItemThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

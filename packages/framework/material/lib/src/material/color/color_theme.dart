@@ -90,10 +90,6 @@ class const _ColorThemeWithResolver<T extends ColorThemeDataPartial>({
   this : super._();
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _ColorThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -109,10 +105,6 @@ class const _ColorThemeWithCallback<T extends ColorThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _ColorThemeWithCallback(key: key, callback: callback, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -132,10 +124,6 @@ class const _ColorThemeWithData<T extends ColorThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _ColorThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

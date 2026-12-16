@@ -2716,10 +2716,6 @@ class const _TypescaleThemeWithResolver<T extends TypescaleThemeDataPartial>({
   this : super._();
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _TypescaleThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -2735,10 +2731,6 @@ class const _TypescaleThemeWithCallback<T extends TypescaleThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _TypescaleThemeWithCallback(key: key, callback: callback, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -2758,10 +2750,6 @@ class const _TypescaleThemeWithData<T extends TypescaleThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _TypescaleThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

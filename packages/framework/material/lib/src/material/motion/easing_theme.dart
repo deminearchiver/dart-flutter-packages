@@ -929,10 +929,6 @@ class _EasingThemeWithResolver<T extends EasingThemeDataPartial>
   final ThemeResolver<T> resolver;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _EasingThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -953,10 +949,6 @@ class _EasingThemeWithCallback<T extends EasingThemeDataPartial>
   ThemeResolver<T> get resolver => .callback(callback);
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _EasingThemeWithCallback(key: key, callback: callback, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(
@@ -974,10 +966,6 @@ class _EasingThemeWithData<T extends EasingThemeDataPartial>
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _EasingThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

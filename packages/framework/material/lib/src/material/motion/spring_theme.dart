@@ -669,10 +669,6 @@ class const _SpringThemeWithResolver<T extends SpringThemeDataPartial>({
   this : super._();
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _SpringThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -688,10 +684,6 @@ class const _SpringThemeWithCallback<T extends SpringThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _SpringThemeWithCallback(key: key, callback: callback, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -711,10 +703,6 @@ class const _SpringThemeWithData<T extends SpringThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _SpringThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

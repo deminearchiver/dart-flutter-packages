@@ -427,14 +427,6 @@ class _StateFocusIndicatorThemeWithResolver<
   final ThemeResolver<T> resolver;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _StateFocusIndicatorThemeWithResolver(
-        key: key,
-        resolver: resolver,
-        child: child,
-      );
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -455,14 +447,6 @@ class _StateFocusIndicatorThemeWithCallback<
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _StateFocusIndicatorThemeWithCallback(
-        key: key,
-        callback: callback,
-        child: child,
-      );
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -487,10 +471,6 @@ class _StateFocusIndicatorThemeWithData<
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _StateFocusIndicatorThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

@@ -15,15 +15,6 @@ class CombiningBuilder extends SingleChildStatelessWidget {
   final List<Widget Function(BuildContext context, Widget child)> builders;
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      CombiningBuilder(
-        key: key,
-        useOuterContext: useOuterContext,
-        builders: builders,
-        child: child,
-      );
-
-  @override
   Widget buildWithChild(BuildContext context, Widget? child) => Nested(
     children: [
       for (final builder in builders)

@@ -645,10 +645,6 @@ class const _TypefaceThemeWithResolver<T extends TypefaceThemeDataPartial>({
   this : super._();
 
   @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _TypefaceThemeWithResolver(key: key, resolver: resolver, child: child);
-
-  @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<ThemeResolver<T>>("resolver", resolver));
@@ -664,10 +660,6 @@ class const _TypefaceThemeWithCallback<T extends TypefaceThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .callback(callback);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _TypefaceThemeWithCallback(key: key, callback: callback, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -687,10 +679,6 @@ class const _TypefaceThemeWithData<T extends TypefaceThemeDataPartial>({
 
   @override
   ThemeResolver<T> get resolver => .value(data);
-
-  @override
-  SingleChildWidget wrap(BuildContext context, Widget? child) =>
-      _TypefaceThemeWithData(key: key, data: data, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
