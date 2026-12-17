@@ -1109,7 +1109,7 @@ class _RawRadioState<T extends Object?> extends State<_RawRadio<T>>
         // of the selected state announcement.
         // Selected state is already announced by iOS via the 'selected' property.
         semanticsHint = !value
-            ? WidgetsLocalizations.of(context)._radioButtonUnselectedLabel
+            ? WidgetsLocalizations.of(context).radioButtonUnselectedLabel
             : null;
     }
     return Semantics(
@@ -1153,16 +1153,4 @@ class _ValueListenable<T extends Object?> extends ValueListenable<T> {
 
   @override
   void removeListener(VoidCallback listener) {}
-}
-
-extension on WidgetsLocalizations {
-  // TODO: remove when radioButtonUnselectedLabel lands on stable
-  String? get _radioButtonUnselectedLabel {
-    try {
-      final Object? result = (this as dynamic).radioButtonUnselectedLabel;
-      return result != null && result is String ? result : null;
-    } on NoSuchMethodError {
-      return null;
-    }
-  }
 }
