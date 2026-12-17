@@ -8,6 +8,7 @@
   - Converted zero-argument methods on `DynamicColor`, `DynamicColorPlatform`, `DynamicColorDefault`, and `DynamicColorAndroid` into getters.
   - Added `dynamicColorScheme(Brightness brightness)` to `DynamicColorPlatform` (implemented in `DynamicColorDefault` and `DynamicColorAndroid`), and updated `DynamicColor.dynamicColorScheme()` to delegate to it.
   - Added `dynamicColorSchemeWithFallback(DynamicScheme fallbackScheme)` to `DynamicColor`, `DynamicColorPlatform`, `DynamicColorDefault`, and `DynamicColorAndroid` to resolve a platform dynamic color scheme against a fallback `DynamicScheme` from [`package:libmonet`](https://pub.dev/packages/libmonet), returning a `ResolvedDynamicColorScheme`.
+  - Added a fallback web plugin registration using `DynamicColorDefault`.
   - Removed explicit `Platform.isAndroid` guards from `DynamicColorAndroid`.
 
 - Redesigned `DynamicColorScheme` and introduced `ResolvedDynamicColorScheme`.
@@ -37,7 +38,7 @@
 - Updated package dependencies and linter configuration.
   - Added `libmonet` (`2.0.0-dev.24`) and `material_ui` (`^1.0.0`).
   - Removed the unused `meta` dependency.
-  - Upgraded `jni` to `^1.2.1` and `jni_flutter` to `^1.1.0`.
+  - Upgraded `jni` to `^1.3.0` and `jni_flutter` to `^1.1.1`.
   - Upgraded `jnigen` to `^1.1.1` and `deminearchiver_lints` to `^3.1.0`, migrating `analysis_options.yaml` to the new modular lint presets.
 
 - Updated Pub workspace setup, example app, and package metadata.
