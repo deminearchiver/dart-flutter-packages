@@ -1,12 +1,11 @@
-import 'dart:math' as math;
+import 'dart:ui' show DisplayCornerRadii;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-abstract class ScreenCornersDataPartial with Diagnosticable {
-  const ScreenCornersDataPartial();
-
-  const factory ScreenCornersDataPartial.from({
+@immutable
+abstract class const ScreenCornersDataPartial() with Diagnosticable {
+  const factory from({
     double? topLeft,
     double? topRight,
     double? bottomLeft,
@@ -14,8 +13,11 @@ abstract class ScreenCornersDataPartial with Diagnosticable {
   }) = _ScreenCornersDataPartial;
 
   double? get topLeft;
+
   double? get topRight;
+
   double? get bottomLeft;
+
   double? get bottomRight;
 
   ScreenCornersDataPartial copyWith({
@@ -46,25 +48,6 @@ abstract class ScreenCornersDataPartial with Diagnosticable {
         )
       : this;
 
-  @internal
-  ScreenCornersData? applyDevicePixelRatio({double devicePixelRatio = 1.0}) =>
-      switch (this) {
-        ScreenCornersDataPartial(
-          :final topLeft?,
-          :final topRight?,
-          :final bottomLeft?,
-          :final bottomRight?,
-        )
-            when devicePixelRatio > 0.0 =>
-          ScreenCornersData.from(
-            topLeft: math.max(topLeft, 0.0) / devicePixelRatio,
-            topRight: math.max(topRight, 0.0) / devicePixelRatio,
-            bottomLeft: math.max(bottomLeft, 0.0) / devicePixelRatio,
-            bottomRight: math.max(bottomRight, 0.0) / devicePixelRatio,
-          ),
-        _ => null,
-      };
-
   @override
   // ignore: must_call_super
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -74,52 +57,74 @@ abstract class ScreenCornersDataPartial with Diagnosticable {
       ..add(DoubleProperty("bottomLeft", bottomLeft, defaultValue: null))
       ..add(DoubleProperty("bottomRight", bottomRight, defaultValue: null));
   }
+}
 
+class const _ScreenCornersDataPartial({
+  @override final double? topLeft,
+  @override final double? topRight,
+  @override final double? bottomLeft,
+  @override final double? bottomRight,
+}) extends ScreenCornersDataPartial {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      runtimeType == other.runtimeType &&
-          other is ScreenCornersDataPartial &&
+      other is _ScreenCornersDataPartial &&
           topLeft == other.topLeft &&
           topRight == other.topRight &&
           bottomLeft == other.bottomLeft &&
           bottomRight == other.bottomRight;
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, topLeft, topRight, bottomLeft, bottomRight);
+  int get hashCode => Object.hash(topLeft, topRight, bottomLeft, bottomRight);
 }
 
-class _ScreenCornersDataPartial extends ScreenCornersDataPartial {
-  const _ScreenCornersDataPartial({
-    this.topLeft,
-    this.topRight,
-    this.bottomLeft,
-    this.bottomRight,
-  });
+@Deprecated("Use DisplayCornerRadii or BorderRadius instead.")
+abstract class const ScreenCornersData() extends ScreenCornersDataPartial {
+  @Deprecated("Use DisplayCornerRadii or BorderRadius instead.")
+  this;
 
-  @override
-  final double? topLeft;
-
-  @override
-  final double? topRight;
-
-  @override
-  final double? bottomLeft;
-
-  @override
-  final double? bottomRight;
-}
-
-abstract class ScreenCornersData extends ScreenCornersDataPartial {
-  const ScreenCornersData();
-
-  const factory ScreenCornersData.from({
+  @Deprecated("Use DisplayCornerRadii or BorderRadius instead.")
+  const factory from({
     double topLeft,
     double topRight,
     double bottomLeft,
     double bottomRight,
   }) = _ScreenCornersData;
+
+  @Deprecated("Use DisplayCornerRadii directly instead.")
+  factory fromDisplayCornerRadii(DisplayCornerRadii displayCornerRadii) =>
+      .from(
+        topLeft: displayCornerRadii.topLeft,
+        topRight: displayCornerRadii.topRight,
+        bottomLeft: displayCornerRadii.bottomLeft,
+        bottomRight: displayCornerRadii.bottomRight,
+      );
+
+  @Deprecated("Use BorderRadius directly instead.")
+  factory fromBorderRadius(BorderRadius borderRadius) {
+    assert(
+      borderRadius.topLeft.x == borderRadius.topLeft.y,
+      "BorderRadius.topLeft must be circular.",
+    );
+    assert(
+      borderRadius.topRight.x == borderRadius.topRight.y,
+      "BorderRadius.topRight must be circular.",
+    );
+    assert(
+      borderRadius.bottomLeft.x == borderRadius.bottomLeft.y,
+      "BorderRadius.bottomLeft must be circular.",
+    );
+    assert(
+      borderRadius.bottomRight.x == borderRadius.bottomRight.y,
+      "BorderRadius.bottomRight must be circular.",
+    );
+    return .from(
+      topLeft: borderRadius.topLeft.x,
+      topRight: borderRadius.topRight.x,
+      bottomLeft: borderRadius.bottomLeft.x,
+      bottomRight: borderRadius.bottomRight.x,
+    );
+  }
 
   @override
   double get topLeft;
@@ -183,39 +188,23 @@ abstract class ScreenCornersData extends ScreenCornersDataPartial {
       ..add(DoubleProperty("bottomLeft", bottomLeft))
       ..add(DoubleProperty("bottomRight", bottomRight));
   }
+}
 
+class const _ScreenCornersData({
+  @override final double topLeft = 0.0,
+  @override final double topRight = 0.0,
+  @override final double bottomLeft = 0.0,
+  @override final double bottomRight = 0.0,
+}) extends ScreenCornersData {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      runtimeType == other.runtimeType &&
-          other is ScreenCornersData &&
+      other is _ScreenCornersData &&
           topLeft == other.topLeft &&
           topRight == other.topRight &&
           bottomLeft == other.bottomLeft &&
           bottomRight == other.bottomRight;
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, topLeft, topRight, bottomLeft, bottomRight);
-}
-
-class _ScreenCornersData extends ScreenCornersData {
-  const _ScreenCornersData({
-    this.topLeft = 0.0,
-    this.topRight = 0.0,
-    this.bottomLeft = 0.0,
-    this.bottomRight = 0.0,
-  });
-
-  @override
-  final double topLeft;
-
-  @override
-  final double topRight;
-
-  @override
-  final double bottomLeft;
-
-  @override
-  final double bottomRight;
+  int get hashCode => Object.hash(topLeft, topRight, bottomLeft, bottomRight);
 }
