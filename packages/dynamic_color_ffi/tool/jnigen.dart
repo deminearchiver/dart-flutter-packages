@@ -19,7 +19,7 @@ Future<void> main(List<String> arguments) async {
     ),
     output: .new(
       dart: .new(
-        path: packageRoot.resolve("lib/src/jni_bindings.g.dart"),
+        path: packageRoot.resolve("lib/src/android/jni_bindings.g.dart"),
         structure: .singleFile,
       ),
       generateStubs: false,
