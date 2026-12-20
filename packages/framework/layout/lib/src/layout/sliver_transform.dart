@@ -5,7 +5,7 @@ import 'package:layout/src/layout/flutter.dart';
 
 class SliverTransform extends SingleChildRenderObjectWidget {
   /// Creates a widget that transforms its child.
-  const SliverTransform({
+  const new({
     super.key,
     required this.transform,
     this.origin,
@@ -41,7 +41,7 @@ class SliverTransform extends SingleChildRenderObjectWidget {
   ///
   ///  * [RotationTransition], which animates changes in rotation smoothly
   ///    over a given duration.
-  SliverTransform.rotate({
+  new rotate({
     super.key,
     required double angle,
     this.origin,
@@ -71,7 +71,7 @@ class SliverTransform extends SingleChildRenderObjectWidget {
   /// )
   /// ```
   /// {@end-tool}
-  SliverTransform.translate({
+  new translate({
     super.key,
     required Offset offset,
     this.transformHitTests = true,
@@ -120,7 +120,7 @@ class SliverTransform extends SingleChildRenderObjectWidget {
   ///
   /// * [ScaleTransition], which animates changes in scale smoothly over a given
   ///   duration.
-  SliverTransform.scale({
+  new scale({
     super.key,
     double? scale,
     double? scaleX,
@@ -164,7 +164,7 @@ class SliverTransform extends SingleChildRenderObjectWidget {
   /// )
   /// ```
   /// {@end-tool}
-  SliverTransform.flip({
+  new flip({
     super.key,
     bool flipX = false,
     bool flipY = false,
@@ -287,16 +287,14 @@ class SliverTransform extends SingleChildRenderObjectWidget {
   final FilterQuality? filterQuality;
 
   @override
-  RenderSliverTransform createRenderObject(BuildContext context) {
-    return RenderSliverTransform(
-      transform: transform,
-      origin: origin,
-      alignment: alignment,
-      textDirection: Directionality.maybeOf(context),
-      transformHitTests: transformHitTests,
-      filterQuality: filterQuality,
-    );
-  }
+  RenderSliverTransform createRenderObject(BuildContext context) => .new(
+    transform: transform,
+    origin: origin,
+    alignment: alignment,
+    textDirection: Directionality.maybeOf(context),
+    transformHitTests: transformHitTests,
+    filterQuality: filterQuality,
+  );
 
   @override
   void updateRenderObject(
@@ -316,7 +314,7 @@ class SliverTransform extends SingleChildRenderObjectWidget {
 /// Applies a transformation before painting its child.
 class RenderSliverTransform extends RenderProxySliver {
   /// Creates a render object that transforms its child.
-  RenderSliverTransform({
+  new({
     required Matrix4 transform,
     Offset? origin,
     AlignmentGeometry? alignment,

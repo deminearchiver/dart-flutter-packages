@@ -1,19 +1,10 @@
 import 'package:flutter/rendering.dart' as flutter;
 import 'package:layout/src/layout/flutter.dart';
 
-class FloatingHeaderSnapConfiguration
-    implements flutter.FloatingHeaderSnapConfiguration {
-  const FloatingHeaderSnapConfiguration({
-    this.curve = Curves.ease,
-    this.duration = const Duration(milliseconds: 300),
-  });
-
-  @override
-  final Curve curve;
-
-  @override
-  final Duration duration;
-
+class const FloatingHeaderSnapConfiguration({
+  @override final Curve curve = Curves.ease,
+  @override final Duration duration = const Duration(milliseconds: 300),
+}) implements flutter.FloatingHeaderSnapConfiguration {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -26,18 +17,11 @@ class FloatingHeaderSnapConfiguration
   int get hashCode => Object.hash(runtimeType, curve, duration);
 }
 
-class PersistentHeaderShowOnScreenConfiguration
-    implements flutter.PersistentHeaderShowOnScreenConfiguration {
-  const PersistentHeaderShowOnScreenConfiguration({
-    this.minShowOnScreenExtent = double.negativeInfinity,
-    this.maxShowOnScreenExtent = double.infinity,
-  }) : assert(minShowOnScreenExtent <= maxShowOnScreenExtent);
-
-  @override
-  final double minShowOnScreenExtent;
-
-  @override
-  final double maxShowOnScreenExtent;
+class const PersistentHeaderShowOnScreenConfiguration({
+  @override final double minShowOnScreenExtent = double.negativeInfinity,
+  @override final double maxShowOnScreenExtent = double.infinity,
+}) implements flutter.PersistentHeaderShowOnScreenConfiguration {
+  this : assert(minShowOnScreenExtent <= maxShowOnScreenExtent);
 
   @override
   bool operator ==(Object other) =>
@@ -52,19 +36,10 @@ class PersistentHeaderShowOnScreenConfiguration
       Object.hash(runtimeType, minShowOnScreenExtent, maxShowOnScreenExtent);
 }
 
-class OverScrollHeaderStretchConfiguration
-    implements flutter.OverScrollHeaderStretchConfiguration {
-  const OverScrollHeaderStretchConfiguration({
-    this.stretchTriggerOffset = 100.0,
-    this.onStretchTrigger,
-  });
-
-  @override
-  final double stretchTriggerOffset;
-
-  @override
-  final AsyncCallback? onStretchTrigger;
-
+class const OverScrollHeaderStretchConfiguration({
+  @override final double stretchTriggerOffset = 100.0,
+  @override final AsyncCallback? onStretchTrigger,
+}) implements flutter.OverScrollHeaderStretchConfiguration {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -78,36 +53,23 @@ class OverScrollHeaderStretchConfiguration
       Object.hash(runtimeType, stretchTriggerOffset, onStretchTrigger);
 }
 
-typedef SliverHeaderBuilder =
-    Widget Function(
-      BuildContext context,
-      double shrinkOffset,
-      bool overlapsContent,
-    );
+typedef SliverHeaderBuilder = Widget Function(
+  BuildContext context,
+  double shrinkOffset,
+  bool overlapsContent,
+);
 
-class SliverHeader extends StatefulWidget {
-  const SliverHeader({
-    super.key,
-    this.pinned = false,
-    this.floating = false,
-    this.snapConfiguration,
-    this.showOnScreenConfiguration,
-    this.stretchConfiguration,
-    required this.minExtent,
-    required this.maxExtent,
-    required this.builder,
-  });
-
-  final bool pinned;
-  final bool floating;
-
-  final FloatingHeaderSnapConfiguration? snapConfiguration;
-  final PersistentHeaderShowOnScreenConfiguration? showOnScreenConfiguration;
-  final OverScrollHeaderStretchConfiguration? stretchConfiguration;
-  final double minExtent;
-  final double maxExtent;
-  final SliverHeaderBuilder builder;
-
+class const SliverHeader({
+  super.key,
+  final bool pinned = false,
+  final bool floating = false,
+  final FloatingHeaderSnapConfiguration? snapConfiguration,
+  final PersistentHeaderShowOnScreenConfiguration? showOnScreenConfiguration,
+  final OverScrollHeaderStretchConfiguration? stretchConfiguration,
+  required final double minExtent,
+  required final double maxExtent,
+  required final SliverHeaderBuilder builder,
+}) extends StatefulWidget {
   @override
   State<SliverHeader> createState() => _SliverHeaderState();
 }
@@ -131,37 +93,16 @@ class _SliverHeaderState extends State<SliverHeader>
   );
 }
 
-class _SliverHeaderDelegate extends SliverPersistentHeaderDelegate {
-  const _SliverHeaderDelegate({
-    this.vsync,
-    this.snapConfiguration,
-    this.showOnScreenConfiguration,
-    this.stretchConfiguration,
-    required this.minExtent,
-    required this.maxExtent,
-    required this.builder,
-  });
-
-  final SliverHeaderBuilder builder;
-
+class const _SliverHeaderDelegate({
+  @override final TickerProvider? vsync,
+  @override final FloatingHeaderSnapConfiguration? snapConfiguration,
   @override
-  final TickerProvider? vsync;
-
-  @override
-  final FloatingHeaderSnapConfiguration? snapConfiguration;
-
-  @override
-  final PersistentHeaderShowOnScreenConfiguration? showOnScreenConfiguration;
-
-  @override
-  final OverScrollHeaderStretchConfiguration? stretchConfiguration;
-
-  @override
-  final double minExtent;
-
-  @override
-  final double maxExtent;
-
+  final PersistentHeaderShowOnScreenConfiguration? showOnScreenConfiguration,
+  @override final OverScrollHeaderStretchConfiguration? stretchConfiguration,
+  @override required final double minExtent,
+  @override required final double maxExtent,
+  required final SliverHeaderBuilder builder,
+}) extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
     BuildContext context,
@@ -170,12 +111,5 @@ class _SliverHeaderDelegate extends SliverPersistentHeaderDelegate {
   ) => builder(context, shrinkOffset, overlapsContent);
 
   @override
-  bool shouldRebuild(_SliverHeaderDelegate oldDelegate) =>
-      vsync != oldDelegate.vsync ||
-      snapConfiguration != oldDelegate.snapConfiguration ||
-      showOnScreenConfiguration != oldDelegate.showOnScreenConfiguration ||
-      stretchConfiguration != oldDelegate.stretchConfiguration ||
-      minExtent != oldDelegate.minExtent ||
-      maxExtent != oldDelegate.maxExtent ||
-      builder != oldDelegate.builder;
+  bool shouldRebuild(_SliverHeaderDelegate oldDelegate) => true;
 }

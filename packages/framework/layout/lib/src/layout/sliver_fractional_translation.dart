@@ -17,23 +17,21 @@ import 'package:layout/src/layout/flutter.dart';
 ///  * [Transform.translate], which applies an absolute offset translation
 ///    transformation instead of an offset scaled to the child.
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
-class SliverFractionalTranslation extends SingleChildRenderObjectWidget {
-  /// Creates a widget that translates its child's painting.
-  const SliverFractionalTranslation({
-    super.key,
-    required this.translation,
-    this.transformHitTests = true,
-    Widget? sliver,
-  }) : super(child: sliver);
+class const SliverFractionalTranslation({
+  super.key,
 
   /// The translation to apply to the child, scaled to the child's size.
   ///
   /// For example, an [Offset] with a `dx` of 0.25 will result in a horizontal
   /// translation of one quarter the width of the child.
-  final Offset translation;
+  required final Offset translation,
 
   /// Whether to apply the translation when performing hit tests.
-  final bool transformHitTests;
+  final bool transformHitTests = true,
+  Widget? sliver,
+}) extends SingleChildRenderObjectWidget {
+  /// Creates a widget that translates its child's painting.
+  this : super(child: sliver);
 
   @override
   RenderSliverFractionalTranslation createRenderObject(BuildContext context) =>
@@ -62,20 +60,26 @@ class SliverFractionalTranslation extends SingleChildRenderObjectWidget {
 /// Hit tests will only be detected inside the bounds of the
 /// [RenderSliverFractionalTranslation], even if the contents are offset such that
 /// they overflow.
-class RenderSliverFractionalTranslation extends RenderProxySliver {
+class RenderSliverFractionalTranslation({
+  required var Offset _translation,
+
+  /// When set to true, hit tests are performed based on the position of the
+  /// child as it is painted. When set to false, hit tests are performed
+  /// ignoring the transformation.
+  ///
+  /// applyPaintTransform(), and therefore localToGlobal() and globalToLocal(),
+  /// always honor the transformation, regardless of the value of this property.
+  var bool transformHitTests = true,
+  RenderSliver? child,
+}) extends RenderProxySliver {
   /// Creates a render object that translates its child's painting.
-  RenderSliverFractionalTranslation({
-    required this._translation,
-    this.transformHitTests = true,
-    RenderSliver? child,
-  }) : super(child);
+  this : super(child);
 
   /// The translation to apply to the child, scaled to the child's size.
   ///
   /// For example, an [Offset] with a `dx` of 0.25 will result in a horizontal
   /// translation of one quarter the width of the child.
   Offset get translation => _translation;
-  Offset _translation;
   set translation(Offset value) {
     if (_translation == value) {
       return;
@@ -99,14 +103,6 @@ class RenderSliverFractionalTranslation extends RenderProxySliver {
     mainAxisPosition: mainAxisPosition,
     crossAxisPosition: crossAxisPosition,
   );
-
-  /// When set to true, hit tests are performed based on the position of the
-  /// child as it is painted. When set to false, hit tests are performed
-  /// ignoring the transformation.
-  ///
-  /// applyPaintTransform(), and therefore localToGlobal() and globalToLocal(),
-  /// always honor the transformation, regardless of the value of this property.
-  bool transformHitTests;
 
   @override
   bool hitTestChildren(

@@ -18,14 +18,15 @@ import 'package:flutter/widgets.dart' as flutter;
 ///  * [EdgeInsets], the class that is used to describe the padding dimensions.
 ///  * [SliverPadding], the sliver equivalent of this widget.
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
-class Padding extends SingleChildRenderObjectWidget implements flutter.Padding {
+class const Padding({
+  super.key,
+
   /// Creates a widget that insets its child.
-  const Padding({super.key, required this.padding, super.child});
 
   /// The amount of space by which to inset the child.
-  @override
-  final EdgeInsetsGeometry padding;
-
+  @override required final EdgeInsetsGeometry padding,
+  super.child,
+}) extends SingleChildRenderObjectWidget implements flutter.Padding {
   @override
   RenderPadding createRenderObject(BuildContext context) => RenderPadding(
     padding: padding,
@@ -52,13 +53,15 @@ class Padding extends SingleChildRenderObjectWidget implements flutter.Padding {
 /// constraints by the given padding, causing the child to layout at a smaller
 /// size. Padding then sizes itself to its child's size, inflated by the
 /// padding, effectively creating empty space around the child.
-class RenderPadding extends RenderShiftedBox implements flutter.RenderPadding {
+class RenderPadding({
+  required var EdgeInsetsGeometry _padding,
+  var TextDirection? _textDirection,
+  RenderBox? child,
+}) extends RenderShiftedBox implements flutter.RenderPadding {
   /// Creates a render object that insets its child.
-  RenderPadding({required this._padding, this._textDirection, RenderBox? child})
-    : super(child);
+  this : super(child);
 
   EdgeInsets? _resolvedPaddingCache;
-
   EdgeInsets get _resolvedPadding =>
       _resolvedPaddingCache ??= padding.resolve(textDirection);
 
@@ -66,8 +69,6 @@ class RenderPadding extends RenderShiftedBox implements flutter.RenderPadding {
     _resolvedPaddingCache = null;
     markNeedsLayout();
   }
-
-  EdgeInsetsGeometry _padding;
 
   /// The amount to pad the child in each dimension.
   ///
@@ -82,8 +83,6 @@ class RenderPadding extends RenderShiftedBox implements flutter.RenderPadding {
     _padding = value;
     _markNeedsResolution();
   }
-
-  TextDirection? _textDirection;
 
   /// The text direction with which to resolve [padding].
   ///

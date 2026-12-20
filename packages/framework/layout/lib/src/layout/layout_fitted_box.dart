@@ -1,15 +1,10 @@
 import 'package:layout/src/layout/flutter.dart';
 
-class LayoutFittedBox extends SingleChildRenderObjectWidget {
-  const LayoutFittedBox({
-    super.key,
-    this.fit = .contain,
-    this.alignment = .center,
-    super.child,
-  });
+class const LayoutFittedBox({
+  super.key,
 
   /// How to inscribe the child into the space allocated during layout.
-  final BoxFit fit;
+  final BoxFit fit = .contain,
 
   /// How to align the child within its parent's bounds.
   ///
@@ -25,8 +20,9 @@ class LayoutFittedBox extends SingleChildRenderObjectWidget {
   ///    specify an [AlignmentGeometry].
   ///  * [AlignmentDirectional], like [Alignment] for specifying alignments
   ///    relative to text direction.
-  final AlignmentGeometry alignment;
-
+  final AlignmentGeometry alignment = .center,
+  super.child,
+}) extends SingleChildRenderObjectWidget {
   @override
   RenderLayoutFittedBox createRenderObject(BuildContext context) =>
       RenderLayoutFittedBox(
@@ -55,16 +51,15 @@ class LayoutFittedBox extends SingleChildRenderObjectWidget {
   }
 }
 
-class RenderLayoutFittedBox extends RenderShiftedBox {
-  RenderLayoutFittedBox({
-    this._fit = .contain,
-    this._alignment = .center,
-    this._textDirection,
-    RenderBox? child,
-  }) : super(child);
+class RenderLayoutFittedBox({
+  var BoxFit _fit = .contain,
+  var AlignmentGeometry _alignment = .center,
+  var TextDirection? _textDirection,
+  RenderBox? child,
+}) extends RenderShiftedBox {
+  this : super(child);
 
   Alignment? _resolvedAlignmentCache;
-
   Alignment get _resolvedAlignment =>
       _resolvedAlignmentCache ??= alignment.resolve(textDirection);
 
@@ -73,18 +68,13 @@ class RenderLayoutFittedBox extends RenderShiftedBox {
     markNeedsLayout();
   }
 
-  BoxFit _fit;
-
   /// How to inscribe the child into the space allocated during layout.
   BoxFit get fit => _fit;
-
   set fit(BoxFit value) {
     if (_fit == value) return;
     _fit = value;
     markNeedsLayout();
   }
-
-  AlignmentGeometry _alignment;
 
   /// How to align the child within its parent's bounds.
   ///
@@ -103,14 +93,11 @@ class RenderLayoutFittedBox extends RenderShiftedBox {
     _markNeedsResolution();
   }
 
-  TextDirection? _textDirection;
-
   /// The text direction with which to resolve [alignment].
   ///
   /// This may be changed to null, but only after [alignment] has been changed
   /// to a value that does not depend on the direction.
   TextDirection? get textDirection => _textDirection;
-
   set textDirection(TextDirection? value) {
     if (_textDirection == value) return;
     _textDirection = value;

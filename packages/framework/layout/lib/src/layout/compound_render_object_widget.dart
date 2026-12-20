@@ -6,11 +6,7 @@ import 'package:layout/src/layout/flutter.dart';
 //  a multi-dimensional multi-child render object widget which would be able to hold
 //  multiple arrays of children, maps of slots and other custom dimensions.
 
-class KeyedSlot<T extends Object?> {
-  const KeyedSlot(this.key);
-
-  final T key;
-
+class const KeyedSlot<T extends Object?>(final T key) {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -22,17 +18,12 @@ class KeyedSlot<T extends Object?> {
   int get hashCode => Object.hash(runtimeType, key);
 }
 
-abstract class CompoundRenderObjectWidget<
+abstract class const CompoundRenderObjectWidget<
   SlotType extends Object?,
   ChildType extends RenderObject
->
+>({super.key, @override final List<Widget> children = const []})
     extends RenderObjectWidget
-    with CompoundRenderObjectWidgetMixin<SlotType, ChildType> {
-  const CompoundRenderObjectWidget({super.key, this.children = const []});
-
-  @override
-  final List<Widget> children;
-}
+    with CompoundRenderObjectWidgetMixin<SlotType, ChildType>;
 
 mixin CompoundRenderObjectWidgetMixin<
   SlotType extends Object?,
@@ -74,11 +65,9 @@ mixin CompoundRenderObjectWidgetMixin<
 class CompoundRenderObjectElement<
   SlotType extends Object?,
   ChildType extends RenderObject
->
+>(CompoundRenderObjectWidgetMixin<SlotType, ChildType> super.widget)
     extends RenderObjectElement {
-  CompoundRenderObjectElement(
-    CompoundRenderObjectWidgetMixin<SlotType, ChildType> super.widget,
-  ) : assert(!debugChildrenHaveDuplicateKeys(widget, widget.children));
+  this : assert(!debugChildrenHaveDuplicateKeys(widget, widget.children));
 
   late List<Element> _indexedChildren;
   final Set<Element> _forgottenChildren = HashSet<Element>();
@@ -786,8 +775,8 @@ mixin CompoundRenderObjectMixin<
 
 /// Used as a placeholder in [List<Element>] objects when the actual
 /// elements are not yet determined.
-class _NullElement extends Element {
-  _NullElement() : super(const _NullWidget());
+class _NullElement() extends Element {
+  this : super(const _NullWidget());
 
   @override
   bool get debugDoingBuild => throw UnimplementedError();
@@ -795,9 +784,7 @@ class _NullElement extends Element {
   static final instance = _NullElement();
 }
 
-class _NullWidget extends Widget {
-  const _NullWidget();
-
+class const _NullWidget() extends Widget {
   @override
   Element createElement() => throw UnimplementedError();
 }

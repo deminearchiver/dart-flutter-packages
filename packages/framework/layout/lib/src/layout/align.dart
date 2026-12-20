@@ -137,7 +137,7 @@ import 'package:layout/src/layout/flutter.dart';
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
 class Align extends flutter.Align {
   /// Creates an alignment widget.
-  const Align({
+  const new({
     super.key,
     required super.alignment,
     super.widthFactor,
@@ -147,7 +147,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.topCenter].
-  const Align.topCenter({
+  const new topCenter({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -156,7 +156,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.center].
-  const Align.center({
+  const new center({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -165,7 +165,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.bottomCenter].
-  const Align.bottomCenter({
+  const new bottomCenter({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -174,7 +174,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.topLeft].
-  const Align.topLeft({
+  const new topLeft({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -183,7 +183,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.centerLeft].
-  const Align.centerLeft({
+  const new centerLeft({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -192,7 +192,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.bottomLeft].
-  const Align.bottomLeft({
+  const new bottomLeft({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -201,7 +201,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.topRight].
-  const Align.topRight({
+  const new topRight({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -210,7 +210,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.centerRight].
-  const Align.centerRight({
+  const new centerRight({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -219,7 +219,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [Alignment.bottomRight].
-  const Align.bottomRight({
+  const new bottomRight({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -228,7 +228,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [AlignmentDirectional.topStart].
-  const Align.topStart({
+  const new topStart({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -237,7 +237,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [AlignmentDirectional.centerStart].
-  const Align.centerStart({
+  const new centerStart({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -246,7 +246,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [AlignmentDirectional.bottomStart].
-  const Align.bottomStart({
+  const new bottomStart({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -255,7 +255,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [AlignmentDirectional.topEnd].
-  const Align.topEnd({
+  const new topEnd({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -264,7 +264,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [AlignmentDirectional.centerEnd].
-  const Align.centerEnd({
+  const new centerEnd({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -273,7 +273,7 @@ class Align extends flutter.Align {
 
   /// Creates an alignment widget
   /// with alignment set to [AlignmentDirectional.bottomEnd].
-  const Align.bottomEnd({
+  const new bottomEnd({
     super.key,
     super.widthFactor,
     super.heightFactor,
@@ -302,6 +302,6 @@ class Align extends flutter.Align {
 class Center extends Align {
   /// Creates a widget that centers its child.
   @Deprecated("Use Align.center instead")
-  const Center({super.key, super.widthFactor, super.heightFactor, super.child})
+  const new({super.key, super.widthFactor, super.heightFactor, super.child})
     : super.center();
 }

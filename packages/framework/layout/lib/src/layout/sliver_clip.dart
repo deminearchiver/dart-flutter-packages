@@ -2,13 +2,14 @@ import 'package:layout/src/layout/flutter.dart';
 
 /// [SliverClip] clips its sliver child from its paintOrigin to its paintExtent.
 /// Also clips off any overlap if [clipOverlap] is `true`
-class SliverClip extends SingleChildRenderObjectWidget {
-  const SliverClip({super.key, this.clipOverlap = true, super.child});
+class const SliverClip({
+  super.key,
 
   /// Whether or not any overlap with previous slivers should be clipped
   /// default value is `true`
-  final bool clipOverlap;
-
+  final bool clipOverlap = true,
+  super.child,
+}) extends SingleChildRenderObjectWidget {
   @override
   RenderSliverClip createRenderObject(BuildContext context) =>
       RenderSliverClip(clipOverlap: clipOverlap);
@@ -19,11 +20,8 @@ class SliverClip extends SingleChildRenderObjectWidget {
   }
 }
 
-class RenderSliverClip extends RenderProxySliver {
-  RenderSliverClip({required this._clipOverlap});
-
-  bool _clipOverlap;
-
+class RenderSliverClip({required var bool _clipOverlap})
+    extends RenderProxySliver {
   /// Whether or not any overlap with previous slivers should be clipped
   /// default value is `true`
   bool get clipOverlap => _clipOverlap;

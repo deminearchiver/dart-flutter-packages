@@ -2,26 +2,16 @@ import 'dart:math' as math;
 
 import 'package:layout/src/layout/flutter.dart';
 
-class AligningFlow extends MultiChildRenderObjectWidget {
-  const AligningFlow({
-    super.key,
-    required this.direction,
-    this.alignment = .center,
-    this.mainAxisSizeFactor = 1.0,
-    this.spacing = 0.0,
-    this.textDirection,
-    required super.children,
-  }) : assert(spacing >= 0.0);
-
-  final Axis direction;
-
-  final Alignment alignment;
-
-  final double mainAxisSizeFactor;
-
-  final double spacing;
-
-  final TextDirection? textDirection;
+class const AligningFlow({
+  super.key,
+  required final Axis direction,
+  final Alignment alignment = .center,
+  final double mainAxisSizeFactor = 1.0,
+  final double spacing = 0.0,
+  final TextDirection? textDirection,
+  required super.children,
+}) extends MultiChildRenderObjectWidget {
+  this : assert(spacing >= 0.0);
 
   @override
   RenderAligningFlow createRenderObject(BuildContext context) => .new(
@@ -75,18 +65,12 @@ class AligningFlow extends MultiChildRenderObjectWidget {
   }
 }
 
-class FlowAlign extends ParentDataWidget<AligningFlowParentData> {
-  const FlowAlign({
-    super.key,
-    this.alignment,
-    this.textDirection,
-    required super.child,
-  });
-
-  final AlignmentGeometry? alignment;
-
-  final TextDirection? textDirection;
-
+class const FlowAlign({
+  super.key,
+  final AlignmentGeometry? alignment,
+  final TextDirection? textDirection,
+  required super.child,
+}) extends ParentDataWidget<AligningFlowParentData> {
   @override
   void applyParentData(RenderObject renderObject) {
     assert(renderObject.parentData is AligningFlowParentData);
@@ -151,35 +135,29 @@ class AligningFlowParentData extends ContainerBoxParentData<RenderBox> {
       defaultAlignment;
 }
 
-class RenderAligningFlow extends RenderBox
+class RenderAligningFlow({
+  required var Axis _direction,
+  var AlignmentGeometry _alignment = .center,
+  var double _mainAxisSizeFactor = 1.0,
+  var double _spacing = 0.0,
+  var TextDirection? _textDirection,
+  List<RenderBox>? children,
+}) extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, AligningFlowParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, AligningFlowParentData> {
-  RenderAligningFlow({
-    required this._direction,
-    this._alignment = .center,
-    this._mainAxisSizeFactor = 1.0,
-    this._spacing = 0.0,
-    this._textDirection,
-    List<RenderBox>? children,
-  }) : assert(_spacing >= 0.0) {
+  this : assert(_spacing >= 0.0) {
     addAll(children);
   }
 
-  Axis _direction;
-
   Axis get direction => _direction;
-
   set direction(Axis value) {
     if (_direction == value) return;
     _direction = value;
     markNeedsLayout();
   }
 
-  AlignmentGeometry _alignment;
-
   AlignmentGeometry get alignment => _alignment;
-
   set alignment(AlignmentGeometry value) {
     if (_alignment == value) return;
     _alignment = value;
@@ -187,30 +165,21 @@ class RenderAligningFlow extends RenderBox
     markNeedsLayout();
   }
 
-  double _mainAxisSizeFactor;
-
   double get mainAxisSizeFactor => _mainAxisSizeFactor;
-
   set mainAxisSizeFactor(double value) {
     if (_mainAxisSizeFactor == value) return;
     _mainAxisSizeFactor = value;
     markNeedsLayout();
   }
 
-  double _spacing;
-
   double get spacing => _spacing;
-
   set spacing(double value) {
     if (_spacing == value) return;
     _spacing = value;
     markNeedsLayout();
   }
 
-  TextDirection? _textDirection;
-
   TextDirection? get textDirection => _textDirection;
-
   set textDirection(TextDirection? value) {
     if (_textDirection == value) return;
     _textDirection = value;
@@ -219,7 +188,6 @@ class RenderAligningFlow extends RenderBox
   }
 
   Alignment? _resolvedAlignmentCache;
-
   Alignment get _resolvedAlignment =>
       _resolvedAlignmentCache ??= alignment.resolve(textDirection);
 

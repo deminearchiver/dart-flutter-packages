@@ -1,18 +1,11 @@
 import 'package:layout/src/layout/flutter.dart';
 
-abstract class ValueConstraints<
+abstract class const ValueConstraints<
   ValueType extends Object?,
   ConstraintType extends Constraints,
   ThisType extends ValueConstraints<ValueType, ConstraintType, ThisType>
->
+>(@override final ConstraintType parentConstraints, final ValueType value)
     with ProxyConstraints<ThisType> {
-  const ValueConstraints(this.parentConstraints, this.value);
-
-  final ValueType value;
-
-  @override
-  final ConstraintType parentConstraints;
-
   @override
   ThisType withParentConstraints(ConstraintType constraints);
 
@@ -31,21 +24,21 @@ abstract class ValueConstraints<
   int get hashCode => Object.hash(runtimeType, parentConstraints, value);
 }
 
-class ValueBoxConstraints<T extends Object?>
-    extends ValueConstraints<T, BoxConstraints, ValueBoxConstraints<T>>
+class const ValueBoxConstraints<T extends Object?>(
+  super.parentConstraints,
+  super.value,
+) extends ValueConstraints<T, BoxConstraints, ValueBoxConstraints<T>>
     with ProxyBoxConstraints<ValueBoxConstraints<T>> {
-  const ValueBoxConstraints(super.parentConstraints, super.value);
-
   @override
   ValueBoxConstraints<T> withParentConstraints(
     covariant BoxConstraints constraints,
   ) => ValueBoxConstraints<T>(constraints, value);
 }
 
-class ValueLayoutBuilder<T extends Object?>
-    extends ConstrainedLayoutBuilder<ValueBoxConstraints<T>> {
-  const ValueLayoutBuilder({super.key, required super.builder});
-
+class const ValueLayoutBuilder<T extends Object?>({
+  super.key,
+  required super.builder,
+}) extends ConstrainedLayoutBuilder<ValueBoxConstraints<T>> {
   @override
   RenderAbstractLayoutBuilderMixin<ValueBoxConstraints<T>, RenderBox>
   createRenderObject(BuildContext context) => _RenderValueLayoutBuilder<T>();

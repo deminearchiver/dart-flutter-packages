@@ -93,9 +93,7 @@ abstract final class ChildLayoutHelper {
 
 /// A strategy which helps layout a [RenderBox] child with the
 /// given set of [BoxConstraints].
-abstract class BoxChildLayoutStrategy {
-  const BoxChildLayoutStrategy();
-
+abstract class const BoxChildLayoutStrategy() {
   bool get affectsLayoutState;
 
   /// Returns the [Size] that the [RenderBox] would have if it were to
@@ -187,9 +185,7 @@ abstract class BoxChildLayoutStrategy {
   static const BoxChildLayoutStrategy wet = _BoxChildWetLayoutStrategy();
 }
 
-final class _BoxChildDryLayoutStrategy extends BoxChildLayoutStrategy {
-  const _BoxChildDryLayoutStrategy();
-
+final class const _BoxChildDryLayoutStrategy() extends BoxChildLayoutStrategy {
   @override
   bool get affectsLayoutState => false;
 
@@ -218,9 +214,7 @@ final class _BoxChildDryLayoutStrategy extends BoxChildLayoutStrategy {
   String toString() => "BoxChildLayoutStrategy.dry";
 }
 
-final class _BoxChildWetLayoutStrategy extends BoxChildLayoutStrategy {
-  const _BoxChildWetLayoutStrategy();
-
+final class const _BoxChildWetLayoutStrategy() extends BoxChildLayoutStrategy {
   @override
   bool get affectsLayoutState => true;
 
@@ -255,9 +249,7 @@ final class _BoxChildWetLayoutStrategy extends BoxChildLayoutStrategy {
   String toString() => "BoxChildLayoutStrategy.wet";
 }
 
-abstract class SliverChildLayoutStrategy {
-  const SliverChildLayoutStrategy();
-
+abstract class const SliverChildLayoutStrategy() {
   bool get affectsLayoutState;
 
   void layoutChild(RenderSliver child, SliverConstraints constraints);
@@ -270,9 +262,8 @@ abstract class SliverChildLayoutStrategy {
   static const SliverChildLayoutStrategy wet = _SliverChildWetLayoutStrategy();
 }
 
-final class _SliverChildWetLayoutStrategy extends SliverChildLayoutStrategy {
-  const _SliverChildWetLayoutStrategy();
-
+final class const _SliverChildWetLayoutStrategy()
+    extends SliverChildLayoutStrategy {
   @override
   bool get affectsLayoutState => true;
 

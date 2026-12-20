@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use_from_same_package
+
 import 'dart:math' as math;
 
 import 'package:layout/src/layout/flutter.dart';
@@ -68,81 +70,8 @@ import 'package:layout/src/layout/flutter.dart';
 ///  * [Flexible], to indicate children that should share the remaining room.
 ///  * [Wrap], for a widget that allows its children to wrap over multiple _runs_.
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
-class Flex extends MultiChildRenderObjectWidget {
-  /// Creates a flex layout.
-  ///
-  /// The [direction] is required.
-  ///
-  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
-  /// [textBaseline] must not be null.
-  ///
-  /// The [textDirection] argument defaults to the ambient [Directionality], if
-  /// any. If there is no ambient directionality, and a text direction is going
-  /// to be necessary to decide which direction to lay the children in or to
-  /// disambiguate `start` or `end` values for the main or cross axis
-  /// directions, the [textDirection] must not be null.
-  const Flex({
-    super.key,
-    required this.direction,
-    this.mainAxisAlignment = .start,
-    this.mainAxisSize = .max,
-    this.crossAxisAlignment = .center,
-    this.textDirection,
-    this.verticalDirection = .down,
-    this.textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
-    this.clipBehavior = .none,
-    this.spacing = 0.0,
-    super.children,
-  }) : assert(
-         crossAxisAlignment != .baseline || textBaseline != null,
-         "textBaseline is required if you specify the crossAxisAlignment with CrossAxisAlignment.baseline",
-       );
-
-  /// Creates a horizontal array of children.
-  ///
-  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
-  /// [textBaseline] must not be null.
-  ///
-  /// The [textDirection] argument defaults to the ambient [Directionality], if
-  /// any. If there is no ambient directionality, and a text direction is going
-  /// to be necessary to determine the layout order (which is always the case
-  /// unless the row has no children or only one child) or to disambiguate
-  /// `start` or `end` values for the [mainAxisAlignment], the [textDirection]
-  /// must not be null.
-  const factory Flex.horizontal({
-    Key? key,
-    MainAxisAlignment mainAxisAlignment,
-    MainAxisSize mainAxisSize,
-    CrossAxisAlignment crossAxisAlignment,
-    TextDirection? textDirection,
-    VerticalDirection verticalDirection,
-    TextBaseline?
-    textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
-    double spacing,
-    List<Widget> children,
-  }) = _Flex.horizontal;
-
-  /// Creates a vertical array of children.
-  ///
-  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
-  /// [textBaseline] must not be null.
-  ///
-  /// The [textDirection] argument defaults to the ambient [Directionality], if
-  /// any. If there is no ambient directionality, and a text direction is going
-  /// to be necessary to disambiguate `start` or `end` values for the
-  /// [crossAxisAlignment], the [textDirection] must not be null.
-  const factory Flex.vertical({
-    Key? key,
-    MainAxisAlignment mainAxisAlignment,
-    MainAxisSize mainAxisSize,
-    CrossAxisAlignment crossAxisAlignment,
-    TextDirection? textDirection,
-    VerticalDirection verticalDirection,
-    TextBaseline?
-    textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
-    double spacing,
-    List<Widget> children,
-  }) = _Flex.vertical;
+class const Flex({
+  super.key,
 
   /// The direction to use as the main axis.
   ///
@@ -150,14 +79,14 @@ class Flex extends MultiChildRenderObjectWidget {
   /// horizontal) or [Flex.vertical] (if it's vertical) instead of a [Flex], since that
   /// will be less verbose. (For [Flex.horizontal] and [Flex.vertical] this property is fixed to
   /// the appropriate axis.)
-  final Axis direction;
+  required final Axis direction,
 
   /// How the children should be placed along the main axis.
   ///
   /// For example, [MainAxisAlignment.start], the default, places the children
   /// at the start (i.e., the left for a [Flex.horizontal] or the top for a [Flex.vertical]) of the
   /// main axis.
-  final MainAxisAlignment mainAxisAlignment;
+  final MainAxisAlignment mainAxisAlignment = .start,
 
   /// How much space should be occupied in the main axis.
   ///
@@ -169,7 +98,7 @@ class Flex extends MultiChildRenderObjectWidget {
   /// [FlexFit.loose]), they will expand to consume all the available space and
   /// there will be no remaining free space to maximize or minimize, making this
   /// value irrelevant to the final layout.
-  final MainAxisSize mainAxisSize;
+  final MainAxisSize mainAxisSize = .max,
 
   /// How the children should be placed along the cross axis.
   ///
@@ -182,7 +111,7 @@ class Flex extends MultiChildRenderObjectWidget {
   /// have text with different font metrics, for example because they differ in
   /// [TextStyle.fontSize] or other [TextStyle] properties, or because
   /// they use different fonts due to being written in different scripts.
-  final CrossAxisAlignment crossAxisAlignment;
+  final CrossAxisAlignment crossAxisAlignment = .center,
 
   /// Determines the order to lay children out horizontally and how to interpret
   /// `start` and `end` in the horizontal direction.
@@ -211,7 +140,7 @@ class Flex extends MultiChildRenderObjectWidget {
   /// If the [direction] is [Axis.vertical], and the [crossAxisAlignment] is
   /// either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the
   /// [textDirection] (or the ambient [Directionality]) must not be null.
-  final TextDirection? textDirection;
+  final TextDirection? textDirection,
 
   /// Determines the order to lay children out vertically and how to interpret
   /// `start` and `end` in the vertical direction.
@@ -233,21 +162,84 @@ class Flex extends MultiChildRenderObjectWidget {
   /// If the [direction] is [Axis.horizontal], and the [crossAxisAlignment] is
   /// either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the
   /// [verticalDirection] must not be null.
-  final VerticalDirection verticalDirection;
+  final VerticalDirection verticalDirection = .down,
 
   /// If aligning items according to their baseline, which baseline to use.
   ///
   /// This must be set if using baseline alignment. There is no default because there is no
   /// way for the framework to know the correct baseline _a priori_.
-  final TextBaseline? textBaseline;
-
+  final TextBaseline?
+  textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
   /// {@macro flutter.material.Material.clipBehavior}
   ///
   /// Defaults to [Clip.none].
-  final Clip clipBehavior;
+  final Clip clipBehavior = .none,
 
   /// {@macro flutter.rendering.RenderFlex.spacing}
-  final double spacing;
+  final double spacing = 0.0,
+  super.children,
+}) extends MultiChildRenderObjectWidget {
+  /// Creates a flex layout.
+  ///
+  /// The [direction] is required.
+  ///
+  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
+  /// [textBaseline] must not be null.
+  ///
+  /// The [textDirection] argument defaults to the ambient [Directionality], if
+  /// any. If there is no ambient directionality, and a text direction is going
+  /// to be necessary to decide which direction to lay the children in or to
+  /// disambiguate `start` or `end` values for the main or cross axis
+  /// directions, the [textDirection] must not be null.
+  this
+    : assert(
+        crossAxisAlignment != .baseline || textBaseline != null,
+        "textBaseline is required if you specify the crossAxisAlignment with CrossAxisAlignment.baseline",
+      );
+
+  /// Creates a horizontal array of children.
+  ///
+  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
+  /// [textBaseline] must not be null.
+  ///
+  /// The [textDirection] argument defaults to the ambient [Directionality], if
+  /// any. If there is no ambient directionality, and a text direction is going
+  /// to be necessary to determine the layout order (which is always the case
+  /// unless the row has no children or only one child) or to disambiguate
+  /// `start` or `end` values for the [mainAxisAlignment], the [textDirection]
+  /// must not be null.
+  const factory horizontal({
+    Key? key,
+    MainAxisAlignment mainAxisAlignment,
+    MainAxisSize mainAxisSize,
+    CrossAxisAlignment crossAxisAlignment,
+    TextDirection? textDirection,
+    VerticalDirection verticalDirection,
+    TextBaseline? textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
+    double spacing,
+    List<Widget> children,
+  }) = Row;
+
+  /// Creates a vertical array of children.
+  ///
+  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
+  /// [textBaseline] must not be null.
+  ///
+  /// The [textDirection] argument defaults to the ambient [Directionality], if
+  /// any. If there is no ambient directionality, and a text direction is going
+  /// to be necessary to disambiguate `start` or `end` values for the
+  /// [crossAxisAlignment], the [textDirection] must not be null.
+  const factory vertical({
+    Key? key,
+    MainAxisAlignment mainAxisAlignment,
+    MainAxisSize mainAxisSize,
+    CrossAxisAlignment crossAxisAlignment,
+    TextDirection? textDirection,
+    VerticalDirection verticalDirection,
+    TextBaseline? textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
+    double spacing,
+    List<Widget> children,
+  }) = Column;
 
   bool get _needTextDirection => switch (direction) {
     .horizontal => true, // because it affects the layout order.
@@ -355,52 +347,6 @@ class Flex extends MultiChildRenderObjectWidget {
       )
       ..add(DoubleProperty("spacing", spacing, defaultValue: 0.0));
   }
-}
-
-class _Flex extends Flex {
-  /// Creates a horizontal array of children.
-  ///
-  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
-  /// [textBaseline] must not be null.
-  ///
-  /// The [textDirection] argument defaults to the ambient [Directionality], if
-  /// any. If there is no ambient directionality, and a text direction is going
-  /// to be necessary to determine the layout order (which is always the case
-  /// unless the row has no children or only one child) or to disambiguate
-  /// `start` or `end` values for the [mainAxisAlignment], the [textDirection]
-  /// must not be null.
-  const _Flex.horizontal({
-    super.key,
-    super.mainAxisAlignment,
-    super.mainAxisSize,
-    super.crossAxisAlignment,
-    super.textDirection,
-    super.verticalDirection,
-    super.textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
-    super.spacing,
-    super.children,
-  }) : super(direction: .horizontal);
-
-  /// Creates a vertical array of children.
-  ///
-  /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
-  /// [textBaseline] must not be null.
-  ///
-  /// The [textDirection] argument defaults to the ambient [Directionality], if
-  /// any. If there is no ambient directionality, and a text direction is going
-  /// to be necessary to disambiguate `start` or `end` values for the
-  /// [crossAxisAlignment], the [textDirection] must not be null.
-  const _Flex.vertical({
-    super.key,
-    super.mainAxisAlignment,
-    super.mainAxisSize,
-    super.crossAxisAlignment,
-    super.textDirection,
-    super.verticalDirection,
-    super.textBaseline,
-    super.spacing,
-    super.children,
-  }) : super(direction: .vertical);
 }
 
 /// A widget that displays its children in a horizontal array.
@@ -585,7 +531,17 @@ class _Flex extends Flex {
 ///    that may by sized smaller (leaving some remaining room unused).
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
 @Deprecated("Use Flex.horizontal instead")
-class Row extends Flex {
+class const Row({
+  super.key,
+  super.mainAxisAlignment,
+  super.mainAxisSize,
+  super.crossAxisAlignment,
+  super.textDirection,
+  super.verticalDirection,
+  super.textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
+  super.spacing,
+  super.children,
+}) extends Flex {
   /// Creates a horizontal array of children.
   ///
   /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
@@ -598,17 +554,7 @@ class Row extends Flex {
   /// `start` or `end` values for the [mainAxisAlignment], the [textDirection]
   /// must not be null.
   @Deprecated("Use Flex.horizontal instead")
-  const Row({
-    super.key,
-    super.mainAxisAlignment,
-    super.mainAxisSize,
-    super.crossAxisAlignment,
-    super.textDirection,
-    super.verticalDirection,
-    super.textBaseline, // NO DEFAULT: we don't know what the text's baseline should be
-    super.spacing,
-    super.children,
-  }) : super(direction: .horizontal);
+  this : super(direction: .horizontal);
 }
 
 /// A widget that displays its children in a vertical array.
@@ -777,7 +723,17 @@ class Row extends Flex {
 ///    use a [Column] inside a scrolling container.
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
 @Deprecated("Use Flex.vertical instead")
-class Column extends Flex {
+class const Column({
+  super.key,
+  super.mainAxisAlignment,
+  super.mainAxisSize,
+  super.crossAxisAlignment,
+  super.textDirection,
+  super.verticalDirection,
+  super.textBaseline,
+  super.spacing,
+  super.children,
+}) extends Flex {
   /// Creates a vertical array of children.
   ///
   /// If [crossAxisAlignment] is [CrossAxisAlignment.baseline], then
@@ -788,17 +744,7 @@ class Column extends Flex {
   /// to be necessary to disambiguate `start` or `end` values for the
   /// [crossAxisAlignment], the [textDirection] must not be null.
   @Deprecated("Use Flex.vertical instead")
-  const Column({
-    super.key,
-    super.mainAxisAlignment,
-    super.mainAxisSize,
-    super.crossAxisAlignment,
-    super.textDirection,
-    super.verticalDirection,
-    super.textBaseline,
-    super.spacing,
-    super.children,
-  }) : super(direction: .vertical);
+  this : super(direction: .vertical);
 }
 
 /// A widget that controls how a child of a [Flex] flexes.
@@ -830,34 +776,8 @@ class Column extends Flex {
 /// See also:
 ///
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
-class Flexible extends ParentDataWidget<FlexParentData> {
-  /// Creates a widget that controls how a child of a [Flex] flexes.
-  const Flexible({
-    super.key,
-    this.flex = 1.0,
-    required this.fit,
-    required super.child,
-  });
-
-  /// Creates a widget that expands a child of a [Flex] so that the child fills
-  /// the available space along the flex widget's main axis.
-  ///
-  /// The child can be at most as large as the available space (but is
-  /// allowed to be smaller).
-  const Flexible.loose({super.key, this.flex = 1.0, required super.child})
-    : fit = .loose;
-
-  /// Creates a widget that expands a child of a [Flex] so that the child fills
-  /// the available space along the flex widget's main axis.
-  ///
-  /// The child is forced to fill the available space.
-  const Flexible.tight({super.key, this.flex = 1.0, required super.child})
-    : fit = .tight;
-
-  /// Creates a flexible space to insert into a [Flex] widget.
-  const Flexible.space({super.key, this.flex = 1.0})
-    : fit = .tight,
-      super(child: const SizedBox.shrink());
+class const Flexible({
+  super.key,
 
   /// The flex factor to use for this child.
   ///
@@ -865,7 +785,7 @@ class Flexible extends ParentDataWidget<FlexParentData> {
   /// the amount of space the child can occupy in the main axis is determined by
   /// dividing the free space (after placing the inflexible children) according
   /// to the flex factors of the flexible children.
-  final double flex;
+  final double flex = 1.0,
 
   /// How a flexible child is inscribed into the available space.
   ///
@@ -874,7 +794,31 @@ class Flexible extends ParentDataWidget<FlexParentData> {
   /// [FlexFit.tight], the child is required to fill the available space. If the
   /// fit is [FlexFit.loose], the child can be at most as large as the available
   /// space (but is allowed to be smaller).
-  final FlexFit fit;
+  required final FlexFit fit,
+
+  required super.child,
+}) extends ParentDataWidget<FlexParentData> {
+  /// Creates a widget that controls how a child of a [Flex] flexes.
+  this;
+
+  /// Creates a widget that expands a child of a [Flex] so that the child fills
+  /// the available space along the flex widget's main axis.
+  ///
+  /// The child can be at most as large as the available space (but is
+  /// allowed to be smaller).
+  const new loose({Key? key, double flex = 1.0, required Widget child})
+    : this(key: key, flex: flex, fit: .loose, child: child);
+
+  /// Creates a widget that expands a child of a [Flex] so that the child fills
+  /// the available space along the flex widget's main axis.
+  ///
+  /// The child is forced to fill the available space.
+  const new tight({Key? key, double flex = 1.0, required Widget child})
+    : this(key: key, flex: flex, fit: .tight, child: child);
+
+  /// Creates a flexible space to insert into a [Flex] widget.
+  const new space({Key? key, double flex = 1.0})
+    : this.tight(key: key, flex: flex, child: const SizedBox.shrink());
 
   @override
   void applyParentData(RenderObject renderObject) {
@@ -946,11 +890,12 @@ class Flexible extends ParentDataWidget<FlexParentData> {
 ///  * [Spacer], a widget that takes up space proportional to its flex value.
 ///  * The [catalog of layout widgets](https://flutter.dev/widgets/layout/).
 @Deprecated("Use Flexible.tight instead")
-class Expanded extends Flexible {
+class const Expanded({super.key, super.flex, required super.child})
+    extends Flexible {
   /// Creates a widget that expands a child of a [Flex] so that the child fills
   /// the available space along the flex widget's main axis.
   @Deprecated("Use Flexible.tight instead")
-  const Expanded({super.key, super.flex, required super.child}) : super.tight();
+  this : super.tight();
 }
 
 /// Spacer creates an adjustable, empty spacer that can be used to tune the
@@ -985,18 +930,18 @@ class Expanded extends Flexible {
 ///
 ///  * [SizedBox], to create a box with a specific size and an optional child.
 @Deprecated("Use Flexible.space instead")
-class Spacer extends Flexible {
+class const Spacer({super.key, super.flex}) extends Flexible {
   /// Creates a flexible space to insert into a [Flex] widget.
   @Deprecated("Use Flexible.space instead")
-  const Spacer({super.key, super.flex}) : super.space();
+  this : super.space();
 }
 
 // A 2D vector that uses a [RenderFlex]'s main axis and cross axis as its first and second coordinate axes.
 // It represents the same vector as (double mainAxisExtent, double crossAxisExtent).
 extension type const _AxisSize._(Size _size) {
-  _AxisSize({required double mainAxisExtent, required double crossAxisExtent})
+  new({required double mainAxisExtent, required double crossAxisExtent})
     : this._(Size(mainAxisExtent, crossAxisExtent));
-  _AxisSize.fromSize({required Size size, required Axis direction})
+  new fromSize({required Size size, required Axis direction})
     : this._(_convert(size, direction));
 
   static const _AxisSize empty = _AxisSize._(Size.zero);
@@ -1032,17 +977,12 @@ extension type const _AxisSize._(Size _size) {
 // Baseline-aligned children contributes to the cross axis extent of a [RenderFlex]
 // differently from children with other [CrossAxisAlignment]s.
 extension type const _AscentDescent._(
-  (double ascent, double descent)? ascentDescent
+  (double ascent, double descent)? ascentDescent,
 ) {
-  factory _AscentDescent({
-    required double? baselineOffset,
-    required double crossSize,
-  }) {
-    return baselineOffset == null
-        ? none
-        : _AscentDescent._((baselineOffset, crossSize - baselineOffset));
-  }
-  static const _AscentDescent none = _AscentDescent._(null);
+  factory({required double? baselineOffset, required double crossSize}) =>
+      baselineOffset == null
+      ? none
+      : _AscentDescent._((baselineOffset, crossSize - baselineOffset));
 
   double? get baselineOffset => ascentDescent?.$1;
 
@@ -1057,33 +997,29 @@ extension type const _AscentDescent._(
         math.max(xDescent, yDescent),
       )),
   };
+
+  static const _AscentDescent none = _AscentDescent._(null);
 }
 
 typedef _ChildSizingFunction = double Function(RenderBox child, double extent);
 // typedef _NextChild = RenderBox? Function(RenderBox child);
 
-class _LayoutSizes {
-  _LayoutSizes({
-    required this.axisSize,
-    required this.baselineOffset,
-    required this.mainAxisFreeSpace,
-    required this.spacePerFlex,
-  }) : assert(spacePerFlex?.isFinite ?? true);
-
+class _LayoutSizes({
   // The final constrained _AxisSize of the RenderFlex.
-  final _AxisSize axisSize;
+  required final _AxisSize axisSize,
 
   // The free space along the main axis. If the value is positive, the free space
   // will be distributed according to the [MainAxisAlignment] specified. A
   // negative value indicates the RenderFlex overflows along the main axis.
-  final double mainAxisFreeSpace;
-
+  required final double? baselineOffset,
   // Null if the RenderFlex is not baseline aligned, or none of its children has
   // a valid baseline of the given [TextBaseline] type.
-  final double? baselineOffset;
+  required final double mainAxisFreeSpace,
 
   // The allocated space for flex children.
-  final double? spacePerFlex;
+  required final double? spacePerFlex,
+}) {
+  this : assert(spacePerFlex?.isFinite ?? true);
 }
 
 /// Parent data for use with [RenderFlex].
@@ -1158,18 +1094,17 @@ extension on MainAxisAlignment {
 }
 
 extension on CrossAxisAlignment {
-  double _getChildCrossAxisOffset(double freeSpace, bool flipped) {
-    // This method should not be used to position baseline-aligned children.
-    return switch (this) {
-      .stretch || .baseline => 0.0,
-      .start => flipped ? freeSpace : 0.0,
-      .center => freeSpace / 2.0,
-      .end => CrossAxisAlignment.start._getChildCrossAxisOffset(
-        freeSpace,
-        !flipped,
-      ),
-    };
-  }
+  // This method should not be used to position baseline-aligned children.
+  double _getChildCrossAxisOffset(double freeSpace, bool flipped) =>
+      switch (this) {
+        .stretch || .baseline => 0.0,
+        .start => flipped ? freeSpace : 0.0,
+        .center => freeSpace / 2.0,
+        .end => CrossAxisAlignment.start._getChildCrossAxisOffset(
+          freeSpace,
+          !flipped,
+        ),
+      };
 }
 
 /// Displays its children in a one-dimensional array.
@@ -1218,7 +1153,18 @@ extension on CrossAxisAlignment {
 /// See also:
 ///
 ///  * [Flex], the widget equivalent.
-class RenderFlex extends RenderBox
+class RenderFlex({
+  List<RenderBox>? children,
+  var Axis _direction = .horizontal,
+  var MainAxisSize _mainAxisSize = .max,
+  var MainAxisAlignment _mainAxisAlignment = .start,
+  var CrossAxisAlignment _crossAxisAlignment = .center,
+  var TextDirection? _textDirection,
+  var VerticalDirection _verticalDirection = .down,
+  var TextBaseline? _textBaseline,
+  var Clip _clipBehavior = .none,
+  var double _spacing = 0.0,
+}) extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, FlexParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, FlexParentData>,
@@ -1227,24 +1173,12 @@ class RenderFlex extends RenderBox
   ///
   /// By default, the flex layout is horizontal and children are aligned to the
   /// start of the main axis and the center of the cross axis.
-  RenderFlex({
-    List<RenderBox>? children,
-    this._direction = .horizontal,
-    this._mainAxisSize = .max,
-    this._mainAxisAlignment = .start,
-    this._crossAxisAlignment = .center,
-    this._textDirection,
-    this._verticalDirection = .down,
-    this._textBaseline,
-    this._clipBehavior = .none,
-    this._spacing = 0.0,
-  }) : assert(_spacing >= 0.0) {
+  this : assert(_spacing >= 0.0) {
     addAll(children);
   }
 
   /// The direction to use as the main axis.
   Axis get direction => _direction;
-  Axis _direction;
   set direction(Axis value) {
     if (_direction != value) {
       _direction = value;
@@ -1262,7 +1196,6 @@ class RenderFlex extends RenderBox
   /// either [MainAxisAlignment.start] or [MainAxisAlignment.end], then the
   /// [verticalDirection] must not be null.
   MainAxisAlignment get mainAxisAlignment => _mainAxisAlignment;
-  MainAxisAlignment _mainAxisAlignment;
   set mainAxisAlignment(MainAxisAlignment value) {
     if (_mainAxisAlignment != value) {
       _mainAxisAlignment = value;
@@ -1281,7 +1214,6 @@ class RenderFlex extends RenderBox
   /// there will be no remaining free space to maximize or minimize, making this
   /// value irrelevant to the final layout.
   MainAxisSize get mainAxisSize => _mainAxisSize;
-  MainAxisSize _mainAxisSize;
   set mainAxisSize(MainAxisSize value) {
     if (_mainAxisSize != value) {
       _mainAxisSize = value;
@@ -1299,7 +1231,6 @@ class RenderFlex extends RenderBox
   /// either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the
   /// [textDirection] must not be null.
   CrossAxisAlignment get crossAxisAlignment => _crossAxisAlignment;
-  CrossAxisAlignment _crossAxisAlignment;
   set crossAxisAlignment(CrossAxisAlignment value) {
     if (_crossAxisAlignment != value) {
       _crossAxisAlignment = value;
@@ -1328,7 +1259,6 @@ class RenderFlex extends RenderBox
   /// either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the
   /// [textDirection] must not be null.
   TextDirection? get textDirection => _textDirection;
-  TextDirection? _textDirection;
   set textDirection(TextDirection? value) {
     if (_textDirection != value) {
       _textDirection = value;
@@ -1355,7 +1285,6 @@ class RenderFlex extends RenderBox
   /// either [CrossAxisAlignment.start] or [CrossAxisAlignment.end], then the
   /// [verticalDirection] must not be null.
   VerticalDirection get verticalDirection => _verticalDirection;
-  VerticalDirection _verticalDirection;
   set verticalDirection(VerticalDirection value) {
     if (_verticalDirection != value) {
       _verticalDirection = value;
@@ -1367,7 +1296,6 @@ class RenderFlex extends RenderBox
   ///
   /// Must not be null if [crossAxisAlignment] is [CrossAxisAlignment.baseline].
   TextBaseline? get textBaseline => _textBaseline;
-  TextBaseline? _textBaseline;
   set textBaseline(TextBaseline? value) {
     assert(_crossAxisAlignment != .baseline || value != null);
     if (_textBaseline != value) {
@@ -1427,7 +1355,6 @@ class RenderFlex extends RenderBox
   ///
   /// Defaults to [Clip.none].
   Clip get clipBehavior => _clipBehavior;
-  Clip _clipBehavior = Clip.none;
   set clipBehavior(Clip value) {
     if (value != _clipBehavior) {
       _clipBehavior = value;
@@ -1490,7 +1417,6 @@ class RenderFlex extends RenderBox
   /// Defaults to 0.0.
   /// {@endtemplate}
   double get spacing => _spacing;
-  double _spacing;
   set spacing(double value) {
     if (_spacing == value) {
       return;
