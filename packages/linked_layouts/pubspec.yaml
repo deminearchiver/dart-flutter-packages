@@ -5,7 +5,6 @@ homepage: https://github.com/deminearchiver/dart-flutter-packages
 repository: https://github.com/deminearchiver/dart-flutter-packages/tree/main/packages/linked_layouts
 issue_tracker: https://github.com/deminearchiver/dart-flutter-packages/issues
 topics: [layout, leader, follower, link]
-resolution: workspace
 
 environment:
   sdk: ^3.13.0

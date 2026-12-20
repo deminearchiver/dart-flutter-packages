@@ -9,7 +9,6 @@ workspace:
   - packages/framework
   - packages/harfbuzz/harfbuzz_ffi
   - packages/icons
-  - packages/linked_layouts
   - packages/touch_targets
 
 # This is needed for the VSCode extension to identify Flutter properly
