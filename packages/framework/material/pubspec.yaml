@@ -38,7 +38,6 @@ dependencies:
   meta: ^1.19.0
   motor: ^2.0.0
   nested: ^1.0.0
-  touch_targets: ^0.5.0
 
 dev_dependencies:
   # SDK dependencies

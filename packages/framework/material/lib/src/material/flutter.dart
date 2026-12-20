@@ -81,7 +81,6 @@ export 'package:layout/layout.dart';
 // Third-party packages
 export 'package:meta/meta.dart';
 export 'package:motor/motor.dart';
-export 'package:touch_targets/touch_targets.dart';
 
 // Own exports
 export 'package:material/material.dart';
