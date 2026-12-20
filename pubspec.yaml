@@ -11,7 +11,6 @@ workspace:
   - packages/icons
   - packages/linked_layouts
   - packages/touch_targets
-  - packages/woff2/woff
   - packages/woff2/woff2_ffi
   - packages/woff2/woff2_flutter
 
