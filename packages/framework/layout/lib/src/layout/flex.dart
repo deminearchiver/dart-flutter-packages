@@ -941,17 +941,12 @@ class const Spacer({super.key, super.flex}) extends Flexible {
 extension type const _AxisSize._(Size _size) {
   new({required double mainAxisExtent, required double crossAxisExtent})
     : this._(Size(mainAxisExtent, crossAxisExtent));
+
   new fromSize({required Size size, required Axis direction})
     : this._(_convert(size, direction));
 
-  static const _AxisSize empty = _AxisSize._(Size.zero);
-
-  static Size _convert(Size size, Axis direction) => switch (direction) {
-    .horizontal => size,
-    .vertical => size.flipped,
-  };
-
   double get mainAxisExtent => _size.width;
+
   double get crossAxisExtent => _size.height;
 
   Size toSize(Axis direction) => _convert(_size, direction);
@@ -961,15 +956,22 @@ extension type const _AxisSize._(Size _size) {
       .horizontal => constraints,
       .vertical => constraints.flipped,
     };
-    return _AxisSize._(effectiveConstraints.constrain(_size));
+    return ._(effectiveConstraints.constrain(_size));
   }
 
-  _AxisSize operator +(_AxisSize other) => _AxisSize._(
+  _AxisSize operator +(_AxisSize other) => ._(
     Size(
       _size.width + other._size.width,
       math.max(_size.height, other._size.height),
     ),
   );
+
+  static const empty = _AxisSize._(.zero);
+
+  static Size _convert(Size size, Axis direction) => switch (direction) {
+    .horizontal => size,
+    .vertical => size.flipped,
+  };
 }
 
 // The ascent and descent of a baseline-aligned child.
@@ -992,17 +994,13 @@ extension type const _AscentDescent._(
       (final double xAscent, final double xDescent),
       (final double yAscent, final double yDescent),
     ) =>
-      _AscentDescent._((
-        math.max(xAscent, yAscent),
-        math.max(xDescent, yDescent),
-      )),
+      ._((math.max(xAscent, yAscent), math.max(xDescent, yDescent))),
   };
 
-  static const _AscentDescent none = _AscentDescent._(null);
+  static const none = _AscentDescent._(null);
 }
 
 typedef _ChildSizingFunction = double Function(RenderBox child, double extent);
-// typedef _NextChild = RenderBox? Function(RenderBox child);
 
 class _LayoutSizes({
   // The final constrained _AxisSize of the RenderFlex.
@@ -1012,6 +1010,7 @@ class _LayoutSizes({
   // will be distributed according to the [MainAxisAlignment] specified. A
   // negative value indicates the RenderFlex overflows along the main axis.
   required final double? baselineOffset,
+
   // Null if the RenderFlex is not baseline aligned, or none of its children has
   // a valid baseline of the given [TextBaseline] type.
   required final double mainAxisFreeSpace,
@@ -1042,10 +1041,7 @@ class FlexParentData extends ContainerBoxParentData<RenderBox> {
   FlexFit? fit;
 
   @override
-  String toString() =>
-      "${super.toString()}; "
-      "flex=${flex?.toStringAsFixed(1)}; "
-      "fit=$fit";
+  String toString() => "${super.toString()}; flex=$flex; fit=$fit";
 }
 
 extension on MainAxisAlignment {
@@ -1078,7 +1074,6 @@ extension on MainAxisAlignment {
           flipped,
           spacing,
         ),
-
       .center => (freeSpace / 2.0, spacing),
       .spaceBetween => (0.0, freeSpace / (itemCount - 1) + spacing),
       .spaceAround => (
@@ -1451,10 +1446,10 @@ class RenderFlex({
         child != null;
         child = childAfter(child)
       ) {
-        final double flex = _getFlex(child);
+        final flex = _getFlex(child);
         totalFlex += flex;
         if (flex > 0.0) {
-          final double flexFraction = childSize(child, extent) / flex;
+          final flexFraction = childSize(child, extent) / flex;
           maxFlexFractionSoFar = math.max(maxFlexFractionSoFar, flexFraction);
         } else {
           inflexibleSpace += childSize(child, extent);
@@ -1472,7 +1467,7 @@ class RenderFlex({
       };
 
       Size layoutChild(RenderBox child, BoxConstraints constraints) {
-        final double mainAxisSizeFromConstraints = isHorizontal
+        final mainAxisSizeFromConstraints = isHorizontal
             ? constraints.maxWidth
             : constraints.maxHeight;
         // A infinite mainAxisSizeFromConstraints means this child is flexible (or extent is double.infinity).
@@ -1480,11 +1475,11 @@ class RenderFlex({
           (_getFlex(child) != 0.0 && extent.isFinite) ==
               mainAxisSizeFromConstraints.isFinite,
         );
-        final double maxMainAxisSize = mainAxisSizeFromConstraints.isFinite
+        final maxMainAxisSize = mainAxisSizeFromConstraints.isFinite
             ? mainAxisSizeFromConstraints
             : (isHorizontal
-                  ? child.getMaxIntrinsicWidth(double.infinity)
-                  : child.getMaxIntrinsicHeight(double.infinity));
+                  ? child.getMaxIntrinsicWidth(.infinity)
+                  : child.getMaxIntrinsicHeight(.infinity));
         return isHorizontal
             ? Size(maxMainAxisSize, childSize(child, maxMainAxisSize))
             : Size(childSize(child, maxMainAxisSize), maxMainAxisSize);
@@ -1535,11 +1530,15 @@ class RenderFlex({
         .vertical => defaultComputeDistanceToFirstActualBaseline(baseline),
       };
 
-  static double _getFlex(RenderBox child) =>
-      (child.parentData! as FlexParentData).flex ?? 0.0;
+  static double _getFlex(RenderBox child) {
+    final childParentData = child.parentData! as FlexParentData;
+    return childParentData.flex ?? 0.0;
+  }
 
-  static FlexFit _getFit(RenderBox child) =>
-      (child.parentData! as FlexParentData).fit ?? .tight;
+  static FlexFit _getFit(RenderBox child) {
+    final childParentData = child.parentData! as FlexParentData;
+    return childParentData.fit ?? .tight;
+  }
 
   bool get _isBaselineAligned => switch (crossAxisAlignment) {
     .baseline => switch (direction) {
@@ -1597,12 +1596,12 @@ class RenderFlex({
     return switch (_direction) {
       .horizontal =>
         fillCrossAxis
-            ? BoxConstraints.tightFor(height: constraints.maxHeight)
-            : BoxConstraints(maxHeight: constraints.maxHeight),
+            ? .tightFor(height: constraints.maxHeight)
+            : .new(maxHeight: constraints.maxHeight),
       .vertical =>
         fillCrossAxis
-            ? BoxConstraints.tightFor(width: constraints.maxWidth)
-            : BoxConstraints(maxWidth: constraints.maxWidth),
+            ? .tightFor(width: constraints.maxWidth)
+            : .new(maxWidth: constraints.maxWidth),
     };
   }
 
@@ -1677,7 +1676,6 @@ class RenderFlex({
     // The key insight: the actual method uses childParentData.offset.dy, so we need to simulate that
 
     final nonFlexConstraints = _constraintsForNonFlexChild(constraints);
-
     BoxConstraints constraintsForChild(RenderBox child) {
       final spacePerFlex = sizes.spacePerFlex;
       final double flex;
@@ -1752,7 +1750,6 @@ class RenderFlex({
     // We must mimic defaultComputeDistanceToFirstActualBaseline which walks children
     // in child-list order (not painting order) but uses actual offsets.
     final nonFlexConstraints = _constraintsForNonFlexChild(constraints);
-
     BoxConstraints constraintsForChild(RenderBox child) {
       final spacePerFlex = sizes.spacePerFlex;
       final double flex;
@@ -1813,8 +1810,9 @@ class RenderFlex({
     }());
     if (constraintsError != null) {
       assert(debugCannotComputeDryLayout(error: constraintsError));
-      return Size.zero;
+      return .zero;
     }
+
     return _computeSizes(
       constraints: constraints,
       layoutChild: ChildLayoutHelper.dryLayoutChild,
@@ -1886,7 +1884,7 @@ class RenderFlex({
           } else {
             return true;
           }
-          result = FlutterError.fromParts(<DiagnosticsNode>[
+          result = .fromParts([
             error,
             message,
             ErrorDescription(
@@ -1907,12 +1905,12 @@ class RenderFlex({
             ),
             describeForError(
               "The affected RenderFlex is",
-              style: DiagnosticsTreeStyle.errorProperty,
+              style: .errorProperty,
             ),
             DiagnosticsProperty<dynamic>(
               "The creator information is set to",
               debugCreator,
-              style: DiagnosticsTreeStyle.errorProperty,
+              style: .errorProperty,
             ),
             ...addendum,
             ErrorDescription(
@@ -1944,7 +1942,7 @@ class RenderFlex({
     final textBaseline = _isBaselineAligned
         ? (this.textBaseline ??
               (throw FlutterError(
-                'To use CrossAxisAlignment.baseline, you must also specify which baseline to use using the "textBaseline" argument.',
+                "To use CrossAxisAlignment.baseline, you must also specify which baseline to use using the \"textBaseline\" argument.",
               )))
         : null;
 
@@ -2023,7 +2021,7 @@ class RenderFlex({
     // The overall height of baseline-aligned children contributes to the cross axis extent.
     accumulatedSize += switch (accumulatedAscentDescent) {
       null => .empty,
-      (final double ascent, final double descent) => _AxisSize(
+      (final double ascent, final double descent) => .new(
         mainAxisExtent: 0.0,
         crossAxisExtent: ascent + descent,
       ),
@@ -2038,7 +2036,7 @@ class RenderFlex({
       mainAxisExtent: idealMainSize,
       crossAxisExtent: accumulatedSize.crossAxisExtent,
     ).applyConstraints(constraints, direction);
-    return _LayoutSizes(
+    return .new(
       axisSize: constrainedSize,
       mainAxisFreeSpace:
           constrainedSize.mainAxisExtent - accumulatedSize.mainAxisExtent,
@@ -2179,9 +2177,9 @@ class RenderFlex({
       // Simulate a child rect that overflows by the right amount. This child
       // rect is never used for drawing, just for determining the overflow
       // location and amount.
-      final overflowChildRect = switch (_direction) {
-        .horizontal => Rect.fromLTWH(0.0, 0.0, size.width + _overflow, 0.0),
-        .vertical => Rect.fromLTWH(0.0, 0.0, 0.0, size.height + _overflow),
+      final Rect overflowChildRect = switch (_direction) {
+        .horizontal => .fromLTWH(0.0, 0.0, size.width + _overflow, 0.0),
+        .vertical => .fromLTWH(0.0, 0.0, 0.0, size.height + _overflow),
       };
       paintOverflowIndicator(
         context,
