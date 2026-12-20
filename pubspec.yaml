@@ -8,10 +8,7 @@ environment:
 workspace:
   - packages/framework
   - packages/harfbuzz/harfbuzz_ffi
-  - packages/icons/google_symbols_icons
-  - packages/icons/icongen
-  - packages/icons/icongen_tools
-  - packages/icons/luminous_symbols_icons
+  - packages/icons
   - packages/linked_layouts
   - packages/material_3p
   - packages/touch_targets
