@@ -1,3 +1,9 @@
+## Unreleased
+
+- Internal changes were made to the package's [Pub workspaces](https://dart.dev/tools/pub/workspaces).
+  - This package has been detached from the root workspace.
+  - This package now creates its own workspace environment, allowing for independent dependency upgrades and faster development cycle overall.
+
 ## 0.6.8
 
 - Upgraded `material_ui` dependency constraint to support `material_ui:1.14.x`.

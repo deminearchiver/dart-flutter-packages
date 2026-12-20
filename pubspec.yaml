@@ -10,7 +10,6 @@ workspace:
   - packages/harfbuzz/harfbuzz_ffi
   - packages/icons
   - packages/linked_layouts
-  - packages/material_3p
   - packages/touch_targets
   - packages/woff2/woff
   - packages/woff2/woff2_ffi
