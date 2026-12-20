@@ -6,8 +6,7 @@ environment:
   flutter: ">=3.47.0"
 
 workspace:
-  - packages/framework/layout
-  - packages/framework/material
+  - packages/framework
   - packages/harfbuzz/harfbuzz_ffi
   - packages/icons/google_symbols_icons
   - packages/icons/icongen
