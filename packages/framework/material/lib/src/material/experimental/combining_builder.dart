@@ -1,30 +1,65 @@
 import 'package:material/src/material/flutter.dart';
 
-@Deprecated("Use Nested instead.")
-class CombiningBuilder extends SingleChildStatelessWidget {
-  @Deprecated("Use Nested instead.")
-  const CombiningBuilder({
-    super.key,
-    this.useOuterContext = false,
-    required this.builders,
-    super.child,
-  });
+const _kWidgetInspectorEnabled = kDebugMode;
 
-  final bool useOuterContext;
+typedef CombinedWidgetBuilder = Widget Function(
+  BuildContext context,
+  Widget child,
+);
 
-  final List<Widget Function(BuildContext context, Widget child)> builders;
+class const CombiningBuilder({
+  super.key,
+
+  required final bool useOuterContext,
+
+  required final List<CombinedWidgetBuilder> builders,
+
+  /// The child widget to pass to the last of [builders].
+  required final Widget child,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    var result = child;
+    if (useOuterContext) {
+      for (var i = builders.length - 1; i >= 0; i--) {
+        result = builders[i](context, result);
+      }
+    } else {
+      for (var i = builders.length - 1; i >= 0; i--) {
+        result = _CombinedBuilder(builder: builders[i], child: result);
+        if (_kWidgetInspectorEnabled) {
+          result = DisableWidgetInspectorScope(child: result);
+        }
+      }
+    }
+    return result;
+  }
 
   @override
-  Widget buildWithChild(BuildContext context, Widget? child) => Nested(
-    children: [
-      for (final builder in builders)
-        SingleChildBuilder(
-          builder: (innerContext, child) => builder(
-            useOuterContext ? context : innerContext,
-            child ?? const SizedBox.shrink(),
-          ),
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(
+        FlagProperty(
+          "useOuterContext",
+          value: useOuterContext,
+          ifTrue: "using outer context",
+          ifFalse: "using inner context",
         ),
-    ],
-    child: child,
-  );
+      )
+      ..add(IterableProperty<CombinedWidgetBuilder>("builders", builders));
+  }
+}
+
+class const _CombinedBuilder({
+  required final CombinedWidgetBuilder builder,
+  required final Widget child,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final result = builder(context, child);
+    return _kWidgetInspectorEnabled
+        ? EnableWidgetInspectorScope(child: result)
+        : result;
+  }
 }
