@@ -34,6 +34,9 @@ class const CombiningBuilder({
   /// The widget passed to the innermost builder in [builders].
   required final Widget child,
 }) extends StatelessWidget {
+  /// Creates a widget that composes [builders] around [child].
+  this;
+
   @override
   Widget build(BuildContext context) {
     var result = child;
