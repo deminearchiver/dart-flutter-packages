@@ -7,7 +7,9 @@
   - Adjust chroma calculation in ColorSpec2025 for yellow hues at tone 99. ([`1a34bd2`](https://github.com/material-foundation/material-color-utilities/commit/1a34bd2d696a5dd669beca679546ad72209d0937))
   - Updated PrimaryContainer color calculation for Expressive dark mode. ([`ec7c4da`](https://github.com/material-foundation/material-color-utilities/commit/ec7c4da3e0774264275377cd6b7687474bad577a))
   - Fixed an upstream issue of `AndroidDynamicColors.clockSecond` and `AndroidDynamicColors.weatherTemp` having a medium contrast of `70`, when it should've been `7`.
-  - Added `surfaceEffect0`, `surfaceEffect1`, `surfaceEffect2`, `surfaceEffect3`,`surfaceEffect0Fallback` color roles representing translucent surfaces with background effects to `AndroidDynamicColors`.
+  - Added `surfaceEffect0`, `surfaceEffect1`, `surfaceEffect2`, `surfaceEffect3`, `surfaceEffect4`, and `surfaceEffect0Fallback` color roles representing translucent surfaces with background effects to `AndroidDynamicColors`.
+  - Added `genWidget` color role for Generative UX widgets to `AndroidDynamicColors`.
+  - Added documentation comments to all color roles in `AndroidDynamicColors`.
   - Added `SchemeClock` and `SchemeClockVibrant` to the `android_color_utilities` library.
   - Added `Cam16.getInt()` and `Cam16.getIntInViewingConditions()` to the `material_color_utilities` library.
   - Added support for energy color generation via the new `EnergyColors` utility. Implementation is experimental as it is based on an internal version of the upstream library.

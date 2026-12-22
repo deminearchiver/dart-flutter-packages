@@ -1,5 +1,3 @@
-// ignore_for_file: recursive_getters
-
 import 'package:libmonet/material_color_utilities.dart';
 
 final _androidDynamicColors = AndroidDynamicColors._();
@@ -13,7 +11,7 @@ final class AndroidDynamicColors._() {
 
   // CLOCK COLORS
 
-  /// Background color recommended for most Android widgets.
+  /// Widget background color.
   late final DynamicColor widgetBackground = .custom(
     name: "widget_background",
     palette: (scheme) => scheme.secondaryPalette,
@@ -21,7 +19,7 @@ final class AndroidDynamicColors._() {
     isBackground: true,
   );
 
-  /// Clock hour color
+  /// Clock Hour color.
   late final DynamicColor clockHour = .custom(
     name: "clock_hour",
     palette: (scheme) =>
@@ -39,7 +37,7 @@ final class AndroidDynamicColors._() {
     ),
   );
 
-  /// Clock minute color
+  /// Clock Minute color.
   late final DynamicColor clockMinute = .custom(
     name: "clock_minute",
     palette: (scheme) => scheme.primaryPalette,
@@ -49,7 +47,7 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(6.5, 6.5, 10.0, 15.0),
   );
 
-  /// Clock second color
+  /// Clock Second color.
   late final DynamicColor clockSecond = .custom(
     name: "clock_second",
     palette: (scheme) => scheme.tertiaryPalette,
@@ -59,7 +57,7 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(5.0, 5.0, 7.0, 11.0),
   );
 
-  /// Weather temperature color
+  /// Weather Temp color.
   late final DynamicColor weatherTemp = .custom(
     name: "weather_temp",
     palette: (scheme) => scheme.primaryPalette,
@@ -71,7 +69,7 @@ final class AndroidDynamicColors._() {
 
   // THEME APP ICONS
 
-  /// Background color of monochrome launcher icons containers.
+  /// Theme App color.
   late final DynamicColor themeApp = .custom(
     name: "theme_app",
     palette: (scheme) =>
@@ -98,7 +96,7 @@ final class AndroidDynamicColors._() {
     isBackground: true,
   );
 
-  /// Tint color that gets applied to monochrome launcher icons.
+  /// On Theme App color.
   late final DynamicColor onThemeApp = .custom(
     name: "on_theme_app",
     palette: (scheme) => scheme.primaryPalette,
@@ -108,7 +106,7 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(7.0, 7.0, 11.0, 21.0),
   );
 
-  /// App suggestion ring color.
+  /// Theme App Ring color.
   late final DynamicColor themeAppRing = .custom(
     name: "theme_app_ring",
     palette: (scheme) => scheme.primaryPalette,
@@ -122,12 +120,11 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(1.8, 1.8, 3.0, 4.5),
   );
 
-  /// App notification badge color.
+  /// Theme Notif color.
   late final DynamicColor themeNotif = .custom(
     name: "theme_notif",
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) => _tMinC(scheme.tertiaryPalette, 80.0, 93.0),
-    isBackground: false,
     background: (_) => themeAppRing,
     contrastCurve: (_) => const ContrastCurve(1.0, 1.0, 1.0, 1.0),
     toneDeltaPair: (_) => ToneDeltaPair(
@@ -141,10 +138,7 @@ final class AndroidDynamicColors._() {
 
   // SUPER G COLORS
 
-  /// One of the colors used in the Super G logo.
-  /// Super G is the internal name of the multicolored Google "G" logomark.
-  ///
-  /// This color maps to the red part of the logo.
+  /// Brand A color.
   late final DynamicColor brandA = .custom(
     name: "brand_a",
     palette: (scheme) => scheme.primaryPalette,
@@ -155,10 +149,7 @@ final class AndroidDynamicColors._() {
         : const ContrastCurve(6.0, 6.0, 9.0, 12.0),
   );
 
-  /// One of the colors used in the Super G logo.
-  /// Super G is the internal name of the multicolored Google "G" logomark.
-  ///
-  /// This color maps to the yellow part of the logo.
+  /// Brand B color.
   late final DynamicColor brandB = .custom(
     name: "brand_b",
     palette: (scheme) => scheme.secondaryPalette,
@@ -169,10 +160,7 @@ final class AndroidDynamicColors._() {
         : const ContrastCurve(2.0, 2.0, 3.0, 4.5),
   );
 
-  /// One of the colors used in the Super G logo.
-  /// Super G is the internal name of the multicolored Google "G" logomark.
-  ///
-  /// This color maps to the green part of the logo.
+  /// Brand C color.
   late final DynamicColor brandC = .custom(
     name: "brand_c",
     palette: (scheme) => scheme.primaryPalette,
@@ -183,10 +171,7 @@ final class AndroidDynamicColors._() {
         : const ContrastCurve(4.0, 4.0, 7.0, 8.0),
   );
 
-  /// One of the colors used in the Super G logo.
-  /// Super G is the internal name of the multicolored Google "G" logomark.
-  ///
-  /// This color maps to the blue part of the logo.
+  /// Brand D color.
   late final DynamicColor brandD = .custom(
     name: "brand_d",
     palette: (scheme) => scheme.tertiaryPalette,
@@ -199,6 +184,7 @@ final class AndroidDynamicColors._() {
 
   // QUICK SETTING TILES
 
+  /// Under Surface color.
   late final DynamicColor underSurface = .custom(
     name: "under_surface",
     palette: (scheme) => scheme.primaryPalette,
@@ -206,6 +192,7 @@ final class AndroidDynamicColors._() {
     isBackground: true,
   );
 
+  /// Shade Active color.
   late final DynamicColor shadeActive = .custom(
     name: "shade_active",
     palette: (scheme) => scheme.primaryPalette,
@@ -222,6 +209,7 @@ final class AndroidDynamicColors._() {
     ),
   );
 
+  /// On Shade Active color.
   late final DynamicColor onShadeActive = .custom(
     name: "on_shade_active",
     palette: (scheme) => scheme.primaryPalette,
@@ -238,6 +226,7 @@ final class AndroidDynamicColors._() {
     ),
   );
 
+  /// On Shade Active Variant color.
   late final DynamicColor onShadeActiveVariant = .custom(
     name: "on_shade_active_variant",
     palette: (scheme) => scheme.primaryPalette,
@@ -247,6 +236,7 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(4.5, 4.5, 7.0, 11.0),
   );
 
+  /// Shade Inactive color.
   late final DynamicColor shadeInactive = .custom(
     name: "shade_inactive",
     palette: (scheme) => scheme.neutralPalette,
@@ -263,6 +253,7 @@ final class AndroidDynamicColors._() {
     ),
   );
 
+  /// On Shade Inactive color.
   late final DynamicColor onShadeInactive = .custom(
     name: "on_shade_inactive",
     palette: (scheme) => scheme.neutralVariantPalette,
@@ -279,6 +270,7 @@ final class AndroidDynamicColors._() {
     ),
   );
 
+  /// On Shade Inactive Variant color.
   late final DynamicColor onShadeInactiveVariant = .custom(
     name: "on_shade_inactive_variant",
     palette: (scheme) => scheme.neutralVariantPalette,
@@ -288,6 +280,7 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(4.5, 4.5, 7.0, 11.0),
   );
 
+  /// Shade Disabled color.
   late final DynamicColor shadeDisabled = .custom(
     name: "shade_disabled",
     palette: (scheme) => scheme.neutralPalette,
@@ -297,6 +290,7 @@ final class AndroidDynamicColors._() {
     contrastCurve: (_) => const ContrastCurve(1.0, 1.0, 1.0, 1.0),
   );
 
+  /// Overview Background color.
   late final DynamicColor overviewBackground = .custom(
     name: "overview_background",
     palette: (scheme) => scheme.neutralVariantPalette,
@@ -304,42 +298,64 @@ final class AndroidDynamicColors._() {
     isBackground: true,
   );
 
+  /// Surface Effect0 color.
   late final DynamicColor surfaceEffect0 = .custom(
     name: "surface_effect_0",
-    palette: (s) => s.primaryPalette,
-    tone: (s) => s.isDark ? 20.0 : 90.0,
+    palette: (scheme) => scheme.primaryPalette,
+    tone: (scheme) => scheme.isDark ? 20.0 : 90.0,
     isBackground: true,
-    opacity: (s) => .5,
+    opacity: (_) => 0.5,
   );
 
+  /// Surface Effect1 color.
   late final DynamicColor surfaceEffect1 = .custom(
     name: "surface_effect_1",
-    palette: (s) => s.neutralPalette,
-    tone: (s) => s.isDark ? 6.0 : 98.0,
+    palette: (scheme) => scheme.neutralPalette,
+    tone: (scheme) => scheme.isDark ? 6.0 : 98.0,
     isBackground: true,
-    opacity: (s) => .54,
+    opacity: (_) => 0.54,
   );
 
+  /// Surface Effect2 color.
   late final DynamicColor surfaceEffect2 = .custom(
     name: "surface_effect_2",
-    palette: (s) => s.primaryPalette,
-    tone: (s) => s.isDark ? 90.0 : 100.0,
+    palette: (scheme) => scheme.primaryPalette,
+    tone: (scheme) => scheme.isDark ? 90.0 : 100.0,
     isBackground: true,
-    opacity: (s) => s.isDark ? .15 : .32,
+    opacity: (scheme) => scheme.isDark ? 0.15 : 0.32,
   );
 
+  /// Surface Effect3 color.
   late final DynamicColor surfaceEffect3 = .custom(
     name: "surface_effect_3",
-    palette: (s) => s.primaryPalette,
-    tone: (s) => s.isDark ? 90.0 : 40.0,
+    palette: (scheme) => scheme.primaryPalette,
+    tone: (scheme) => scheme.isDark ? 90.0 : 40.0,
     isBackground: true,
-    opacity: (s) => s.isDark ? .10 : .15,
+    opacity: (scheme) => scheme.isDark ? 0.10 : 0.15,
   );
 
+  /// Surface Effect0 Fallback color.
   late final DynamicColor surfaceEffect0Fallback = .custom(
     name: "surface_effect_0_fallback",
-    palette: (s) => s.secondaryPalette,
-    tone: (s) => s.isDark ? 20.0 : 80.0,
+    palette: (scheme) => scheme.secondaryPalette,
+    tone: (scheme) => scheme.isDark ? 20.0 : 80.0,
+    isBackground: true,
+  );
+
+  /// Fifth layer color for blurred surface effects.
+  late final DynamicColor surfaceEffect4 = .custom(
+    name: "surface_effect_4",
+    palette: (scheme) => scheme.primaryPalette,
+    tone: (scheme) => scheme.isDark ? 85.0 : 16.0,
+    isBackground: true,
+    opacity: (scheme) => scheme.isDark ? 0.85 : 0.70,
+  );
+
+  /// Color for Generative UX widgets.
+  late final DynamicColor genWidget = .custom(
+    name: "gen_widget",
+    palette: (scheme) => scheme.primaryPalette,
+    tone: (scheme) => scheme.isDark ? 45.0 : 75.0,
     isBackground: true,
   );
 
@@ -375,6 +391,8 @@ final class AndroidDynamicColors._() {
     () => surfaceEffect2,
     () => surfaceEffect3,
     () => surfaceEffect0Fallback,
+    () => surfaceEffect4,
+    () => genWidget,
   ]);
 
   static double _findBestToneForChroma(
@@ -484,4 +502,8 @@ extension AndroidDynamicSchemeColorsExtension on DynamicScheme {
 
   int get surfaceEffect0Fallback =>
       getArgb(_androidDynamicColors.surfaceEffect0Fallback);
+
+  int get surfaceEffect4 => getArgb(_androidDynamicColors.surfaceEffect4);
+
+  int get genWidget => getArgb(_androidDynamicColors.genWidget);
 }
