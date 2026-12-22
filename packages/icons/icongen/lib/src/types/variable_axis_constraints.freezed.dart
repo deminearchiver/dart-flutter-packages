@@ -47,7 +47,7 @@ mixin _$VariableAxisConstraint {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VariableAxisConstraint);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is VariableAxisConstraint);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -56,7 +56,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'VariableAxisConstraint()';
+    return 'VariableAxisConstraint()';
 }
 
 
@@ -88,16 +88,21 @@ $VariableAxisFixedCopyWith<VariableAxisFixed> get copyWith => _$VariableAxisFixe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VariableAxisFixed&&(identical(other.at, at) || other.at == at));
+  final _this = this as VariableAxisFixed;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VariableAxisFixed&&(identical(other.at, _this.at) || other.at == _this.at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,at);
+int get hashCode {
+  final _this = this as VariableAxisFixed;
+  return Object.hash(runtimeType,_this.at);
+}
 
 @override
 String toString() {
-  return 'VariableAxisFixed(at: $at)';
+  final _this = this as VariableAxisFixed;
+  return 'VariableAxisFixed(at: ${_this.at})';
 }
 
 
@@ -158,16 +163,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VariableAxisFixed&&(identical(other.at, at) || other.at == at));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VariableAxisFixed&&(identical(other.at, at) || other.at == at));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,at);
+int get hashCode {
+    return Object.hash(runtimeType,at);
+}
 
 @override
 String toString() {
-  return 'VariableAxisFixed(at: $at)';
+    return 'VariableAxisFixed(at: $at)';
 }
 
 
@@ -222,16 +229,21 @@ $VariableAxisRangeCopyWith<VariableAxisRange> get copyWith => _$VariableAxisRang
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VariableAxisRange&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to)&&(identical(other.defaultValue, defaultValue) || other.defaultValue == defaultValue));
+  final _this = this as VariableAxisRange;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VariableAxisRange&&(identical(other.from, _this.from) || other.from == _this.from)&&(identical(other.to, _this.to) || other.to == _this.to)&&(identical(other.defaultValue, _this.defaultValue) || other.defaultValue == _this.defaultValue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,from,to,defaultValue);
+int get hashCode {
+  final _this = this as VariableAxisRange;
+  return Object.hash(runtimeType,_this.from,_this.to,_this.defaultValue);
+}
 
 @override
 String toString() {
-  return 'VariableAxisRange(from: $from, to: $to, defaultValue: $defaultValue)';
+  final _this = this as VariableAxisRange;
+  return 'VariableAxisRange(from: ${_this.from}, to: ${_this.to}, defaultValue: ${_this.defaultValue})';
 }
 
 
@@ -296,16 +308,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VariableAxisRange&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to)&&(identical(other.defaultValue, defaultValue) || other.defaultValue == defaultValue));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VariableAxisRange&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to)&&(identical(other.defaultValue, defaultValue) || other.defaultValue == defaultValue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,from,to,defaultValue);
+int get hashCode {
+    return Object.hash(runtimeType,from,to,defaultValue);
+}
 
 @override
 String toString() {
-  return 'VariableAxisRange(from: $from, to: $to, defaultValue: $defaultValue)';
+    return 'VariableAxisRange(from: $from, to: $to, defaultValue: $defaultValue)';
 }
 
 

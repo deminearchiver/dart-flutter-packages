@@ -4,12 +4,12 @@ import 'package:test/test.dart';
 
 void main() {
   group("sanitizeIconIdentifier", () {
-    final latestKeywords = DartKeywords.forLatest();
+    final latestKeywords = DartKeywords.latest;
 
     test("prefixes all Dart reserved words with a leading dollar sign", () {
       final reservedWords = [
         for (final keyword in latestKeywords.allKeywords)
-          if (keyword.reserveType == .reserved) keyword.name,
+          if (keyword.kind == .reserved) keyword.name,
       ];
 
       expect(reservedWords, isNotEmpty);
@@ -25,7 +25,7 @@ void main() {
     test("does not escape non-reserved Dart keywords", () {
       final nonReservedKeywords = [
         for (final keyword in latestKeywords.allKeywords)
-          if (keyword.reserveType != .reserved) keyword.name,
+          if (keyword.kind != .reserved) keyword.name,
       ];
 
       expect(nonReservedKeywords, isNotEmpty);
@@ -134,7 +134,7 @@ void main() {
       final validPublicIdentifier = RegExp(r"^[a-zA-Z$][a-zA-Z0-9_$]*$");
       final reservedWords = {
         for (final keyword in latestKeywords.allKeywords)
-          if (keyword.reserveType == .reserved) keyword.name,
+          if (keyword.kind == .reserved) keyword.name,
       };
       const reservedIdentifiers = {
         "MyIcons",

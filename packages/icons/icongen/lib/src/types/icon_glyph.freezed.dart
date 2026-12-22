@@ -29,16 +29,21 @@ $IconGlyphCopyWith<IconGlyph> get copyWith => _$IconGlyphCopyWithImpl<IconGlyph>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is IconGlyph&&(identical(other.codePoint, codePoint) || other.codePoint == codePoint)&&(identical(other.name, name) || other.name == name));
+  final _this = this as IconGlyph;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IconGlyph&&(identical(other.codePoint, _this.codePoint) || other.codePoint == _this.codePoint)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,codePoint,name);
+int get hashCode {
+  final _this = this as IconGlyph;
+  return Object.hash(runtimeType,_this.codePoint,_this.name);
+}
 
 @override
 String toString() {
-  return 'IconGlyph(codePoint: $codePoint, name: $name)';
+  final _this = this as IconGlyph;
+  return 'IconGlyph(codePoint: ${_this.codePoint}, name: ${_this.name})';
 }
 
 
@@ -101,16 +106,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IconGlyph&&(identical(other.codePoint, codePoint) || other.codePoint == codePoint)&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IconGlyph&&(identical(other.codePoint, codePoint) || other.codePoint == codePoint)&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,codePoint,name);
+int get hashCode {
+    return Object.hash(runtimeType,codePoint,name);
+}
 
 @override
 String toString() {
-  return 'IconGlyph(codePoint: $codePoint, name: $name)';
+    return 'IconGlyph(codePoint: $codePoint, name: $name)';
 }
 
 

@@ -3,11 +3,6 @@ import 'dart:collection';
 import 'package:dart_keywords/dart_keywords.dart';
 import 'package:meta/meta.dart';
 
-final _reservedWords = <String>{
-  for (final keyword in DartKeywords.forLatest().allKeywords)
-    if (keyword.reserveType == .reserved) keyword.name,
-};
-
 final _invalidCharsRegExp = RegExp(r"[^a-zA-Z0-9_$]+");
 final _leadingUnderscoresRegExp = RegExp(r"^_+");
 final _validStartRegExp = RegExp(r"^[a-zA-Z$]");
@@ -22,8 +17,9 @@ String sanitizeIconIdentifier(
   name = name.replaceAll(_leadingUnderscoresRegExp, "");
 
   // 2. Prefix with `$` if empty, starting with an invalid character (e.g. a
-  //    digit), or matching a Dart reserved keyword.
-  if (!_validStartRegExp.hasMatch(name) || _reservedWords.contains(name)) {
+  //    digit), or matching a Dart reserved word.
+  if (!_validStartRegExp.hasMatch(name) ||
+      DartKeywords.latest.byName(name)?.kind == .reserved) {
     name = "\$$name";
   }
 

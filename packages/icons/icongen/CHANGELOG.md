@@ -1,6 +1,12 @@
 ## Unreleased
 
-- Removed the unused `dart_style` dependency.
+- Updated package dependencies.
+  - Removed the unused `dart_style` dependency.
+  - Upgraded `dart_keywords` to `^0.2.0` and migrated identifier sanitization to the new API.
+  - Upgraded `dev:build_runner` to `^2.17.2`.
+  - Upgraded `dev:freezed` to `^4.0.3` and regenerated Freezed code.
+  - Upgraded `dev:json_serializable` to `^6.15.2`.
+  - Upgraded `dev:test` to `^1.32.0`.
 
 ## 0.8.1
 
