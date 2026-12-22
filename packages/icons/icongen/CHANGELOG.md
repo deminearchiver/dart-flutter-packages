@@ -1,3 +1,7 @@
+## Unreleased
+
+- Removed the unused `dart_style` dependency.
+
 ## 0.8.1
 
 - Updated header directives emitted by the bindings generator.
