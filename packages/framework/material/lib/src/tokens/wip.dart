@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-abstract interface class Token<T extends Object?> {}
+@immutable
+abstract interface class Token<T extends Object?>;
 
 base mixin TokenMixin<T extends Object?> implements Token<T>;
 
