@@ -1,4 +1,4 @@
-## Unreleased
+## 0.8.2
 
 - Updated package dependencies.
   - Removed the unused `dart_style` dependency.
