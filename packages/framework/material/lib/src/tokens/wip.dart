@@ -1,14 +1,22 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
 @immutable
-abstract interface class Token<T extends Object?>;
+abstract base class Token<T extends Object?> extends Object {
+  @nonVirtual
+  @override
+  bool operator ==(Object other) => super == other;
 
-base mixin TokenMixin<T extends Object?> implements Token<T>;
+  @nonVirtual
+  @override
+  int get hashCode => super.hashCode;
+}
 
-abstract class FontVariationToken implements Token<FontVariation>;
+base mixin TokenEnumMixin<T extends Object?> on Enum implements Token<T>;
 
-enum ColorTokens<T extends Object?>() with TokenMixin<T> {
+abstract base class FontVariationToken implements Token<FontVariation>;
+
+enum ColorTokens<T extends Object?>() with TokenEnumMixin<T> {
   background<Color>(),
   onBackground<Color>(),
   surface<Color>(),
@@ -60,7 +68,7 @@ enum ColorTokens<T extends Object?>() with TokenMixin<T> {
   onErrorContainer<Color>(),
 }
 
-enum DynamicColorTokens<T extends Object?>() with TokenMixin<T> {
+enum DynamicColorTokens<T extends Object?>() with TokenEnumMixin<T> {
   primaryPaletteKeyColor<Color>(),
   secondaryPaletteKeyColor<Color>(),
   tertiaryPaletteKeyColor<Color>(),
