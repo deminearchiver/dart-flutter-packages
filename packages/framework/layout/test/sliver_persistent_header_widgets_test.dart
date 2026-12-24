@@ -1400,9 +1400,9 @@ void main() {
     );
 
     testWidgets(
-      'delegate receives updated measured extents when prototypes change',
+      'delegate only builds after prototypes are measured when prototypes change',
       (tester) async {
-        SliverPersistentHeaderGeometry? latestGeometry;
+        final recorded = <SliverPersistentHeaderGeometry>[];
 
         Widget buildApp({
           required double minHeight,
@@ -1415,7 +1415,7 @@ void main() {
                 delegate: _GeometryRecordingDelegate(
                   minExtentPrototype: SizedBox(height: minHeight),
                   maxExtentPrototype: SizedBox(height: maxHeight),
-                  onBuild: (geometry) => latestGeometry = geometry,
+                  onBuild: recorded.add,
                 ),
               ),
               const BigSliver(height: 1000.0),
@@ -1424,25 +1424,37 @@ void main() {
         );
 
         await tester.pumpWidget(buildApp(minHeight: 60.0, maxHeight: 180.0));
-        expect(
-          latestGeometry,
+        expect(recorded, [
           const SliverPersistentHeaderGeometry(
             minExtent: 60.0,
             maxExtent: 180.0,
             shrinkOffset: 0.0,
             overlapsContent: false,
           ),
+        ]);
+        expect(
+          tester.getSize(find.byKey(const ValueKey<String>('recorded-header'))).height,
+          180.0,
         );
 
         await tester.pumpWidget(buildApp(minHeight: 110.0, maxHeight: 250.0));
-        expect(
-          latestGeometry,
+        expect(recorded, [
+          const SliverPersistentHeaderGeometry(
+            minExtent: 60.0,
+            maxExtent: 180.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
           const SliverPersistentHeaderGeometry(
             minExtent: 110.0,
             maxExtent: 250.0,
             shrinkOffset: 0.0,
             overlapsContent: false,
           ),
+        ]);
+        expect(
+          tester.getSize(find.byKey(const ValueKey<String>('recorded-header'))).height,
+          250.0,
         );
       },
     );
@@ -1549,8 +1561,8 @@ void main() {
     testWidgets('SliverDynamicPersistentHeaderBuilder passes geometry', (
       tester,
     ) async {
-      SliverPersistentHeaderGeometry? staticGeometry;
-      SliverPersistentHeaderGeometry? dynamicGeometry;
+      SliverPersistentHeaderGeometry? firstGeometry;
+      SliverPersistentHeaderGeometry? secondGeometry;
 
       await tester.pumpWidget(
         TestWidgetsApp(
@@ -1558,13 +1570,25 @@ void main() {
             slivers: <Widget>[
               SliverDynamicPersistentHeaderBuilder(
                 pinned: true,
+                minExtentPrototype: const SizedBox(height: 50.0),
+                maxExtentPrototype: const SizedBox(height: 150.0),
+                builder: (context, geometry) {
+                  firstGeometry = geometry;
+                  return SizedBox(
+                    height: geometry.maxExtent,
+                    child: const Text('First'),
+                  );
+                },
+              ),
+              SliverDynamicPersistentHeaderBuilder(
+                pinned: true,
                 minExtentPrototype: const SizedBox(height: 60.0),
                 maxExtentPrototype: const SizedBox(height: 180.0),
                 builder: (context, geometry) {
-                  dynamicGeometry = geometry;
+                  secondGeometry = geometry;
                   return SizedBox(
                     height: geometry.maxExtent,
-                    child: const Text('Dynamic'),
+                    child: const Text('Second'),
                   );
                 },
               ),
@@ -1575,7 +1599,7 @@ void main() {
       );
 
       expect(
-        staticGeometry,
+        firstGeometry,
         const SliverPersistentHeaderGeometry(
           minExtent: 50.0,
           maxExtent: 150.0,
@@ -1584,7 +1608,7 @@ void main() {
         ),
       );
       expect(
-        dynamicGeometry,
+        secondGeometry,
         const SliverPersistentHeaderGeometry(
           minExtent: 60.0,
           maxExtent: 180.0,
@@ -1599,7 +1623,7 @@ void main() {
       await tester.pump();
 
       expect(
-        staticGeometry,
+        firstGeometry,
         const SliverPersistentHeaderGeometry(
           minExtent: 50.0,
           maxExtent: 150.0,
@@ -1608,7 +1632,7 @@ void main() {
         ),
       );
       expect(
-        dynamicGeometry,
+        secondGeometry,
         const SliverPersistentHeaderGeometry(
           minExtent: 60.0,
           maxExtent: 180.0,
@@ -1621,7 +1645,7 @@ void main() {
       await tester.pump();
 
       expect(
-        staticGeometry,
+        firstGeometry,
         const SliverPersistentHeaderGeometry(
           minExtent: 50.0,
           maxExtent: 150.0,
@@ -1630,7 +1654,7 @@ void main() {
         ),
       );
       expect(
-        dynamicGeometry,
+        secondGeometry,
         const SliverPersistentHeaderGeometry(
           minExtent: 60.0,
           maxExtent: 180.0,
@@ -1663,7 +1687,11 @@ class _GeometryRecordingDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry) {
     onBuild(geometry);
-    return SizedBox(height: geometry.maxExtent, width: geometry.maxExtent);
+    return SizedBox(
+      key: const ValueKey<String>('recorded-header'),
+      height: geometry.maxExtent,
+      width: geometry.maxExtent,
+    );
   }
 
   @override

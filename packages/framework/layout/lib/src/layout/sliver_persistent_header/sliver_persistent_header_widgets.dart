@@ -265,12 +265,7 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
     if (newDelegate != oldDelegate &&
         (newDelegate.runtimeType != oldDelegate.runtimeType ||
             newDelegate.shouldRebuild(oldDelegate))) {
-      final _RenderSliverPersistentHeaderForWidgetsMixin renderObject =
-          this.renderObject;
       _updatePrototypes(newDelegate);
-      if (child != null) {
-        _updateChild(newDelegate, renderObject.lastGeometry);
-      }
       renderObject.triggerRebuild();
     }
   }
