@@ -1,0 +1,68 @@
+// Copyright 2014 The Flutter Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+import 'package:layout/src/layout/flutter.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'rendering_tester.dart';
+
+void main() {
+  TestRenderingFlutterBinding.ensureInitialized();
+
+  // Regression test for https://github.com/flutter/flutter/issues/35426.
+  test(
+    'RenderSliverFloatingPersistentHeader maxScrollObstructionExtent is 0',
+    () {
+      final header = TestRenderSliverFloatingPersistentHeader(
+        minExtentPrototype: RenderSizedBox(const Size(400.0, 100.0)),
+        maxExtentPrototype: RenderSizedBox(const Size(400.0, 200.0)),
+        child: RenderSizedBox(const Size(400.0, 100.0)),
+      );
+      final root = RenderViewport(
+        crossAxisDirection: AxisDirection.right,
+        offset: ViewportOffset.zero(),
+        cacheExtent: 0,
+        children: <RenderSliver>[header],
+      );
+      layout(root);
+
+      expect(header.geometry!.maxScrollObstructionExtent, 0);
+    },
+  );
+
+  test('RenderSliverFloatingPinnedPersistentHeader maxScrollObstructionExtent is minExtent', () {
+    final header = TestRenderSliverFloatingPinnedPersistentHeader(
+      minExtentPrototype: RenderSizedBox(const Size(400.0, 100.0)),
+      maxExtentPrototype: RenderSizedBox(const Size(400.0, 200.0)),
+      child: RenderSizedBox(const Size(400.0, 100.0)),
+    );
+    final root = RenderViewport(
+      crossAxisDirection: AxisDirection.right,
+      offset: ViewportOffset.zero(),
+      cacheExtent: 0,
+      children: <RenderSliver>[header],
+    );
+    layout(root);
+
+    expect(header.geometry!.maxScrollObstructionExtent, 100.0);
+  });
+}
+
+class TestRenderSliverFloatingPersistentHeader
+    extends RenderSliverFloatingPersistentHeader {
+  TestRenderSliverFloatingPersistentHeader({
+    required RenderBox super.child,
+    required RenderBox super.minExtentPrototype,
+    required RenderBox super.maxExtentPrototype,
+  }) : super(vsync: null, showOnScreenConfiguration: null);
+}
+
+class TestRenderSliverFloatingPinnedPersistentHeader
+    extends RenderSliverFloatingPinnedPersistentHeader {
+  TestRenderSliverFloatingPinnedPersistentHeader({
+    required RenderBox super.child,
+    required RenderBox super.minExtentPrototype,
+    required RenderBox super.maxExtentPrototype,
+  }) : super(vsync: null, showOnScreenConfiguration: null);
+}
