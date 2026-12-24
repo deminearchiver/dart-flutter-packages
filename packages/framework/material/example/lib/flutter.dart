@@ -105,7 +105,6 @@ export 'theme/typography.dart';
 export 'utils/extensions.dart';
 export 'utils/predictive_back_gesture_detector.dart';
 export 'utils/simulation_controller.dart';
-export 'utils/sliver_dynamic_header_basic.dart';
 export 'utils/velocity_tracker.dart';
 export 'app_bar_with_search.dart';
 export 'search_app_bar.dart';
