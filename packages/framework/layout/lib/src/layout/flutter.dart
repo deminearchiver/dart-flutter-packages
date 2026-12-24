@@ -9,7 +9,6 @@ export 'package:flutter/rendering.dart'
         ChildLayoutHelper,
         FlexParentData,
         FloatingHeaderSnapConfiguration,
-        OverScrollHeaderStretchConfiguration,
         PersistentHeaderShowOnScreenConfiguration,
         RenderFlex,
         RenderPadding;

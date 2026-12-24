@@ -36,23 +36,6 @@ class const PersistentHeaderShowOnScreenConfiguration({
       Object.hash(runtimeType, minShowOnScreenExtent, maxShowOnScreenExtent);
 }
 
-class const OverScrollHeaderStretchConfiguration({
-  @override final double stretchTriggerOffset = 100.0,
-  @override final AsyncCallback? onStretchTrigger,
-}) implements flutter.OverScrollHeaderStretchConfiguration {
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      runtimeType == other.runtimeType &&
-          other is OverScrollHeaderStretchConfiguration &&
-          stretchTriggerOffset == other.stretchTriggerOffset &&
-          onStretchTrigger == other.onStretchTrigger;
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, stretchTriggerOffset, onStretchTrigger);
-}
-
 typedef SliverHeaderBuilder = Widget Function(
   BuildContext context,
   double shrinkOffset,

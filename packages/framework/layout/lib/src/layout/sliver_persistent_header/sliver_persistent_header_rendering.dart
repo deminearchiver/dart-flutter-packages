@@ -10,28 +10,6 @@ Rect? _trim(
   double left = -double.infinity,
 }) => original?.intersect(Rect.fromLTRB(left, top, right, bottom));
 
-/// Specifies how a stretched header is to trigger an [AsyncCallback].
-///
-/// See also:
-///
-///  * [SliverAppBar], which creates a header that can be stretched into an
-///    overscroll area and trigger a callback function.
-class OverScrollHeaderStretchConfiguration {
-  /// Creates an object that specifies how a stretched header may activate an
-  /// [AsyncCallback].
-  OverScrollHeaderStretchConfiguration({
-    this.stretchTriggerOffset = 100.0,
-    this.onStretchTrigger,
-  });
-
-  /// The offset of overscroll required to trigger the [onStretchTrigger].
-  final double stretchTriggerOffset;
-
-  /// The callback function to be executed when a user over-scrolls to the
-  /// offset specified by [stretchTriggerOffset].
-  final AsyncCallback? onStretchTrigger;
-}
-
 /// {@template flutter.rendering.PersistentHeaderShowOnScreenConfiguration}
 /// Specifies how a pinned header or a floating header should react to
 /// [RenderObject.showOnScreen] calls.
