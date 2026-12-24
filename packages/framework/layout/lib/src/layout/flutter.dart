@@ -5,12 +5,7 @@ export 'package:flutter/services.dart';
 export 'package:flutter/physics.dart';
 
 export 'package:flutter/rendering.dart'
-    hide
-        ChildLayoutHelper,
-        FlexParentData,
-        FloatingHeaderSnapConfiguration,
-        RenderFlex,
-        RenderPadding;
+    hide ChildLayoutHelper, FlexParentData, RenderFlex, RenderPadding;
 
 export 'package:flutter/widgets.dart'
     hide Padding, Align, Center, Flex, Row, Column, Flexible, Expanded, Spacer;

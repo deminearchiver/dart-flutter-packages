@@ -563,31 +563,6 @@ abstract class RenderSliverPinnedPersistentHeader
   }
 }
 
-/// Specifies how a floating header is to be "snapped" (animated) into or out
-/// of view.
-///
-/// See also:
-///
-///  * [RenderSliverFloatingPersistentHeader.maybeStartSnapAnimation] and
-///    [RenderSliverFloatingPersistentHeader.maybeStopSnapAnimation], which
-///    start or stop the floating header's animation.
-///  * [SliverAppBar], which creates a header that can be pinned, floating,
-///    and snapped into view via the corresponding parameters.
-class FloatingHeaderSnapConfiguration {
-  /// Creates an object that specifies how a floating header is to be "snapped"
-  /// (animated) into or out of view.
-  FloatingHeaderSnapConfiguration({
-    this.curve = Curves.ease,
-    this.duration = const Duration(milliseconds: 300),
-  });
-
-  /// The snap animation curve.
-  final Curve curve;
-
-  /// The snap animation's duration.
-  final Duration duration;
-}
-
 /// A sliver with a [RenderBox] child which shrinks and scrolls like a
 /// [RenderSliverScrollingPersistentHeader], but immediately comes back when the
 /// user scrolls in the reverse direction.

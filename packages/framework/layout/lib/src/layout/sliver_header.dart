@@ -1,22 +1,6 @@
 import 'package:flutter/rendering.dart' as flutter;
 import 'package:layout/src/layout/flutter.dart';
 
-class const FloatingHeaderSnapConfiguration({
-  @override final Curve curve = Curves.ease,
-  @override final Duration duration = const Duration(milliseconds: 300),
-}) implements flutter.FloatingHeaderSnapConfiguration {
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      runtimeType == other.runtimeType &&
-          other is FloatingHeaderSnapConfiguration &&
-          curve == other.curve &&
-          duration == other.duration;
-
-  @override
-  int get hashCode => Object.hash(runtimeType, curve, duration);
-}
-
 typedef SliverHeaderBuilder = Widget Function(
   BuildContext context,
   double shrinkOffset,
