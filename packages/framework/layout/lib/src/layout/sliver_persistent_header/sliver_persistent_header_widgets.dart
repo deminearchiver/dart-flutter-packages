@@ -10,24 +10,13 @@ abstract class SliverPersistentHeaderDelegate {
   ///
   /// The `context` is the [BuildContext] of the sliver.
   ///
-  /// The `shrinkOffset` is a distance from the measured [maxExtentPrototype]
-  /// extent towards the measured [minExtentPrototype] extent representing the
-  /// current amount by which the sliver has been shrunk. When the
-  /// `shrinkOffset` is zero, the contents will be rendered with the maximum
-  /// extent in the main axis. When `shrinkOffset` equals the difference
-  /// between the maximum and minimum extents (a positive number), the contents
-  /// will be rendered with the minimum extent in the main axis. The
-  /// `shrinkOffset` will always be a positive number in that range.
-  ///
-  /// The `overlapsContent` argument is true if subsequent slivers (if any) will
-  /// be rendered beneath this one, and false if the sliver will not have any
-  /// contents below it. Typically this is used to decide whether to draw a
-  /// shadow to simulate the sliver being above the contents below it. Typically
-  /// this is true when `shrinkOffset` is at its greatest value and false
-  /// otherwise, but that is not guaranteed. See [NestedScrollView] for an
-  /// example of a case where `overlapsContent`'s value can be unrelated to
-  /// `shrinkOffset`.
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent);
+  /// The `geometry` provides the measured
+  /// [SliverPersistentHeaderGeometry.minExtent] and
+  /// [SliverPersistentHeaderGeometry.maxExtent] (from [minExtentPrototype] and
+  /// [maxExtentPrototype]), as well as the current
+  /// [SliverPersistentHeaderGeometry.shrinkOffset] and
+  /// [SliverPersistentHeaderGeometry.overlapsContent].
+  Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry);
 
   /// Laid out to define the smallest size to allow the header to reach when it
   /// shrinks at the start of the viewport.
@@ -279,11 +268,9 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
       final _RenderSliverPersistentHeaderForWidgetsMixin renderObject =
           this.renderObject;
       _updatePrototypes(newDelegate);
-      _updateChild(
-        newDelegate,
-        renderObject.lastShrinkOffset,
-        renderObject.lastOverlapsContent,
-      );
+      if (child != null) {
+        _updateChild(newDelegate, renderObject.lastGeometry);
+      }
       renderObject.triggerRebuild();
     }
   }
@@ -313,14 +300,9 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
 
   void _updateChild(
     SliverPersistentHeaderDelegate delegate,
-    double shrinkOffset,
-    bool overlapsContent,
+    SliverPersistentHeaderGeometry geometry,
   ) {
-    final Widget newWidget = delegate.build(
-      this,
-      shrinkOffset,
-      overlapsContent,
-    );
+    final Widget newWidget = delegate.build(this, geometry);
     child = updateChild(
       child,
       floating ? _FloatingHeader(child: newWidget) : newWidget,
@@ -328,15 +310,11 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
     );
   }
 
-  void _build(double shrinkOffset, bool overlapsContent) {
+  void _build(SliverPersistentHeaderGeometry geometry) {
     owner!.buildScope(this, () {
       final sliverPersistentHeaderRenderObjectWidget =
           widget as _SliverPersistentHeaderRenderObjectWidget;
-      _updateChild(
-        sliverPersistentHeaderRenderObjectWidget.delegate,
-        shrinkOffset,
-        overlapsContent,
-      );
+      _updateChild(sliverPersistentHeaderRenderObjectWidget.delegate, geometry);
     });
   }
 
@@ -454,9 +432,9 @@ mixin _RenderSliverPersistentHeaderForWidgetsMixin
   _SliverPersistentHeaderElement? _element;
 
   @override
-  void updateChild(double shrinkOffset, bool overlapsContent) {
+  void updateChild(SliverPersistentHeaderGeometry geometry) {
     assert(_element != null);
-    _element!._build(shrinkOffset, overlapsContent);
+    _element!._build(geometry);
   }
 
   @protected

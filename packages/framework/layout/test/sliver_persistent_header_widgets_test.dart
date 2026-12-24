@@ -1286,6 +1286,433 @@ void main() {
       handle.dispose();
     });
   });
+
+  group('SliverPersistentHeaderGeometry', () {
+    test('value equality, hashCode, zero, and toString', () {
+      expect(SliverPersistentHeaderGeometry.zero.minExtent, 0.0);
+      expect(SliverPersistentHeaderGeometry.zero.maxExtent, 0.0);
+      expect(SliverPersistentHeaderGeometry.zero.shrinkOffset, 0.0);
+      expect(SliverPersistentHeaderGeometry.zero.overlapsContent, isFalse);
+      const a = SliverPersistentHeaderGeometry(
+        minExtent: 64.0,
+        maxExtent: 200.0,
+        shrinkOffset: 50.0,
+        overlapsContent: true,
+      );
+      const b = SliverPersistentHeaderGeometry(
+        minExtent: 64.0,
+        maxExtent: 200.0,
+        shrinkOffset: 50.0,
+        overlapsContent: true,
+      );
+      const c = SliverPersistentHeaderGeometry(
+        minExtent: 64.0,
+        maxExtent: 200.0,
+        shrinkOffset: 50.0,
+        overlapsContent: false,
+      );
+      expect(a, equals(b));
+      expect(a.hashCode, equals(b.hashCode));
+      expect(a, isNot(equals(c)));
+      expect(
+        a.toString(),
+        contains(
+          'minExtent: 64.0, maxExtent: 200.0, shrinkOffset: 50.0, overlapsContent: true',
+        ),
+      );
+    });
+
+    testWidgets(
+      'delegate receives measured minExtent and maxExtent across scroll and axis',
+      (tester) async {
+        final geometries = <SliverPersistentHeaderGeometry>[];
+
+        Widget buildApp({required Axis axis}) => TestWidgetsApp(
+          home: CustomScrollView(
+            scrollDirection: axis,
+            slivers: <Widget>[
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _GeometryRecordingDelegate(
+                  minExtentPrototype: axis == Axis.vertical
+                      ? const SizedBox(height: 80.0)
+                      : const SizedBox(width: 90.0),
+                  maxExtentPrototype: axis == Axis.vertical
+                      ? const SizedBox(height: 240.0)
+                      : const SizedBox(width: 260.0),
+                  onBuild: geometries.add,
+                ),
+              ),
+              const BigSliver(height: 1000.0),
+            ],
+          ),
+        );
+
+        await tester.pumpWidget(buildApp(axis: Axis.vertical));
+        expect(
+          geometries.last,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 80.0,
+            maxExtent: 240.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        );
+
+        final position =
+            tester.state<ScrollableState>(find.byType(Scrollable)).position
+              ..jumpTo(100.0);
+        await tester.pump();
+        expect(
+          geometries.last,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 80.0,
+            maxExtent: 240.0,
+            shrinkOffset: 100.0,
+            overlapsContent: false,
+          ),
+        );
+
+        position.jumpTo(300.0);
+        await tester.pump();
+        expect(
+          geometries.last,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 80.0,
+            maxExtent: 240.0,
+            shrinkOffset: 240.0,
+            overlapsContent: false,
+          ),
+        );
+
+        geometries.clear();
+        await tester.pumpWidget(buildApp(axis: Axis.horizontal));
+        expect(
+          geometries.last,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 90.0,
+            maxExtent: 260.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        );
+      },
+    );
+
+    testWidgets(
+      'delegate receives updated measured extents when prototypes change',
+      (tester) async {
+        SliverPersistentHeaderGeometry? latestGeometry;
+
+        Widget buildApp({
+          required double minHeight,
+          required double maxHeight,
+        }) => TestWidgetsApp(
+          home: CustomScrollView(
+            slivers: <Widget>[
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _GeometryRecordingDelegate(
+                  minExtentPrototype: SizedBox(height: minHeight),
+                  maxExtentPrototype: SizedBox(height: maxHeight),
+                  onBuild: (geometry) => latestGeometry = geometry,
+                ),
+              ),
+              const BigSliver(height: 1000.0),
+            ],
+          ),
+        );
+
+        await tester.pumpWidget(buildApp(minHeight: 60.0, maxHeight: 180.0));
+        expect(
+          latestGeometry,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 60.0,
+            maxExtent: 180.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        );
+
+        await tester.pumpWidget(buildApp(minHeight: 110.0, maxHeight: 250.0));
+        expect(
+          latestGeometry,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 110.0,
+            maxExtent: 250.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        );
+      },
+    );
+
+    testWidgets(
+      'delegate rebuilds with new measured extents when prototype size changes internally',
+      (tester) async {
+        SliverPersistentHeaderGeometry? latestGeometry;
+        final notifier = ValueNotifier<(double, double)>((70.0, 210.0));
+        addTearDown(notifier.dispose);
+
+        final delegate = _GeometryRecordingDelegate(
+          minExtentPrototype: ValueListenableBuilder<(double, double)>(
+            valueListenable: notifier,
+            builder: (context, value, child) => SizedBox(height: value.$1),
+          ),
+          maxExtentPrototype: ValueListenableBuilder<(double, double)>(
+            valueListenable: notifier,
+            builder: (context, value, child) => SizedBox(height: value.$2),
+          ),
+          onBuild: (geometry) => latestGeometry = geometry,
+        );
+
+        await tester.pumpWidget(
+          TestWidgetsApp(
+            home: CustomScrollView(
+              slivers: <Widget>[
+                SliverPersistentHeader(pinned: true, delegate: delegate),
+                const BigSliver(height: 1000.0),
+              ],
+            ),
+          ),
+        );
+        expect(
+          latestGeometry,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 70.0,
+            maxExtent: 210.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        );
+
+        notifier.value = (95.0, 275.0);
+        await tester.pump();
+        expect(
+          latestGeometry,
+          const SliverPersistentHeaderGeometry(
+            minExtent: 95.0,
+            maxExtent: 275.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        );
+      },
+    );
+
+    testWidgets(
+      'updating an unlaid-out header does not invoke build with zero geometry',
+      (tester) async {
+        final recorded = <SliverPersistentHeaderGeometry>[];
+
+        Widget buildApp({required int version, required bool skipLayout}) =>
+            TestWidgetsApp(
+              home: CustomScrollView(
+                slivers: <Widget>[
+                  _SkippingSliver(
+                    skipLayout: skipLayout,
+                    sliver: SliverPersistentHeader(
+                      pinned: true,
+                      delegate: _GeometryRecordingDelegate(
+                        version: version,
+                        minExtentPrototype: const SizedBox(height: 80.0),
+                        maxExtentPrototype: const SizedBox(height: 200.0),
+                        onBuild: recorded.add,
+                      ),
+                    ),
+                  ),
+                  const BigSliver(height: 1000.0),
+                ],
+              ),
+            );
+
+        await tester.pumpWidget(buildApp(version: 1, skipLayout: true));
+        expect(recorded, isEmpty);
+
+        // Update delegate before the header has ever been laid out.
+        await tester.pumpWidget(buildApp(version: 2, skipLayout: true));
+        expect(recorded, isEmpty);
+
+        // Allow layout; build should receive real measured extents.
+        await tester.pumpWidget(buildApp(version: 2, skipLayout: false));
+        expect(recorded, [
+          const SliverPersistentHeaderGeometry(
+            minExtent: 80.0,
+            maxExtent: 200.0,
+            shrinkOffset: 0.0,
+            overlapsContent: false,
+          ),
+        ]);
+      },
+    );
+
+    testWidgets('SliverDynamicPersistentHeaderBuilder passes geometry', (
+      tester,
+    ) async {
+      SliverPersistentHeaderGeometry? staticGeometry;
+      SliverPersistentHeaderGeometry? dynamicGeometry;
+
+      await tester.pumpWidget(
+        TestWidgetsApp(
+          home: CustomScrollView(
+            slivers: <Widget>[
+              SliverDynamicPersistentHeaderBuilder(
+                pinned: true,
+                minExtentPrototype: const SizedBox(height: 60.0),
+                maxExtentPrototype: const SizedBox(height: 180.0),
+                builder: (context, geometry) {
+                  dynamicGeometry = geometry;
+                  return SizedBox(
+                    height: geometry.maxExtent,
+                    child: const Text('Dynamic'),
+                  );
+                },
+              ),
+              const BigSliver(height: 1000.0),
+            ],
+          ),
+        ),
+      );
+
+      expect(
+        staticGeometry,
+        const SliverPersistentHeaderGeometry(
+          minExtent: 50.0,
+          maxExtent: 150.0,
+          shrinkOffset: 0.0,
+          overlapsContent: false,
+        ),
+      );
+      expect(
+        dynamicGeometry,
+        const SliverPersistentHeaderGeometry(
+          minExtent: 60.0,
+          maxExtent: 180.0,
+          shrinkOffset: 0.0,
+          overlapsContent: false,
+        ),
+      );
+
+      final position =
+          tester.state<ScrollableState>(find.byType(Scrollable)).position
+            ..jumpTo(100.0);
+      await tester.pump();
+
+      expect(
+        staticGeometry,
+        const SliverPersistentHeaderGeometry(
+          minExtent: 50.0,
+          maxExtent: 150.0,
+          shrinkOffset: 100.0,
+          overlapsContent: false,
+        ),
+      );
+      expect(
+        dynamicGeometry,
+        const SliverPersistentHeaderGeometry(
+          minExtent: 60.0,
+          maxExtent: 180.0,
+          shrinkOffset: 0.0,
+          overlapsContent: false,
+        ),
+      );
+
+      position.jumpTo(200.0);
+      await tester.pump();
+
+      expect(
+        staticGeometry,
+        const SliverPersistentHeaderGeometry(
+          minExtent: 50.0,
+          maxExtent: 150.0,
+          shrinkOffset: 150.0,
+          overlapsContent: false,
+        ),
+      );
+      expect(
+        dynamicGeometry,
+        const SliverPersistentHeaderGeometry(
+          minExtent: 60.0,
+          maxExtent: 180.0,
+          shrinkOffset: 50.0,
+          overlapsContent: true,
+        ),
+      );
+    });
+  });
+}
+
+class _GeometryRecordingDelegate extends SliverPersistentHeaderDelegate {
+  const new({
+    this.version = 0,
+    required this.minExtentPrototype,
+    required this.maxExtentPrototype,
+    required this.onBuild,
+  });
+
+  final int version;
+
+  @override
+  final Widget minExtentPrototype;
+
+  @override
+  final Widget maxExtentPrototype;
+
+  final void Function(SliverPersistentHeaderGeometry geometry) onBuild;
+
+  @override
+  Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry) {
+    onBuild(geometry);
+    return SizedBox(height: geometry.maxExtent, width: geometry.maxExtent);
+  }
+
+  @override
+  bool shouldRebuild(_GeometryRecordingDelegate oldDelegate) =>
+      version != oldDelegate.version ||
+      minExtentPrototype != oldDelegate.minExtentPrototype ||
+      maxExtentPrototype != oldDelegate.maxExtentPrototype;
+}
+
+class _SkippingSliver extends SingleChildRenderObjectWidget {
+  const new({required this.skipLayout, required Widget sliver})
+    : super(child: sliver);
+
+  final bool skipLayout;
+
+  @override
+  _RenderSkippingSliver createRenderObject(BuildContext context) =>
+      _RenderSkippingSliver(skipLayout: skipLayout);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderSkippingSliver renderObject,
+  ) {
+    renderObject.skipLayout = skipLayout;
+  }
+}
+
+class _RenderSkippingSliver extends RenderProxySliver {
+  new({required this._skipLayout});
+
+  bool get skipLayout => _skipLayout;
+  bool _skipLayout;
+  set skipLayout(bool value) {
+    if (_skipLayout == value) {
+      return;
+    }
+    _skipLayout = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    if (_skipLayout) {
+      geometry = SliverGeometry.zero;
+      return;
+    }
+    super.performLayout();
+  }
 }
 
 class TestDelegate extends SliverPersistentHeaderDelegate {
@@ -1302,16 +1729,11 @@ class TestDelegate extends SliverPersistentHeaderDelegate {
   Widget get minExtentPrototype => SizedBox(height: minExtent);
 
   @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return SizedBox(
-      height: maxExtent,
-      child: const Text('Sliver Persistent Header'),
-    );
-  }
+  Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry) =>
+      SizedBox(
+        height: geometry.maxExtent,
+        child: const Text('Sliver Persistent Header'),
+      );
 
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
@@ -1335,15 +1757,13 @@ class TestDelegate2 extends SliverPersistentHeaderDelegate {
   Widget get minExtentPrototype => SizedBox(height: minExtent);
 
   @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(
-      constraints: BoxConstraints(minHeight: minExtent, maxHeight: maxExtent),
-    );
-  }
+  Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry) =>
+      Container(
+        constraints: BoxConstraints(
+          minHeight: geometry.minExtent,
+          maxHeight: geometry.maxExtent,
+        ),
+      );
 
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
@@ -1352,17 +1772,12 @@ class TestDelegate2 extends SliverPersistentHeaderDelegate {
 
 class TestDelegate3 extends SliverPersistentHeaderDelegate {
   @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(
-      height: 56,
-      color: const Color(0xFFFF0000),
-      child: const Text('Test Title'),
-    );
-  }
+  Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry) =>
+      Container(
+        height: geometry.maxExtent,
+        color: const Color(0xFFFF0000),
+        child: const Text('Test Title'),
+      );
 
   double get maxExtent => 56;
 

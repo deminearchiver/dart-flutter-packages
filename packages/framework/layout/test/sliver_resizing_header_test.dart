@@ -554,8 +554,7 @@ class _ResizingHeaderDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
     BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
+    SliverPersistentHeaderGeometry geometry,
   ) => child;
 
   @override

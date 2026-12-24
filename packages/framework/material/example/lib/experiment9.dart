@@ -320,8 +320,7 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   @override
   Widget build(
     BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
+    SliverPersistentHeaderGeometry geometry,
   ) => Padding(padding: padding, child: const _SearchBarWidget());
 
   @override

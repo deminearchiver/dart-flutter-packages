@@ -6,7 +6,7 @@ import 'package:layout/src/layout/flutter.dart';
 
 // TODO: investigate headers sometimes creating multiple tickers
 
-typedef SliverPersistentHeaderWidgetBuilder = Widget Function(
+typedef SliverStaticPersistentHeaderWidgetBuilder = Widget Function(
   BuildContext context,
   double shrinkOffset,
   bool overlapsContent,
@@ -76,7 +76,7 @@ class const SliverStaticPersistentHeaderBuilder({
   /// This must return a value equal to or greater than [minExtent].
   required final double maxExtent,
 
-  required final SliverPersistentHeaderWidgetBuilder builder,
+  required final SliverStaticPersistentHeaderWidgetBuilder builder,
 }) extends StatefulWidget {
   @override
   State<SliverStaticPersistentHeaderBuilder> createState() =>
@@ -111,7 +111,7 @@ class const _SliverStaticPersistentHeaderDelegate({
   final PersistentHeaderShowOnScreenConfiguration? showOnScreenConfiguration,
   @override required final double minExtent,
   @override required final double maxExtent,
-  required final SliverPersistentHeaderWidgetBuilder builder,
+  required final SliverStaticPersistentHeaderWidgetBuilder builder,
 }) extends flutter.SliverPersistentHeaderDelegate {
   @override
   Widget build(
@@ -123,6 +123,11 @@ class const _SliverStaticPersistentHeaderDelegate({
   @override
   bool shouldRebuild(_SliverStaticPersistentHeaderDelegate oldDelegate) => true;
 }
+
+typedef SliverDynamicPersistentHeaderWidgetBuilder = Widget Function(
+  BuildContext context,
+  SliverPersistentHeaderGeometry geometry,
+);
 
 /// A sliver whose size varies when the sliver is scrolled to the edge
 /// of the viewport opposite the sliver's [GrowthDirection].
@@ -194,7 +199,7 @@ class const SliverDynamicPersistentHeaderBuilder({
   /// This widget is never made visible.
   required final Widget maxExtentPrototype,
 
-  required final SliverPersistentHeaderWidgetBuilder builder,
+  required final SliverDynamicPersistentHeaderWidgetBuilder builder,
 }) extends StatefulWidget {
   @override
   State<SliverDynamicPersistentHeaderBuilder> createState() =>
@@ -229,14 +234,11 @@ class const _SliverDynamicPersistentHeaderDelegate({
   final PersistentHeaderShowOnScreenConfiguration? showOnScreenConfiguration,
   @override required final Widget minExtentPrototype,
   @override required final Widget maxExtentPrototype,
-  required final SliverPersistentHeaderWidgetBuilder builder,
+  required final SliverDynamicPersistentHeaderWidgetBuilder builder,
 }) extends SliverPersistentHeaderDelegate {
   @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) => builder(context, shrinkOffset, overlapsContent);
+  Widget build(BuildContext context, SliverPersistentHeaderGeometry geometry) =>
+      builder(context, geometry);
 
   @override
   bool shouldRebuild(_SliverDynamicPersistentHeaderDelegate oldDelegate) =>

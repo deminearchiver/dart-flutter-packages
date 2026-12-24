@@ -162,13 +162,9 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
 
   bool _needsUpdateChild = true;
 
-  /// The most recent `shrinkOffset` passed to [updateChild].
-  double get lastShrinkOffset => _lastShrinkOffset;
-  double _lastShrinkOffset = 0.0;
-
-  /// The most recent `overlapsContent` passed to [updateChild].
-  bool get lastOverlapsContent => _lastOverlapsContent;
-  bool _lastOverlapsContent = false;
+  /// The most recent `geometry` passed to [updateChild].
+  SliverPersistentHeaderGeometry get lastGeometry => _lastGeometry;
+  SliverPersistentHeaderGeometry _lastGeometry = .zero;
 
   /// Defines the parameters used to execute an [AsyncCallback] when a
   /// stretching header over-scrolls.
@@ -184,14 +180,13 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
   /// Update the child render object if necessary.
   ///
   /// Called before the first layout, any time [markNeedsLayout] is called, and
-  /// any time the scroll offset changes. The `shrinkOffset` is the difference
-  /// between the [maxExtent] and the current size. Zero means the header is
-  /// fully expanded, any greater number up to [maxExtent] means that the header
-  /// has been scrolled by that much. The `overlapsContent` argument is true if
-  /// the sliver's leading edge is beyond its normal place in the viewport
-  /// contents, and false otherwise. It may still paint beyond its normal place
-  /// if the [minExtent] after this call is greater than the amount of space that
-  /// would normally be left.
+  /// any time the measured extents, shrink offset, or content overlap changes.
+  ///
+  /// The `geometry` provides the measured
+  /// [SliverPersistentHeaderGeometry.minExtent] and
+  /// [SliverPersistentHeaderGeometry.maxExtent], along with the current
+  /// [SliverPersistentHeaderGeometry.shrinkOffset] and
+  /// [SliverPersistentHeaderGeometry.overlapsContent].
   ///
   /// The render object will size itself to the larger of (a) the [maxExtent]
   /// minus the child's intrinsic height and (b) the [maxExtent] minus the
@@ -202,7 +197,7 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
   ///
   /// Any time this method would mutate the child, call [markNeedsLayout].
   @protected
-  void updateChild(double shrinkOffset, bool overlapsContent) {}
+  void updateChild(SliverPersistentHeaderGeometry geometry) {}
 
   @override
   void markNeedsLayout() {
@@ -244,25 +239,14 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
   /// `maxExtent` (which need not match the value returned by the [maxExtent]
   /// getter).
   ///
-  /// The `overlapsContent` argument is passed to [updateChild].
+  /// The `overlapsContent` argument is passed to [updateChild] as part of the
+  /// [SliverPersistentHeaderGeometry].
   @protected
   void layoutChild(
     double scrollOffset,
     double maxExtent, {
     bool overlapsContent = false,
   }) {
-    final double shrinkOffset = math.min(scrollOffset, maxExtent);
-    if (_needsUpdateChild ||
-        _lastShrinkOffset != shrinkOffset ||
-        _lastOverlapsContent != overlapsContent) {
-      invokeLayoutCallback<SliverConstraints>((SliverConstraints constraints) {
-        assert(constraints == this.constraints);
-        updateChild(shrinkOffset, overlapsContent);
-      });
-      _lastShrinkOffset = shrinkOffset;
-      _lastOverlapsContent = overlapsContent;
-      _needsUpdateChild = false;
-    }
     assert(() {
       if (minExtent <= maxExtent) {
         return true;
@@ -275,6 +259,21 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
         DoubleProperty('The specified minExtent was', minExtent),
       ]);
     }());
+    final shrinkOffset = math.min(scrollOffset, maxExtent);
+    final geometry = SliverPersistentHeaderGeometry(
+      minExtent: minExtent,
+      maxExtent: maxExtent,
+      shrinkOffset: shrinkOffset,
+      overlapsContent: overlapsContent,
+    );
+    if (_needsUpdateChild || _lastGeometry != geometry) {
+      invokeLayoutCallback<SliverConstraints>((constraints) {
+        assert(constraints == this.constraints);
+        updateChild(geometry);
+      });
+      _lastGeometry = geometry;
+      _needsUpdateChild = false;
+    }
     var stretchOffset = 0.0;
     if (stretchConfiguration != null && constraints.scrollOffset == 0.0) {
       stretchOffset += constraints.overlap.abs();
