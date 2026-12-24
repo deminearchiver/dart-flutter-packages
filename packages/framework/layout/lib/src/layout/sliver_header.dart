@@ -17,25 +17,6 @@ class const FloatingHeaderSnapConfiguration({
   int get hashCode => Object.hash(runtimeType, curve, duration);
 }
 
-class const PersistentHeaderShowOnScreenConfiguration({
-  @override final double minShowOnScreenExtent = double.negativeInfinity,
-  @override final double maxShowOnScreenExtent = double.infinity,
-}) implements flutter.PersistentHeaderShowOnScreenConfiguration {
-  this : assert(minShowOnScreenExtent <= maxShowOnScreenExtent);
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      runtimeType == other.runtimeType &&
-          other is PersistentHeaderShowOnScreenConfiguration &&
-          minShowOnScreenExtent == other.minShowOnScreenExtent &&
-          maxShowOnScreenExtent == other.maxShowOnScreenExtent;
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, minShowOnScreenExtent, maxShowOnScreenExtent);
-}
-
 typedef SliverHeaderBuilder = Widget Function(
   BuildContext context,
   double shrinkOffset,
