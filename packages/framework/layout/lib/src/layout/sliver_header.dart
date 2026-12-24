@@ -1,4 +1,4 @@
-import 'package:flutter/rendering.dart' as flutter;
+import 'package:flutter/widgets.dart' as flutter;
 import 'package:layout/src/layout/flutter.dart';
 
 typedef SliverHeaderBuilder = Widget Function(
@@ -26,7 +26,7 @@ class const SliverHeader({
 class _SliverHeaderState extends State<SliverHeader>
     with SingleTickerProviderStateMixin {
   @override
-  Widget build(BuildContext context) => SliverPersistentHeader(
+  Widget build(BuildContext context) => flutter.SliverPersistentHeader(
     pinned: widget.pinned,
     floating: widget.floating,
     delegate: _SliverHeaderDelegate(
@@ -50,7 +50,7 @@ class const _SliverHeaderDelegate({
   @override required final double minExtent,
   @override required final double maxExtent,
   required final SliverHeaderBuilder builder,
-}) extends SliverPersistentHeaderDelegate {
+}) extends flutter.SliverPersistentHeaderDelegate {
   @override
   Widget build(
     BuildContext context,

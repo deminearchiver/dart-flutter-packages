@@ -1,5 +1,6 @@
 library;
 
+export 'src/layout/sliver_persistent_header/sliver_persistent_header.dart';
 export 'src/layout/align.dart';
 export 'src/layout/aligned_flow.dart';
 export 'src/layout/compound_render_object_widget.dart';

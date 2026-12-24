@@ -5,10 +5,30 @@ export 'package:flutter/services.dart';
 export 'package:flutter/physics.dart';
 
 export 'package:flutter/rendering.dart'
-    hide ChildLayoutHelper, FlexParentData, RenderFlex, RenderPadding;
+    hide
+        ChildLayoutHelper,
+        FlexParentData,
+        RenderFlex,
+        RenderPadding,
+        RenderSliverFloatingPersistentHeader,
+        RenderSliverFloatingPinnedPersistentHeader,
+        RenderSliverPersistentHeader,
+        RenderSliverPinnedPersistentHeader,
+        RenderSliverScrollingPersistentHeader;
 
 export 'package:flutter/widgets.dart'
-    hide Padding, Align, Center, Flex, Row, Column, Flexible, Expanded, Spacer;
+    hide
+        Align,
+        Center,
+        Column,
+        Expanded,
+        Flex,
+        Flexible,
+        Padding,
+        Row,
+        SliverPersistentHeader,
+        SliverPersistentHeaderDelegate,
+        Spacer;
 
 export 'package:layout/layout.dart';
 
