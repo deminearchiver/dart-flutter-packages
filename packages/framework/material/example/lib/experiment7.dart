@@ -80,7 +80,7 @@ class __SliverHeaderState extends State<_SliverHeader> {
     const maxHeight = 64.0;
     final minExtent = minHeight + collapsedPadding.vertical;
     final maxExtent = maxHeight + expandedPadding.vertical;
-    return SliverHeader(
+    return SliverStaticPersistentHeaderBuilder(
       minExtent: minExtent,
       maxExtent: maxExtent,
       pinned: true,

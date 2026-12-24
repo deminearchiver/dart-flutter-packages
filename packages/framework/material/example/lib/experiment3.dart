@@ -34,7 +34,7 @@ class _Experiment3ViewState extends State<Experiment3View>
         right: false,
         child: CustomScrollView(
           slivers: [
-            SliverHeader(
+            SliverStaticPersistentHeaderBuilder(
               minExtent: extent,
               maxExtent: extent,
               builder: (context, shrinkOffset, overlapsContent) => AppBarWithSearch(
