@@ -10,12 +10,13 @@ abstract class SliverPersistentHeaderDelegate {
   ///
   /// The `context` is the [BuildContext] of the sliver.
   ///
-  /// The `shrinkOffset` is a distance from [maxExtent] towards [minExtent]
-  /// representing the current amount by which the sliver has been shrunk. When
-  /// the `shrinkOffset` is zero, the contents will be rendered with a dimension
-  /// of [maxExtent] in the main axis. When `shrinkOffset` equals the difference
-  /// between [maxExtent] and [minExtent] (a positive number), the contents will
-  /// be rendered with a dimension of [minExtent] in the main axis. The
+  /// The `shrinkOffset` is a distance from the measured [maxExtentPrototype]
+  /// extent towards the measured [minExtentPrototype] extent representing the
+  /// current amount by which the sliver has been shrunk. When the
+  /// `shrinkOffset` is zero, the contents will be rendered with the maximum
+  /// extent in the main axis. When `shrinkOffset` equals the difference
+  /// between the maximum and minimum extents (a positive number), the contents
+  /// will be rendered with the minimum extent in the main axis. The
   /// `shrinkOffset` will always be a positive number in that range.
   ///
   /// The `overlapsContent` argument is true if subsequent slivers (if any) will
@@ -28,27 +29,25 @@ abstract class SliverPersistentHeaderDelegate {
   /// `shrinkOffset`.
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent);
 
-  /// The smallest size to allow the header to reach, when it shrinks at the
-  /// start of the viewport.
+  /// Laid out to define the smallest size to allow the header to reach when it
+  /// shrinks at the start of the viewport.
   ///
-  /// This must return a value equal to or less than [maxExtent].
+  /// Its measured main-axis extent must be less than or equal to that of
+  /// [maxExtentPrototype].
   ///
-  /// This value should not change over the lifetime of the delegate. It should
-  /// be based entirely on the constructor arguments passed to the delegate. See
-  /// [shouldRebuild], which must return true if a new delegate would return a
-  /// different value.
-  double get minExtent;
+  /// This widget is never made visible. See [shouldRebuild], which must return
+  /// true if a new delegate would return a different [minExtentPrototype].
+  Widget get minExtentPrototype;
 
-  /// The size of the header when it is not shrinking at the top of the
-  /// viewport.
+  /// Laid out to define the size of the header when it is not shrinking at the
+  /// top of the viewport.
   ///
-  /// This must return a value equal to or greater than [minExtent].
+  /// Its measured main-axis extent must be greater than or equal to that of
+  /// [minExtentPrototype].
   ///
-  /// This value should not change over the lifetime of the delegate. It should
-  /// be based entirely on the constructor arguments passed to the delegate. See
-  /// [shouldRebuild], which must return true if a new delegate would return a
-  /// different value.
-  double get maxExtent;
+  /// This widget is never made visible. See [shouldRebuild], which must return
+  /// true if a new delegate would return a different [maxExtentPrototype].
+  Widget get maxExtentPrototype;
 
   /// A [TickerProvider] to use when animating the header's size changes.
   ///
@@ -91,9 +90,9 @@ abstract class SliverPersistentHeaderDelegate {
   /// the instance of the delegate changed.
   ///
   /// This must return true if `oldDelegate` and this object would return
-  /// different values for [minExtent], [maxExtent], [snapConfiguration], or
-  /// would return a meaningfully different widget tree from [build] for the
-  /// same arguments.
+  /// different values for [minExtentPrototype], [maxExtentPrototype],
+  /// [snapConfiguration], or would return a meaningfully different widget tree
+  /// from [build] for the same arguments.
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate);
 }
 
@@ -235,6 +234,12 @@ class _FloatingHeaderState extends State<_FloatingHeader> {
   Widget build(BuildContext context) => widget.child;
 }
 
+enum _SliverPersistentHeaderSlot {
+  minExtentPrototype,
+  maxExtentPrototype,
+  child,
+}
+
 class _SliverPersistentHeaderElement extends RenderObjectElement {
   _SliverPersistentHeaderElement(
     _SliverPersistentHeaderRenderObjectWidget super.widget, {
@@ -251,6 +256,9 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
   void mount(Element? parent, Object? newSlot) {
     super.mount(parent, newSlot);
     renderObject._element = this;
+    _updatePrototypes(
+      (widget as _SliverPersistentHeaderRenderObjectWidget).delegate,
+    );
   }
 
   @override
@@ -270,6 +278,7 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
             newDelegate.shouldRebuild(oldDelegate))) {
       final _RenderSliverPersistentHeaderForWidgetsMixin renderObject =
           this.renderObject;
+      _updatePrototypes(newDelegate);
       _updateChild(
         newDelegate,
         renderObject.lastShrinkOffset,
@@ -285,7 +294,22 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
     renderObject.triggerRebuild();
   }
 
+  Element? _minExtentPrototype;
+  Element? _maxExtentPrototype;
   Element? child;
+
+  void _updatePrototypes(SliverPersistentHeaderDelegate delegate) {
+    _minExtentPrototype = updateChild(
+      _minExtentPrototype,
+      ExcludeFocus(child: delegate.minExtentPrototype),
+      _SliverPersistentHeaderSlot.minExtentPrototype,
+    );
+    _maxExtentPrototype = updateChild(
+      _maxExtentPrototype,
+      ExcludeFocus(child: delegate.maxExtentPrototype),
+      _SliverPersistentHeaderSlot.maxExtentPrototype,
+    );
+  }
 
   void _updateChild(
     SliverPersistentHeaderDelegate delegate,
@@ -300,7 +324,7 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
     child = updateChild(
       child,
       floating ? _FloatingHeader(child: newWidget) : newWidget,
-      null,
+      _SliverPersistentHeaderSlot.child,
     );
   }
 
@@ -318,15 +342,35 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
 
   @override
   void forgetChild(Element child) {
-    assert(child == this.child);
-    this.child = null;
+    assert(
+      child == this.child ||
+          child == _minExtentPrototype ||
+          child == _maxExtentPrototype,
+    );
+    if (child == this.child) {
+      this.child = null;
+    } else if (child == _minExtentPrototype) {
+      _minExtentPrototype = null;
+    } else if (child == _maxExtentPrototype) {
+      _maxExtentPrototype = null;
+    }
     super.forgetChild(child);
   }
 
   @override
-  void insertRenderObjectChild(covariant RenderBox child, Object? slot) {
+  void insertRenderObjectChild(
+    covariant RenderBox child,
+    covariant _SliverPersistentHeaderSlot slot,
+  ) {
     assert(renderObject.debugValidateChild(child));
-    renderObject.child = child;
+    switch (slot) {
+      case .minExtentPrototype:
+        renderObject.minExtentPrototype = child;
+      case .maxExtentPrototype:
+        renderObject.maxExtentPrototype = child;
+      case .child:
+        renderObject.child = child;
+    }
   }
 
   @override
@@ -339,12 +383,38 @@ class _SliverPersistentHeaderElement extends RenderObjectElement {
   }
 
   @override
-  void removeRenderObjectChild(covariant RenderObject child, Object? slot) {
-    renderObject.child = null;
+  void removeRenderObjectChild(
+    covariant RenderObject child,
+    covariant _SliverPersistentHeaderSlot slot,
+  ) {
+    switch (slot) {
+      case .minExtentPrototype:
+        assert(renderObject.minExtentPrototype == child);
+        renderObject.minExtentPrototype = null;
+      case .maxExtentPrototype:
+        assert(renderObject.maxExtentPrototype == child);
+        renderObject.maxExtentPrototype = null;
+      case .child:
+        assert(renderObject.child == child);
+        renderObject.child = null;
+    }
   }
 
   @override
   void visitChildren(ElementVisitor visitor) {
+    if (_minExtentPrototype != null) {
+      visitor(_minExtentPrototype!);
+    }
+    if (_maxExtentPrototype != null) {
+      visitor(_maxExtentPrototype!);
+    }
+    if (child != null) {
+      visitor(child!);
+    }
+  }
+
+  @override
+  void debugVisitOnstageChildren(ElementVisitor visitor) {
     if (child != null) {
       visitor(child!);
     }
@@ -382,18 +452,6 @@ abstract class _SliverPersistentHeaderRenderObjectWidget
 mixin _RenderSliverPersistentHeaderForWidgetsMixin
     on RenderSliverPersistentHeader {
   _SliverPersistentHeaderElement? _element;
-
-  @override
-  double get minExtent =>
-      (_element!.widget as _SliverPersistentHeaderRenderObjectWidget)
-          .delegate
-          .minExtent;
-
-  @override
-  double get maxExtent =>
-      (_element!.widget as _SliverPersistentHeaderRenderObjectWidget)
-          .delegate
-          .maxExtent;
 
   @override
   void updateChild(double shrinkOffset, bool overlapsContent) {

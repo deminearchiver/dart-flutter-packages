@@ -90,7 +90,14 @@ class PersistentHeaderShowOnScreenConfiguration {
 /// normally, except that when it hits the leading edge (typically the top) of
 /// the viewport, it shrinks to a minimum size ([minExtent]).
 ///
+/// The minimum and maximum extents are determined by laying out
+/// [minExtentPrototype] and [maxExtentPrototype] during [layoutPrototypes].
+///
 /// This class primarily provides helpers for managing the child, in particular:
+///
+///  * [layoutPrototypes], which lays out [minExtentPrototype] and
+///    [maxExtentPrototype] to compute [minExtent] and [maxExtent]. This must be
+///    called from [performLayout] before reading [minExtent] or [maxExtent].
 ///
 ///  * [layoutChild], which applies min and max extents and a scroll offset to
 ///    lay out the child. This is normally called from [performLayout].
@@ -100,45 +107,133 @@ class PersistentHeaderShowOnScreenConfiguration {
 ///
 ///  * hit testing, painting, and other details of the sliver protocol.
 ///
-/// Subclasses must implement [performLayout], [minExtent], and [maxExtent], and
-/// typically also will implement [updateChild].
+/// Subclasses must implement [performLayout], and typically also will
+/// implement [updateChild].
 abstract class RenderSliverPersistentHeader extends RenderSliver
     with RenderObjectWithChildMixin<RenderBox>, RenderSliverHelpers {
   /// Creates a sliver that changes its size when scrolled to the start of the
   /// viewport.
   ///
-  /// This is an abstract class; this constructor only initializes the [child].
-  RenderSliverPersistentHeader({RenderBox? child, this.stretchConfiguration}) {
+  /// This is an abstract class; this constructor only initializes the [child],
+  /// [minExtentPrototype], and [maxExtentPrototype].
+  RenderSliverPersistentHeader({
+    RenderBox? child,
+    RenderBox? minExtentPrototype,
+    RenderBox? maxExtentPrototype,
+    this.stretchConfiguration,
+  }) {
     this.child = child;
+    this.minExtentPrototype = minExtentPrototype;
+    this.maxExtentPrototype = maxExtentPrototype;
   }
 
   late double _lastStretchOffset;
 
+  /// Laid out to define [minExtent] along the main axis.
+  ///
+  /// Must be non-null before [performLayout] runs. This render object is never
+  /// painted, hit-tested, or visited for semantics.
+  RenderBox? get minExtentPrototype => _minExtentPrototype;
+  RenderBox? _minExtentPrototype;
+  set minExtentPrototype(RenderBox? value) {
+    if (_minExtentPrototype == value) {
+      return;
+    }
+    if (_minExtentPrototype != null) {
+      dropChild(_minExtentPrototype!);
+    }
+    _minExtentPrototype = value;
+    if (_minExtentPrototype != null) {
+      adoptChild(_minExtentPrototype!);
+    }
+    markNeedsLayout();
+  }
+
+  /// Laid out to define [maxExtent] along the main axis.
+  ///
+  /// Must be non-null before [performLayout] runs. This render object is never
+  /// painted, hit-tested, or visited for semantics.
+  RenderBox? get maxExtentPrototype => _maxExtentPrototype;
+  RenderBox? _maxExtentPrototype;
+  set maxExtentPrototype(RenderBox? value) {
+    if (_maxExtentPrototype == value) {
+      return;
+    }
+    if (_maxExtentPrototype != null) {
+      dropChild(_maxExtentPrototype!);
+    }
+    _maxExtentPrototype = value;
+    if (_maxExtentPrototype != null) {
+      adoptChild(_maxExtentPrototype!);
+    }
+    markNeedsLayout();
+  }
+
   /// The biggest that this render object can become, in the main axis direction.
   ///
-  /// This value should not be based on the child. If it changes, call
-  /// [markNeedsLayout].
-  double get maxExtent;
+  /// Computed from [maxExtentPrototype] during [layoutPrototypes].
+  double get maxExtent => _maxExtent;
+  double _maxExtent = 0.0;
 
   /// The smallest that this render object can become, in the main axis direction.
   ///
-  /// If this is based on the intrinsic dimensions of the child, the child
-  /// should be measured during [updateChild] and the value cached and returned
-  /// here. The [updateChild] method will automatically be invoked any time the
-  /// child changes its intrinsic dimensions.
-  double get minExtent;
+  /// Computed from [minExtentPrototype] during [layoutPrototypes].
+  double get minExtent => _minExtent;
+  double _minExtent = 0.0;
+
+  double _boxExtent(RenderBox box) {
+    assert(box.hasSize);
+    return switch (constraints.axis) {
+      Axis.vertical => box.size.height,
+      Axis.horizontal => box.size.width,
+    };
+  }
 
   /// The dimension of the child in the main axis.
   @protected
-  double get childExtent {
-    if (child == null) {
-      return 0.0;
+  double get childExtent => child == null ? 0.0 : _boxExtent(child!);
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _minExtentPrototype?.attach(owner);
+    _maxExtentPrototype?.attach(owner);
+  }
+
+  @override
+  void detach() {
+    super.detach();
+    _minExtentPrototype?.detach();
+    _maxExtentPrototype?.detach();
+  }
+
+  @override
+  void redepthChildren() {
+    if (_minExtentPrototype != null) {
+      redepthChild(_minExtentPrototype!);
     }
-    assert(child!.hasSize);
-    return switch (constraints.axis) {
-      Axis.vertical => child!.size.height,
-      Axis.horizontal => child!.size.width,
-    };
+    if (_maxExtentPrototype != null) {
+      redepthChild(_maxExtentPrototype!);
+    }
+    super.redepthChildren();
+  }
+
+  @override
+  void visitChildren(RenderObjectVisitor visitor) {
+    if (_minExtentPrototype != null) {
+      visitor(_minExtentPrototype!);
+    }
+    if (_maxExtentPrototype != null) {
+      visitor(_maxExtentPrototype!);
+    }
+    super.visitChildren(visitor);
+  }
+
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) {
+    if (child != null) {
+      visitor(child!);
+    }
   }
 
   bool _needsUpdateChild = true;
@@ -191,6 +286,31 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
     // change, at which point we should remeasure them during the next layout.
     _needsUpdateChild = true;
     super.markNeedsLayout();
+  }
+
+  /// Lays out [minExtentPrototype] and [maxExtentPrototype] to compute
+  /// [minExtent] and [maxExtent].
+  ///
+  /// Subclasses must call this at the start of [performLayout] before reading
+  /// [minExtent], reading [maxExtent], or calling [layoutChild].
+  @protected
+  void layoutPrototypes() {
+    final double oldMinExtent = _minExtent;
+    final double oldMaxExtent = _maxExtent;
+    final BoxConstraints prototypeBoxConstraints = constraints
+        .asBoxConstraints();
+
+    assert(_minExtentPrototype != null);
+    _minExtentPrototype!.layout(prototypeBoxConstraints, parentUsesSize: true);
+    _minExtent = _boxExtent(_minExtentPrototype!);
+
+    assert(_maxExtentPrototype != null);
+    _maxExtentPrototype!.layout(prototypeBoxConstraints, parentUsesSize: true);
+    _maxExtent = _boxExtent(_maxExtentPrototype!);
+
+    if (oldMinExtent != _minExtent || oldMaxExtent != _maxExtent) {
+      _needsUpdateChild = true;
+    }
   }
 
   /// Lays out the [child].
@@ -297,8 +417,9 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
 
   @override
   void applyPaintTransform(RenderObject child, Matrix4 transform) {
-    assert(child == this.child);
-    applyPaintTransformForBoxChild(child as RenderBox, transform);
+    if (child == this.child) {
+      applyPaintTransformForBoxChild(child as RenderBox, transform);
+    }
   }
 
   @override
@@ -332,6 +453,7 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
+    properties.add(DoubleProperty.lazy('minExtent', () => minExtent));
     properties.add(DoubleProperty.lazy('maxExtent', () => maxExtent));
     properties.add(
       DoubleProperty.lazy(
@@ -340,6 +462,15 @@ abstract class RenderSliverPersistentHeader extends RenderSliver
       ),
     );
   }
+
+  @override
+  List<DiagnosticsNode> debugDescribeChildren() => <DiagnosticsNode>[
+    if (_minExtentPrototype != null)
+      _minExtentPrototype!.toDiagnosticsNode(name: 'minExtentPrototype'),
+    if (_maxExtentPrototype != null)
+      _maxExtentPrototype!.toDiagnosticsNode(name: 'maxExtentPrototype'),
+    if (child != null) child!.toDiagnosticsNode(name: 'child'),
+  ];
 }
 
 /// A sliver with a [RenderBox] child which scrolls normally, except that when
@@ -353,6 +484,8 @@ abstract class RenderSliverScrollingPersistentHeader
   /// scrolls off.
   RenderSliverScrollingPersistentHeader({
     super.child,
+    super.minExtentPrototype,
+    super.maxExtentPrototype,
     super.stretchConfiguration,
   });
 
@@ -395,6 +528,7 @@ abstract class RenderSliverScrollingPersistentHeader
 
   @override
   void performLayout() {
+    layoutPrototypes();
     layoutChild(constraints.scrollOffset, maxExtent);
     _childPosition = updateGeometry();
   }
@@ -418,6 +552,8 @@ abstract class RenderSliverPinnedPersistentHeader
   /// stays pinned there.
   RenderSliverPinnedPersistentHeader({
     super.child,
+    super.minExtentPrototype,
+    super.maxExtentPrototype,
     super.stretchConfiguration,
     this.showOnScreenConfiguration =
         const PersistentHeaderShowOnScreenConfiguration(),
@@ -431,6 +567,7 @@ abstract class RenderSliverPinnedPersistentHeader
 
   @override
   void performLayout() {
+    layoutPrototypes();
     final SliverConstraints constraints = this.constraints;
     final double maxExtent = this.maxExtent;
     final bool overlapsContent = constraints.overlap > 0.0;
@@ -542,6 +679,8 @@ abstract class RenderSliverFloatingPersistentHeader
   /// direction.
   RenderSliverFloatingPersistentHeader({
     super.child,
+    super.minExtentPrototype,
+    super.maxExtentPrototype,
     this._vsync,
     this.snapConfiguration,
     super.stretchConfiguration,
@@ -696,6 +835,7 @@ abstract class RenderSliverFloatingPersistentHeader
 
   @override
   void performLayout() {
+    layoutPrototypes();
     final SliverConstraints constraints = this.constraints;
     final double maxExtent = this.maxExtent;
     if (_lastActualScrollOffset != null && // We've laid out at least once to get an initial position, and either
@@ -856,6 +996,8 @@ abstract class RenderSliverFloatingPinnedPersistentHeader
   /// scroll direction.
   RenderSliverFloatingPinnedPersistentHeader({
     super.child,
+    super.minExtentPrototype,
+    super.maxExtentPrototype,
     super.vsync,
     super.snapConfiguration,
     super.stretchConfiguration,
