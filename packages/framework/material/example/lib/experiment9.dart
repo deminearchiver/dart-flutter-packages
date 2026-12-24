@@ -312,10 +312,10 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
   final EdgeInsetsGeometry padding;
 
   @override
-  double get minExtent => 56.0 + padding.vertical;
+  Widget get minExtentPrototype => SizedBox(height: 56.0 + padding.vertical);
 
   @override
-  double get maxExtent => 56.0 + padding.vertical;
+  Widget get maxExtentPrototype => SizedBox(height: 56.0 + padding.vertical);
 
   @override
   Widget build(

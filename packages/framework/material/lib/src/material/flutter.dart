@@ -12,24 +12,28 @@ export 'package:flutter/rendering.dart'
     hide
         ChildLayoutHelper,
         FlexParentData,
-        FloatingHeaderSnapConfiguration,
-        OverScrollHeaderStretchConfiguration,
-        PersistentHeaderShowOnScreenConfiguration,
         RenderFlex,
-        RenderPadding;
+        RenderPadding,
+        RenderSliverFloatingPersistentHeader,
+        RenderSliverFloatingPinnedPersistentHeader,
+        RenderSliverPersistentHeader,
+        RenderSliverPinnedPersistentHeader,
+        RenderSliverScrollingPersistentHeader;
 
 export 'package:material_ui/material_ui.dart'
     hide
         // package:layout
         // ---
-        Padding,
         Align,
         Center,
-        Flex,
-        Row,
         Column,
-        Flexible,
         Expanded,
+        Flex,
+        Flexible,
+        Padding,
+        Row,
+        SliverPersistentHeader,
+        SliverPersistentHeaderDelegate,
         Spacer,
         // ---
         // package:material
