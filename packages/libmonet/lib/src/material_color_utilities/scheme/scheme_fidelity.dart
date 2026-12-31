@@ -15,5 +15,5 @@ class SchemeFidelity({
   super.platform,
   super.specVersion,
 }) extends DynamicScheme {
-  this : super.withDefaults(variant: .vibrant);
+  this : super.withDefaults(variant: .fidelity);
 }
