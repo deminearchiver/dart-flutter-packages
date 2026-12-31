@@ -85,5 +85,5 @@ final class const ToneDeltaPair({
 
   @override
   int get hashCode =>
-      Object.hash(roleA, roleA, delta, polarity, stayTogether, constraint);
+      Object.hash(roleA, roleB, delta, polarity, stayTogether, constraint);
 }
