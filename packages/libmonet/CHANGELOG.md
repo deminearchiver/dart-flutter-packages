@@ -61,6 +61,10 @@
 
 - Improved caching of colors in `MaterialDynamicColors` and `AndroidDynamicColors`.
 
+- Fixed `SchemeFidelity` passing `Variant.vibrant` instead of `Variant.fidelity` to `DynamicScheme`.
+
+- Fixed `ToneDeltaPair.hashCode` hashing `roleA` twice instead of including `roleB`.
+
 - Aligned the library with Dart best practices.
   - Renamed `TemperatureCache.getComplement()` to `TemperatureCache.complement` and made it a getter.
   - Changed `Score.score()` positional parameters to be named instead.
