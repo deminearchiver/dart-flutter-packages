@@ -35,6 +35,4 @@ migrate_working_dir/
 /test/snapshot_test.freezed.dart
 /test/snapshot_test.g.dart
 
-/third_party/material-color-utilities/
-
 /tool/
